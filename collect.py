@@ -72,6 +72,26 @@ KEPT_HEADERS = [
 ]
 
 
+def github_token() -> str:
+    """The API token: the environment first, then the gh CLI.
+
+    GitHub Actions has no gh login, it has a secret in the environment; a laptop
+    usually has the reverse. Reading both means the same script serves both.
+    """
+    for var in ("PEER_REVIEW_TOKEN", "GH_TOKEN", "GITHUB_TOKEN"):
+        value = os.environ.get(var, "").strip()
+        if value:
+            return value
+    try:
+        return subprocess.run(["gh", "auth", "token"], capture_output=True, text=True,
+                              check=True).stdout.strip()
+    except (OSError, subprocess.CalledProcessError) as e:
+        sys.exit("No GitHub token. Set PEER_REVIEW_TOKEN (or GH_TOKEN / GITHUB_TOKEN), "
+                 f"or run `gh auth login`. Tried the gh CLI and got {type(e).__name__}. "
+                 "Note that the Actions GITHUB_TOKEN only reads its own repository, so a "
+                 "periodic run needs a token that can read every repo in the sample.")
+
+
 def utcnow() -> datetime:
     return datetime.now(timezone.utc)
 
@@ -103,6 +123,18 @@ def atomic_write(path: Path, data: bytes) -> None:
 
 def write_json(path: Path, obj) -> None:
     atomic_write(path, (json.dumps(obj, indent=2, ensure_ascii=False) + "\n").encode())
+
+
+def clear_pages(directory: Path) -> None:
+    """Drop a page set before refetching it.
+
+    A later answer can have fewer pages than an earlier one. Without this, p004.json
+    from last week would survive beside this week's three pages and normalize.py,
+    which reads every p*.json in the directory, would count stale records.
+    """
+    if directory.is_dir():
+        for f in directory.glob("p*.json"):
+            f.unlink()
 
 
 def log(line: str) -> None:
@@ -203,10 +235,15 @@ class Fetcher:
         self.client = client
         self.reused = 0
 
-    async def fetch(self, url: str, path: Path) -> tuple[bytes | None, dict]:
-        """Return (body or None if empty-status, meta). Reads from disk when present."""
+    async def fetch(self, url: str, path: Path, refresh: bool = False) -> tuple[bytes | None, dict]:
+        """Return (body or None if empty-status, meta). Reads from disk when present.
+
+        With refresh=True the copy on disk is ignored and the endpoint is called again.
+        Used for the list endpoints, which answer differently every run, and for a PR
+        the list reports as changed since it was last written.
+        """
         meta_path = path.with_name(path.name + ".meta.json")
-        if meta_path.exists():
+        if not refresh and meta_path.exists():
             meta = json.loads(meta_path.read_text())
             if meta["status"] in EMPTY_STATUSES:
                 self.reused += 1
@@ -234,12 +271,15 @@ class Fetcher:
         atomic_write(path, r.content)
         return r.content, meta
 
-    async def paginate(self, first_url: str, directory: Path, stop=None) -> list:
+    async def paginate(self, first_url: str, directory: Path, stop=None,
+                       refresh: bool = False) -> list:
         """Follow rel=next. `stop(items)` -> True ends pagination after that page."""
+        if refresh:
+            clear_pages(directory)
         items_all: list = []
         url, page = first_url, 1
         while url:
-            body, meta = await self.fetch(url, directory / f"p{page:03d}.json")
+            body, meta = await self.fetch(url, directory / f"p{page:03d}.json", refresh=refresh)
             if body is None:
                 break
             items = json.loads(body)
@@ -268,26 +308,52 @@ def build_inventory() -> list[dict]:
     return rows
 
 
-def load_or_init_manifest(org: str, days: int, repos: list[str]) -> dict:
+def load_or_init_manifest(org: str, days: int, repos: list[str], since: str | None) -> dict:
+    """Load the manifest, or start one.
+
+    Two window modes. Without --since the window rolls: the cutoff is `days` before now,
+    which is what a one-off sample wants. With --since the window start is fixed and the
+    period grows with every run, which is what a periodic run wants, because a start that
+    moved each week would silently change the period the panel reports.
+
+    A --since that disagrees with the stored start stops the run. raw/ already holds
+    evidence gathered for the stored window, and re-windowing it here would mix two
+    periods in one directory with nothing on disk to say so.
+    """
     path = META / "sample_manifest.json"
+    now = utcnow()
     if path.exists():
         m = json.loads(path.read_text())
-        if m["window_days"] != days:
+        if since and since != m["cutoff_utc"]:
+            sys.exit(f"sample_manifest.json starts at {m['cutoff_utc']}, but --since says "
+                     f"{since}. raw/ holds evidence for the stored window; mixing two "
+                     f"periods in one directory would leave no record of which is which. "
+                     f"Pass --since {m['cutoff_utc']} to extend it, or move raw/ aside "
+                     f"with `run.py --refresh` to start a new period.")
+        if not since and m["window_days"] != days:
             sys.exit(f"sample_manifest.json has window_days={m['window_days']} "
                      f"(cutoff {m['cutoff_utc']}); refusing to mix windows with --days {days}. "
                      f"Move raw/ aside to start a new sample.")
         for r in repos:
             if r not in m["repos"]:
                 m["repos"].append(r)
+        if since:
+            # Fixed start, so the span is however long it is now. dashboard.py reports
+            # this as the sample length, so it has to grow with the period.
+            m["window_mode"] = "fixed"
+            m["window_days"] = max(1, (now - parse_iso(since)).days)
+            m["window_start_utc"] = since
         return m
-    now = utcnow()
+    cutoff = since or iso(now - timedelta(days=days))
     return {
         "purpose": "CMMI L3 Peer Review evidence - raw PR review data SAMPLE",
         "org": org,
         "run_started_utc": iso(now),
-        "window_days": days,
+        "window_mode": "fixed" if since else "rolling",
+        "window_days": max(1, (now - parse_iso(cutoff)).days) if since else days,
         "window_field": "updated_at",
-        "cutoff_utc": iso(now - timedelta(days=days)),
+        "cutoff_utc": cutoff,
+        "window_start_utc": cutoff,
         "api_version": API_VERSION,
         "repos": list(repos),
         "per_repo": {},
@@ -313,21 +379,43 @@ async def collect_repo(client: Client, org: str, repo: str, cutoff: str) -> dict
 
     pulls_q = urlencode({"state": "all", "sort": "updated", "direction": "desc", "per_page": PER_PAGE})
     since_q = urlencode({"since": cutoff, "per_page": PER_PAGE})
+    # The three list endpoints answer differently on every run: new PRs appear, and new
+    # comments appear on PRs that were already collected. Reusing last run's pages here
+    # would freeze the comment data at the first collection date, which is exactly the
+    # kind of error that produces a plausible number instead of a visible failure.
     pulls, _, _ = await asyncio.gather(
-        fetcher.paginate(f"{API}/repos/{org}/{repo}/pulls?{pulls_q}", base / "pulls", page_crosses_cutoff),
-        fetcher.paginate(f"{API}/repos/{org}/{repo}/pulls/comments?{since_q}", base / "pulls_comments"),
-        fetcher.paginate(f"{API}/repos/{org}/{repo}/issues/comments?{since_q}", base / "issues_comments"),
+        fetcher.paginate(f"{API}/repos/{org}/{repo}/pulls?{pulls_q}", base / "pulls",
+                         page_crosses_cutoff, refresh=True),
+        fetcher.paginate(f"{API}/repos/{org}/{repo}/pulls/comments?{since_q}",
+                         base / "pulls_comments", refresh=True),
+        fetcher.paginate(f"{API}/repos/{org}/{repo}/issues/comments?{since_q}",
+                         base / "issues_comments", refresh=True),
     )
     in_window = sorted({p["number"] for p in pulls if parse_iso(p["updated_at"]) >= cutoff_dt})
+    listed = {p["number"]: p["updated_at"] for p in pulls}
 
+    def changed(n: int) -> bool:
+        """True when this PR has no copy on disk, or the list reports it as moved on."""
+        f = base / "pr" / f"{n:04d}" / "pull.json"
+        if not f.exists():
+            return True
+        try:
+            return json.loads(f.read_bytes())["updated_at"] != listed[n]
+        except (json.JSONDecodeError, KeyError, OSError):
+            return True
+
+    refresh_prs = {n for n in in_window if changed(n)}
     page_q = urlencode({"per_page": PER_PAGE})
 
     async def one_pr(n: int):
         d = base / "pr" / f"{n:04d}"
+        fresh = n in refresh_prs
         await asyncio.gather(
-            fetcher.fetch(f"{API}/repos/{org}/{repo}/pulls/{n}", d / "pull.json"),
-            fetcher.paginate(f"{API}/repos/{org}/{repo}/pulls/{n}/reviews?{page_q}", d / "reviews"),
-            fetcher.paginate(f"{API}/repos/{org}/{repo}/issues/{n}/timeline?{page_q}", d / "timeline"),
+            fetcher.fetch(f"{API}/repos/{org}/{repo}/pulls/{n}", d / "pull.json", refresh=fresh),
+            fetcher.paginate(f"{API}/repos/{org}/{repo}/pulls/{n}/reviews?{page_q}", d / "reviews",
+                             refresh=fresh),
+            fetcher.paginate(f"{API}/repos/{org}/{repo}/issues/{n}/timeline?{page_q}", d / "timeline",
+                             refresh=fresh),
         )
 
     await asyncio.gather(*(one_pr(n) for n in in_window))
@@ -335,6 +423,8 @@ async def collect_repo(client: Client, org: str, repo: str, cutoff: str) -> dict
     result = {
         "pr_count": len(in_window),
         "pr_numbers": in_window,
+        "prs_refetched": sorted(refresh_prs),
+        "prs_unchanged": len(in_window) - len(refresh_prs),
         "api_calls": client.calls - calls_before,
         "files_reused_from_disk": fetcher.reused,
         "elapsed_s": round(time.monotonic() - t0, 1),
@@ -350,9 +440,12 @@ async def collect_teams(client: Client, org: str) -> None:
     fetcher = Fetcher(client)
     base = META / "teams"
     page_q = urlencode({"per_page": PER_PAGE})
-    teams = await fetcher.paginate(f"{API}/orgs/{org}/teams?{page_q}", base / "teams")
+    # Always refetched: membership is reported as of the fetch date, so a reused page
+    # would date this run's evidence to the first collection.
+    teams = await fetcher.paginate(f"{API}/orgs/{org}/teams?{page_q}", base / "teams", refresh=True)
     members = await asyncio.gather(*(
-        fetcher.paginate(f"{API}/orgs/{org}/teams/{t['slug']}/members?{page_q}", base / "members" / t["slug"])
+        fetcher.paginate(f"{API}/orgs/{org}/teams/{t['slug']}/members?{page_q}",
+                         base / "members" / t["slug"], refresh=True)
         for t in teams))
     fetched = sorted(json.loads(f.read_text())["fetched_at"] for f in base.rglob("*.meta.json"))
     write_json(META / "teams.json", {
@@ -368,7 +461,7 @@ async def collect_teams(client: Client, org: str) -> None:
 
 
 async def main_async(args) -> int:
-    token = subprocess.run(["gh", "auth", "token"], capture_output=True, text=True, check=True).stdout.strip()
+    token = github_token()
     if args.teams:
         client = Client(token)
         try:
@@ -379,16 +472,20 @@ async def main_async(args) -> int:
     build_inventory()
 
     repos = args.only or SAMPLE_REPOS
-    manifest = load_or_init_manifest(args.org, args.days, SAMPLE_REPOS)
+    manifest = load_or_init_manifest(args.org, args.days, SAMPLE_REPOS, args.since)
     cutoff = manifest["cutoff_utc"]
     save_manifest(manifest)
-    log(f"RUN start org={args.org} days={args.days} cutoff={cutoff} repos={','.join(repos)}")
+    log(f"RUN start org={args.org} mode={manifest.get('window_mode', 'rolling')} "
+        f"cutoff={cutoff} repos={','.join(repos)}")
 
     client = Client(token)
     try:
         for repo in repos:
             ckpt = CHECKPOINTS / f"{repo}.json"
-            if ckpt.exists():
+            # In fixed-window mode the point of the run is to extend the period, so a
+            # checkpoint from an earlier run must not skip the repo. Resuming stays cheap
+            # anyway: every file already on disk is reused unless the PR has changed.
+            if ckpt.exists() and not args.since:
                 log(f"repo={repo} SKIP (checkpoint exists)")
                 continue
             res = await collect_repo(client, args.org, repo, cutoff)
@@ -398,7 +495,8 @@ async def main_async(args) -> int:
                                           ("pr_count", "files_reused_from_disk", "completed_utc")}
             manifest["per_repo"][repo]["api_calls"] = prev_calls + res["api_calls"]  # cumulative across resumes
             save_manifest(manifest)
-            log(f"repo={repo} prs={res['pr_count']} api_calls={res['api_calls']} "
+            log(f"repo={repo} prs={res['pr_count']} refetched={len(res['prs_refetched'])} "
+                f"unchanged={res['prs_unchanged']} api_calls={res['api_calls']} "
                 f"reused={res['files_reused_from_disk']} elapsed={res['elapsed_s']}s "
                 f"ratelimit_remaining={res['ratelimit_remaining']}")
     finally:
@@ -409,7 +507,13 @@ async def main_async(args) -> int:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--days", type=int, default=30, help="window on PR updated_at (default 30)")
+    ap.add_argument("--days", type=int, default=30,
+                    help="rolling window on PR updated_at, in days (default 30). Ignored when "
+                         "--since is given.")
+    ap.add_argument("--since", metavar="UTC",
+                    help="fixed window start, e.g. 2026-10-05T08:00:11Z. The period then grows "
+                         "with every run instead of rolling, which is what a weekly run needs. "
+                         "Must match the start already stored in sample_manifest.json.")
     ap.add_argument("--org", default="piaddys")
     ap.add_argument("--only", nargs="+", metavar="REPO",
                     help="collect only these repos (must be in the sample list)")

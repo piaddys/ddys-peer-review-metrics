@@ -1,0 +1,563 @@
+repo,number,counted_on,kind,id,user,user_type,created_at,path,line,pull_request_review_id,in_reply_to_id,body,url,excluded_reason
+ddys-portal,818,819,bot_comment,4910686282,sonarqubecloud[bot],Bot,2026-12-14T09:24:56Z,src/lib/ministry-groups.ts,50,6327689536,,"<details>
+<summary>⚠️ <b>Bug:</b> Company users can no longer be given module roles they need</summary>
+
+`MINISTRY_REALM_ROLES` includes every module role (`tip-onay`, `tescil`, `ecm`, `eys`, `dati-raporlama`, `emniyet-kritik-personel-denetim`, …). It also includes `yonetici`. The editor hides all of these from company users. But these roles are not ministry-only. In `src/lib/rbac.ts`, `customerModuleRoutes` and the `/dati-report/certification*`, `/ecm/registered-vehicles` and `/dati-report` routes give `dis_kurum_user` access through `requiredRoles: ['dati-raporlama']`, `['ecm', …]` or `emniyet-kritik-personel-denetim`. `rbac.test.ts` models a company manager as `['dis_kurum_user', 'yonetici', 'dati-raporlama']`, and `session-token.test.ts` uses a company user with `['dis_kurum_user', 'tescil']`. Once this PR merges, an admin can no longer grant a firm user access to any module from this screen. The new tests lock that regression in. For example, they expect only `psychotechnical-provider` to be offered and `tip-onay` to be hidden.
+
+Fix: limit the company filter to roles that really are ministry-only, such as `bakanlik_user`, `admin`, `tanimlamalar-yetkilisi`, `operasyon`, `camunda-admin-access`, and probably `kontrol_sorumlusu`, `denetci` and `ust-yonetim`. Keep module roles and `yonetici` assignable to company users, and update the tests to match.
+
+
+**Keep module roles and the company-manager title out of the company filter:**
+````
+const MINISTRY_ONLY_TITLE_ROLES = ['kontrol_sorumlusu', 'denetci', 'ust-yonetim'] as const;
+
+export const MINISTRY_REALM_ROLES: ReadonlySet<string> = new Set([
+  ...MINISTRY_ONLY_TITLE_ROLES,
+  ...MINISTRY_SYSTEM_ROLES,
+]);
+````
+
+
+<!-- gitar:closure --><!-- /gitar:closure -->
+<sub><!-- gitar:footer-start --><!-- gitar:footer-end --></sub>
+
+</details>",https://github.com/piaddys/ddys-portal/pull/818#discussion_r4910686282,bot
+ddys-portal,818,819,inline_comment,4910956536,berkayburakmdev,User,2026-12-14T09:43:24Z,src/lib/ministry-groups.ts,36,6328013643,,"`organizasyon-yonetici` bu kümede yok. Backend bu rolü Bakanlık firma-yönetimi rolü olarak kullanıyor (`ddys-organization` `SecurityConstants`: `hasAnyRole('organization:manage', 'organizasyon-yonetici')`), portalda da `/roles/company-management` bu role açık (`src/lib/rbac.ts:389`).
+
+Dev'de `/DisKurumlar/...` grubundaki bir firma kullanıcısının düzenleme ekranında ""Rol ekle"" listesinde `organizasyon-yonetici` hâlâ sunuluyor; atanırsa firma kullanıcısı Bakanlık firma yönetimi ekranına ve `organizasyon-yonetici` ile korunan ddys-organization uçlarına erişir. DDYS-12028'in beklenen sonucu bu rol için karşılanmıyor.
+
+Öneri: `organizasyon-yonetici`'yi `MINISTRY_SYSTEM_ROLES`'a ve `src/lib/ministry-groups.test.ts`'teki ""holds"" listesine eklemek.",https://github.com/piaddys/ddys-portal/pull/818#discussion_r4910956536,
+ddys-portal,818,819,changes_requested,6328013643,berkayburakmdev,User,2026-12-14T09:43:24Z,,,6328013643,,,https://github.com/piaddys/ddys-portal/pull/818#pullrequestreview-6328013643,
+ddys-portal,818,819,bot_comment,7694870719,sonarqubecloud[bot],Bot,2026-12-14T10:06:22Z,,,,,"<details>
+<summary><b>Code Review</b> <kbd>✅ Approved</kbd> <kbd>🔴 High risk</kbd> <kbd>1 closed / 1 findings</kbd></summary>
+
+Filtering ministry roles and groups from company-user assignment options could prevent legitimate access if a user's scope is misclassified.
+
+The change locks profile fields for company users and filters ministry roles and groups, but it also hides module roles and `yonetici` that company users need for access. Keep those roles assignable and update the tests that currently expect them to be hidden.
+
+<details>
+<summary><kbd>✅ 1 closed</kbd></summary>
+
+<details>
+<summary>Closed: <b>Bug:</b> Company users can no longer be given module roles they need</summary>
+
+> <kbd>📄 src/lib/ministry-groups.ts:45-49</kbd> <kbd>📄 src/app/(main)/roles/keycloak-users/[userId]/KeycloakUserDetailsPage.tsx:572-575</kbd> <kbd>📄 src/lib/ministry-groups.test.ts:18-30</kbd> <kbd>📄 src/app/(main)/roles/keycloak-users/[userId]/KeycloakUserDetailsPage.test.tsx:226-233</kbd>
+> `MINISTRY_REALM_ROLES` includes every module role (`tip-onay`, `tescil`, `ecm`, `eys`, `dati-raporlama`, `emniyet-kritik-personel-denetim`, …). It also includes `yonetici`. The editor hides all of these from company users. But these roles are not ministry-only. In `src/lib/rbac.ts`, `customerModuleRoutes` and the `/dati-report/certification*`, `/ecm/registered-vehicles` and `/dati-report` routes give `dis_kurum_user` access through `requiredRoles: ['dati-raporlama']`, `['ecm', …]` or `emniyet-kritik-personel-denetim`. `rbac.test.ts` models a company manager as `['dis_kurum_user', 'yonetici', 'dati-raporlama']`, and `session-token.test.ts` uses a company user with `['dis_kurum_user', 'tescil']`. Once this PR merges, an admin can no longer grant a firm user access to any module from this screen. The new tests lock that regression in. For example, they expect only `psychotechnical-provider` to be offered and `tip-onay` to be hidden.
+>
+> Fix: limit the company filter to roles that really are ministry-only, such as `bakanlik_user`, `admin`, `tanimlamalar-yetkilisi`, `operasyon`, `camunda-admin-access`, and probably `kontrol_sorumlusu`, `denetci` and `ust-yonetim`. Keep module roles and `yonetici` assignable to company users, and update the tests to match.
+
+</details>
+
+</details>
+
+</details>
+
+<sub>Introducing Sonar's Review Agent. <a href=""https://community.sonarsource.com/t/now-available-in-beta-agentic-code-reviews-on-github-pull-requests/192393"">Learn more here</a>.</sub>",https://github.com/piaddys/ddys-portal/pull/818#issuecomment-7694870719,bot
+ddys-portal,818,819,bot_comment,7695909710,sonarqubecloud[bot],Bot,2026-12-14T10:43:20Z,,,,,"## [![Quality Gate Passed](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/checks/QualityGateBadge/qg-passed-20px.png 'Quality Gate Passed')](https://sonarcloud.io/dashboard?id=piaddys_ddys-portal&pullRequest=818) **Quality Gate passed**  
+Issues  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 New issues](https://sonarcloud.io/project/issues?id=piaddys_ddys-portal&pullRequest=818&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/accepted-16px.png '') [0 Accepted issues](https://sonarcloud.io/project/issues?id=piaddys_ddys-portal&pullRequest=818&issueStatuses=ACCEPTED)
+
+Measures  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 Security Hotspots](https://sonarcloud.io/project/security_hotspots?id=piaddys_ddys-portal&pullRequest=818&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [100.0% Coverage on New Code](https://sonarcloud.io/component_measures?id=piaddys_ddys-portal&pullRequest=818&metric=new_coverage&view=list)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Duplication on New Code](https://sonarcloud.io/component_measures?id=piaddys_ddys-portal&pullRequest=818&metric=new_duplicated_lines_density&view=list)  
+  
+<!-- sqra-placement-anchor -->
+[See analysis details on SonarQube Cloud](https://sonarcloud.io/dashboard?id=piaddys_ddys-portal&pullRequest=818)
+
+",https://github.com/piaddys/ddys-portal/pull/818#issuecomment-7695909710,bot
+ddys-portal,819,819,inline_comment,4910956884,berkayburakmdev,User,2026-12-14T09:43:25Z,src/lib/ministry-groups.ts,36,6328014108,,"`organizasyon-yonetici` bu kümede yok. Backend bu rolü Bakanlık firma-yönetimi rolü olarak kullanıyor (`ddys-organization` `SecurityConstants`: `hasAnyRole('organization:manage', 'organizasyon-yonetici')`), portalda da `/roles/company-management` bu role açık (`src/lib/rbac.ts:389`).
+
+Dev'de `/DisKurumlar/...` grubundaki bir firma kullanıcısının düzenleme ekranında ""Rol ekle"" listesinde `organizasyon-yonetici` hâlâ sunuluyor; atanırsa firma kullanıcısı Bakanlık firma yönetimi ekranına ve `organizasyon-yonetici` ile korunan ddys-organization uçlarına erişir. DDYS-12028'in beklenen sonucu bu rol için karşılanmıyor.
+
+Öneri: `organizasyon-yonetici`'yi `MINISTRY_SYSTEM_ROLES`'a ve `src/lib/ministry-groups.test.ts`'teki ""holds"" listesine eklemek.",https://github.com/piaddys/ddys-portal/pull/819#discussion_r4910956884,
+ddys-portal,819,819,changes_requested,6328014108,berkayburakmdev,User,2026-12-14T09:43:26Z,,,6328014108,,,https://github.com/piaddys/ddys-portal/pull/819#pullrequestreview-6328014108,
+ddys-portal,819,819,bot_comment,7694905876,sonarqubecloud[bot],Bot,2026-12-14T10:07:38Z,,,,,"<details>
+<summary><b>Code Review</b> <kbd>✅ Approved</kbd> <kbd>🔴 High risk</kbd></summary>
+
+Filtering assignable ministry roles and groups for company users changes authorization controls and could allow improper access if the role catalog is incomplete.
+
+Firma kullanıcıları için profil alanlarını kilitler ve Bakanlık rol/grup seçeneklerini gizler; onaylandı, açık bulgu yok.
+
+</details>
+
+<details>
+<summary><b>Verification</b> <kbd>PRs 1 inspected</kbd></summary>
+
+<details>
+<summary><b>Broader impact</b> <kbd>PRs 1 inspected</kbd></summary>
+
+<details>
+<summary><b>Cross-PR</b> <kbd>1 PR inspected</kbd> <kbd>0 open impacts</kbd></summary>
+
+<dl>
+<dd>
+
+PR 818: DDYS-12027 ve DDYS-12028 fix: Firma kullanıcısı düzenleme ekranında profil alanlarını kilitle ve Bakanlık rol/gruplarını sunma <kbd>Inspected</kbd>
+
+</dd>
+</dl>
+
+
+
+</details>
+
+</details>
+
+</details>
+
+<sub>Introducing Sonar's Review Agent. <a href=""https://community.sonarsource.com/t/now-available-in-beta-agentic-code-reviews-on-github-pull-requests/192393"">Learn more here</a>.</sub>",https://github.com/piaddys/ddys-portal/pull/819#issuecomment-7694905876,bot
+ddys-portal,819,819,bot_comment,7695736447,sonarqubecloud[bot],Bot,2026-12-14T10:36:32Z,,,,,"## [![Quality Gate Passed](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/checks/QualityGateBadge/qg-passed-20px.png 'Quality Gate Passed')](https://sonarcloud.io/dashboard?id=piaddys_ddys-portal&pullRequest=819) **Quality Gate passed**  
+Issues  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 New issues](https://sonarcloud.io/project/issues?id=piaddys_ddys-portal&pullRequest=819&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/accepted-16px.png '') [0 Accepted issues](https://sonarcloud.io/project/issues?id=piaddys_ddys-portal&pullRequest=819&issueStatuses=ACCEPTED)
+
+Measures  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 Security Hotspots](https://sonarcloud.io/project/security_hotspots?id=piaddys_ddys-portal&pullRequest=819&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [100.0% Coverage on New Code](https://sonarcloud.io/component_measures?id=piaddys_ddys-portal&pullRequest=819&metric=new_coverage&view=list)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Duplication on New Code](https://sonarcloud.io/component_measures?id=piaddys_ddys-portal&pullRequest=819&metric=new_duplicated_lines_density&view=list)  
+  
+<!-- sqra-placement-anchor -->
+[See analysis details on SonarQube Cloud](https://sonarcloud.io/dashboard?id=piaddys_ddys-portal&pullRequest=819)
+
+",https://github.com/piaddys/ddys-portal/pull/819#issuecomment-7695736447,bot
+ddys-application,654,655,bot_comment,4924574636,sonarqubecloud[bot],Bot,2026-12-15T05:10:31Z,src/main/java/tr/gov/uhdgm/ddys/application/service/impl/TypeApprovalChangeLifecycleServiceImpl.java,236,6344820139,,"<details>
+<summary>ℹ️ <b>Cross-PR:</b> Edited manufacturer title from the portal is silently dropped at submit · <a href=""https://github.com/piaddys/ddys-portal/pull/815"">piaddys/ddys-portal #815</a></summary>
+
+**Breaks when** this PR and [piaddys/ddys-portal#815](<https://github.com/piaddys/ddys-portal/pull/815>) are both deployed, in either order, and a user edits the manufacturer title on a MANUFACTURER_UPDATE and submits it.
+
+**How**
+
+1. [piaddys/ddys-portal#815](<https://github.com/piaddys/ddys-portal/pull/815>) makes the company title editable in `ManufacturerUpdateSection.tsx:48`.
+2. `pinManufacturerForSubmit` (`TypeApprovalChangeLifecycleServiceImpl.java:123-131`) replaces the submitted manufacturer block with a copy of the certificate's firm.
+3. `withSubmittedAddress` (`TypeApprovalChangeLifecycleServiceImpl.java:138-143`) copies back only the address fields, so the edited title never reaches review. Patches on a submitted change also restore the old block (`TypeApprovalChangeStrategy.java:125-140`).
+
+**Fix**
+
+- **This PR:** If title changes are meant to be allowed, overlay the submitted name too and validate it explicitly. Otherwise nothing is needed here.
+- **[piaddys/ddys-portal#815](<https://github.com/piaddys/ddys-portal/pull/815>):** Keep the title read-only, or have the backend support title changes before the field ships, so users are not shown an edit that gets discarded.
+
+_Compared `c8b0763` with [piaddys/ddys-portal#815](<https://github.com/piaddys/ddys-portal/pull/815>) at `cd58379`_
+
+
+<!-- gitar:closure --><kbd>Resolved</kbd><!-- /gitar:closure -->
+<sub><!-- gitar:footer-start -->Was this helpful? React with 👍 / 👎<!-- gitar:footer-end --></sub>
+
+</details>",https://github.com/piaddys/ddys-application/pull/654#discussion_r4924574636,bot
+ddys-application,654,655,inline_comment,4925364476,kerimalt-pia,User,2026-12-15T06:45:05Z,src/main/java/tr/gov/uhdgm/ddys/application/service/impl/TypeApprovalChangeLifecycleServiceImpl.java,144,6345911611,,"🔴 **Önemli: Boş adresli imalatçı güncellemesi doğrulamadan geçiyor**
+
+Pin, `startApplication` içinde bean validation ve kural motorundan önce çalışıyor (`hydrateForSubmit`). İmalatçı bloğu burada sertifikadaki firmanın kopyasıyla değiştiriliyor. `withSubmittedAddress` da gönderilen adres boşsa ya da blok hiç yoksa sertifikadaki eski adresi olduğu gibi bırakıyor.
+
+Bu yüzden `ChangeRequiredFieldsRule` (`CHANGE_MANUFACTURER_ADDRESS_REQUIRED` / `COUNTRY_REQUIRED` / `COMPANY_TITLE_REQUIRED`) ve `ChangeOrganizationVknRule` kullanıcının gönderdiğini değil sertifikanın verisini denetliyor; hiçbir zaman ihlal üretmiyorlar.
+
+**Senaryo:** `prototypeManufacturerOrganization` null (veya `contacts` boş) bir MANUFACTURER_UPDATE taslağı `POST /{id}/start` ediliyor. Kurallar dolu değer görüyor, başvuru bakanlık incelemesine gidiyor. Onayda sertifika hiçbir şey değişmeden yeni bir versiyonla yeniden düzenleniyor. Bu PR'dan önce aynı istek `CHANGE_MANUFACTURER_ADDRESS_REQUIRED` ile reddediliyordu.
+
+**Öneri:** Pinlemeden önce gönderilen bloğun adres ve ülkesini doğrulayın (yoksa business violation), ya da kuralların denetleyeceği gönderilen bloğu ayrı tutun.",https://github.com/piaddys/ddys-application/pull/654#discussion_r4925364476,
+ddys-application,654,655,inline_comment,4925364481,kerimalt-pia,User,2026-12-15T06:45:05Z,src/main/java/tr/gov/uhdgm/ddys/application/service/impl/TypeApprovalChangeLifecycleServiceImpl.java,,6345911611,,"🔴 **Önemli: Kullanıcı girdisi hataları 4xx yerine 500 dönüyor**
+
+Pin, `@NotBlank(groups = OnSubmit)`, `ChangeTypeRule` ve `TypeApprovalCertificateExistsRule`'dan önce çalışıyor. Sonuç olarak:
+- certificateId boş ya da UUID değilse `requireCertificateId` `SystemException(LIFECYCLE_MISSING_CERTIFICATE_ID)` atıyor.
+- Var olmayan bir sertifikada `getCertificateWithRelated`'ın Feign 404'ü işlenmeden yükseliyor.
+- MANUFACTURER ilişkisi olmayan sertifikada satır 126'daki `SystemException` geliyor.
+
+Bu, `SubmitHydratingStrategy` sözleşmesindeki `@throws BusinessRuleViolationException` ifadesine aykırı. Portal alan bazlı mesaj yerine genel sunucu hatası gösteriyor.
+
+**Öneri:** certificateId boş/geçersizse ya da sertifika bulunamazsa pinlemeyi atlayıp reddi kurallara bırakın; imalatçısı olmayan sertifikada `BusinessRuleViolationException` atın.",https://github.com/piaddys/ddys-application/pull/654#discussion_r4925364481,
+ddys-application,654,655,inline_comment,4925364487,kerimalt-pia,User,2026-12-15T06:45:05Z,src/main/java/tr/gov/uhdgm/ddys/application/service/impl/TypeApprovalChangeLifecycleServiceImpl.java,,6345911611,,"🔴 **Önemli: İlgisiz bir kuruluş çözülemezse gönderim engelleniyor**
+
+`hydrateOrganizationEmbeds`, yalnız imalatçıyı değil sertifikanın bütün ilişkilerini (CURRENT_OWNER, her STAKEHOLDER, MANUFACTURER) `OrganizationEmbedResolver.assignEmbeds` üzerinden tek tek ddys-organization'dan çözüyor. `assignEmbeds` javadoc'u ""çözülemeyen atlanır"" dese de `resolve` yalnız null id'yi atlıyor; Feign istisnası yukarı çıkıyor ve bu yol bilinçli olarak breaker/retry'sız.
+
+Eskiden bu hata `onSubmit` içinde yutuluyordu. Hook artık fail-closed olduğu için ilgisiz bir ilişkinin hatası submit'i reddediyor.
+
+**Senaryo:** Sertifikada soft-delete edilmiş ya da pasife alınmış bir paydaş var. Bu sertifika için açılan her MANUFACTURER_UPDATE `/start` çağrısı 500 ile reddediliyor; imalatçı sorunsuz çözülebilir olsa bile. Her submit ayrıca ilişki sayısı kadar korumasız uzak çağrı yapıyor.
+
+**Öneri:** Snapshot ilişkilerini MANUFACTURER rolüne göre süzüp `organizationEmbedResolver.resolve` ile tek okuma yapın.",https://github.com/piaddys/ddys-application/pull/654#discussion_r4925364487,
+ddys-application,654,655,changes_requested,6345911611,kerimalt-pia,User,2026-12-15T06:45:05Z,,,6345911611,,"İmalatçıyı sertifikadaki firmaya sabitleyip kullanıcıdan yalnız adresi alma yaklaşımı doğru. Ancak pin, bean validation ve kural motorundan önce çalıştığı ve gereğinden geniş tutulduğu için üç önemli sorun doğuruyor. Üçünün de düzeltmesi `pinManufacturerForSubmit` içinde kalıyor.
+
+**🔴 Önemli**
+1. Boş adresli MANUFACTURER_UPDATE artık submit doğrulamasından geçiyor: kurallar gönderilen bloğu değil sertifikanın kopyasını görüyor. Onayda sertifika değişmeden yeni versiyonla yeniden düzenleniyor (satır 129).
+2. Geçersiz/boş certificateId, bulunamayan sertifika ve imalatçısı olmayan sertifika 4xx doğrulama yanıtı yerine 500 dönüyor (satır 118).
+3. Pin, sertifikanın imalatçı dışındaki bütün kuruluş ilişkilerini de korumasız çözüyor; ilgisiz bir paydaş çözülemezse gönderim tamamen engelleniyor (satır 122).
+
+Ayrıntılar inline yorumlarda.",https://github.com/piaddys/ddys-application/pull/654#pullrequestreview-6345911611,
+ddys-application,654,655,inline_comment,4928260993,nazifsurucu,User,2026-12-15T10:59:25Z,src/main/java/tr/gov/uhdgm/ddys/application/service/impl/TypeApprovalChangeLifecycleServiceImpl.java,144,6349565395,4925364476,"Düzeltildi: `30b26e06d` ve `03ca3fbb8` (develop ikizleri `3ab09d1e0`, `ce3865ed0`).
+
+Pin artık bloğu yalnız kuralların geçireceği durumda değiştiriyor. Şu durumlarda gönderilen blok olduğu gibi kalıyor ve uzak çağrı yapılmıyor; böylece kurallar kullanıcının gönderdiğini denetliyor:
+- başlık, VKN, adres ya da ülke boş (`ChangeRequiredFieldsRule` ve `ChangeOrganizationVknRule` ile aynı `RuleChecks` yüklemleri);
+- blok `null`;
+- değişiklik tipi `MANUFACTURER_UPDATE` değil.
+
+Blok tamsa yalnız kimlik (kurum id, VKN) sertifikadaki firmaya sabitleniyor; unvan ve adres gönderilenden alınıyor. `03ca3fbb8` ile adres, kuralın kabul ettiği satırdan, yani adres taşıyan ilk satırdan okunuyor. Önceden ilk satırdan okunuyordu; ilk satırda adres boş, sonraki satırda dolu bir blok kuralı geçiyor ama yeni adres sessizce düşüyordu. Adres, onay overlay'inin okuduğu birincil iletişim satırına yazılıyor.
+
+Testler (`TypeApprovalChangeLifecycleServiceImplTest`):
+- `pinManufacturerForSubmit_given_incompleteBlock_then_leaveItToTheRules`: boş başlık, `null`/boş VKN, boş/whitespace adres, ülkesiz satır, `null` contacts, `null` contact satırı;
+- `pinManufacturerForSubmit_given_noManufacturerBlock_then_leaveItToTheRules`;
+- `pinManufacturerForSubmit_given_addressOnALaterContact_then_pinTheIdentityAndTakeIt`: `[null, adres boş, yeni adres]` bloğunda VKN sabitleniyor ve yeni adres birincil satıra geliyor;
+- `pinManufacturerForSubmit_given_stakeholderAdd_then_callNothing` ve `..._given_unmodelledChangeType_then_callNothing`: blok tam olsa da tip koruması pini engelliyor.
+
+Her satır mutasyonla sınandı: koruma ya da yüklem kaldırılınca ilgili test kırmızıya dönüyor.
+",https://github.com/piaddys/ddys-application/pull/654#discussion_r4928260993,author_reply
+ddys-application,654,655,inline_comment,4928261505,nazifsurucu,User,2026-12-15T10:59:28Z,src/main/java/tr/gov/uhdgm/ddys/application/service/impl/TypeApprovalChangeLifecycleServiceImpl.java,,6349566038,4925364481,"Düzeltildi: `30b26e06d`, `3d9b4ab1f`, `03ca3fbb8` (develop ikizleri `3ab09d1e0`, `94ca8134a`, `ce3865ed0`).
+
+Düzeltmeden önce çözülmüş yanıtlar müşteriye 502 olarak dönüyordu, çünkü ortak decoder `DownstreamServiceException` üretiyor. Yanıt alınamayan çağrılar (`RetryableException`) 500 dönüyordu. Şimdi:
+- **Boş ya da UUID olmayan `certificateId`:** pin atlanıyor; ret, `@NotBlank`/`TypeApprovalCertificateExistsRule`'dan iş hatası olarak geliyor (`pinManufacturerForSubmit_given_unusableCertificateId_then_leaveTheBlockToTheRules`).
+- **Var olmayan sertifika → `CHANGE_CERTIFICATE_NOT_FOUND`.**
+  - `30b26e06d`'deki `FeignException.NotFound` yakalaması hiç tetiklenmiyordu, çünkü ortak `DownstreamErrorDecoder` her 2xx dışı yanıtı `DownstreamServiceException`'a çeviriyor. `3d9b4ab1f` bu istisnaya geçti; aynı ölü yakalama `validateCertificateExists`'te de vardı, orada da düzeltildi.
+  - `03ca3fbb8` ile 404, ancak gövdede `BUSINESS.NOT_FOUND` varsa ""kayıt yok"" sayılıyor. ddys-type-approval ve ddys-organization bilinmeyen kayıt için `EntityNotFoundException` atıyor, bu kod oradan geliyor. Repodaki emsallerle aynı eşleme: `ReferenceDataResolver`, `ApplicationServiceImpl#isTaskGoneFromEngine`. Rota, gateway ya da proxy 404'ü artık ""sertifika bulunamadı"" diye etiketlenmiyor, olduğu gibi yükseliyor.
+- **İmalatçı ilişkisi olmayan sertifika → `LIFECYCLE_MISSING_MANUFACTURER_ORG` (BRV).** İmalatçı kuruluşu için ddys-organization `BUSINESS.NOT_FOUND`'lu 404 dönerse yine aynı hata.
+- **İki okumadan birinde 5xx/429 ya da yanıt alınamayan çağrı (`RetryableException`):** gönderim yeni `CHANGE_MANUFACTURER_LOOKUP_UNAVAILABLE` iş hatasıyla reddediliyor (""şu anda doğrulanamıyor, sonra tekrar deneyin""). Olay WARN loglanıyor, belge pinlenmeden kalıyor.
+- **Diğer yanıtlar** (403, kodsuz 404 gibi) çözülmüş istisna olarak aynen yükseliyor.
+
+Testler istisnayı gerçek decoder ile kuruyor; iş 404'ü `errorCode` gövdesiyle:
+- `pinManufacturerForSubmit_given_unknownCertificate_then_refuseWithBusinessError`
+- `..._given_certificateWithoutManufacturer_then_refuseWithBusinessError`
+- `..._given_unknownManufacturerOrganization_then_refuseWithBusinessError`
+- `..._given_typeApprovalFault_then_refuseAsUnavailable` (500/503/429)
+- `..._given_typeApprovalTimeout_then_refuseAsUnavailable`
+- `..._given_organizationFault_then_refuseAsUnavailable`
+- `..._given_organizationTimeout_then_refuseAsUnavailable`
+- `..._given_typeApprovalRefusesTheCall_then_propagateItsAnswer` (403 ve kodsuz 404)
+- `..._given_organizationRefusesTheCall_then_propagateItsAnswer` (403 ve kodsuz 404)
+- `validateCertificateExists_when_certificateNotFound_then_throwBusinessRuleViolation`
+- `validateCertificateExists_when_typeApprovalFails_then_propagateTheDecodedError` (503 ve kodsuz 404)
+- `validateCertificateExists_when_faultCarriesTheNotFoundCode_then_propagateTheDecodedError`
+
+`3d9b4ab1f`'nin commit mesajındaki ""500"" ifadesi eksikti; `03ca3fbb8`'ün mesajında düzeltildi.
+",https://github.com/piaddys/ddys-application/pull/654#discussion_r4928261505,author_reply
+ddys-application,654,655,inline_comment,4928261923,nazifsurucu,User,2026-12-15T10:59:30Z,src/main/java/tr/gov/uhdgm/ddys/application/service/impl/TypeApprovalChangeLifecycleServiceImpl.java,,6349566497,4925364487,"Düzeltildi: `30b26e06d` (develop ikizi `3ab09d1e0`).
+
+Submit artık `hydrateOrganizationEmbeds` çağırmıyor. Yeni `TypeApprovalSnapshotHydrator.resolveManufacturer` yalnız MANUFACTURER ilişkisini çözüyor. Bu tek bir kuruluş çözümlemesi: önce kayıt, sonra iletişim bilgileri. Sahip ya da paydaş ilişkileri okunmuyor, yani pasif bir paydaş artık submit'i engellemiyor.
+
+Kuruluş okuması hâlâ breaker/retry'sız. Hata sınıflandırması `3d9b4ab1f`/`03ca3fbb8` ile geldi; ikisi de iş hatası, 5xx değil:
+- `BUSINESS.NOT_FOUND`'lu 404 → `LIFECYCLE_MISSING_MANUFACTURER_ORG`;
+- 5xx, 429 ya da yanıt alınamayan çağrı → `CHANGE_MANUFACTURER_LOOKUP_UNAVAILABLE`.
+
+Testler:
+- `pinManufacturerForSubmit_given_manufacturerUpdate_then_resolveOnlyTheManufacturer`: `hydrateOrganizationEmbeds` hiç çağrılmıyor;
+- `TypeApprovalSnapshotHydratorTest.resolveManufacturer_given_ownerAndStakeholderRelations_then_resolveOnlyTheManufacturer`
+- `..._given_twoManufacturerRelations_then_resolveTheLastOne`
+- `..._given_lastManufacturerRelationWithoutId_then_keepTheOneBefore`
+- `..._given_noManufacturerRelation_then_returnNullWithoutRead`
+- `..._given_noRelations_then_returnNullWithoutRead`
+",https://github.com/piaddys/ddys-application/pull/654#discussion_r4928261923,author_reply
+ddys-application,654,655,inline_comment,4928262292,nazifsurucu,User,2026-12-15T10:59:31Z,src/main/java/tr/gov/uhdgm/ddys/application/service/impl/TypeApprovalChangeLifecycleServiceImpl.java,236,6349566895,4924574636,"`30b26e06d`'den beri pin, portalda düzenlenen unvanı gönderilen bloktan alıyor; yalnız kimlik (kurum id, VKN) sertifikadaki firmaya sabitleniyor. Kanıt: `pinManufacturerForSubmit_given_editedTitle_then_takeTheTitleFromThePayload`.
+
+Bu sinyal, artık var olmayan `withSubmittedAddress`'e dayanıyor. Unvanın onayda ddys-organization'a yazılması bu PR'ın kapsamında değil; DDYS-12023'ün backend yarısında ele alınıyor.
+",https://github.com/piaddys/ddys-application/pull/654#discussion_r4928262292,author_reply
+ddys-application,654,655,issue_comment,7732573609,nazifsurucu,User,2026-12-15T10:59:42Z,,,,,"Kerim'in üç bulgusu ve Sonar'ın cross-PR notu için üç yeni commit eklendi. Geçmiş yeniden yazılmadı, push fast-forward.
+
+`30b26e06d`:
+- pin, kuralların geçireceği bloğu bekliyor;
+- yalnız kimliği sabitliyor;
+- yalnız imalatçıyı çözüyor;
+- kullanılamaz id'yi kurallara bırakıyor.
+
+`3d9b4ab1f`:
+- 404 ve arıza/yanıtsız çağrı eşlemesi, decoder'ın ürettiği `DownstreamServiceException` üzerinden. `30b26e06d`'deki `FeignException.NotFound` yakalaması ölüydü.
+- Yeni hata kodu `CHANGE_MANUFACTURER_LOOKUP_UNAVAILABLE` (TR/EN i18n).
+
+`03ca3fbb8`:
+- 404, yalnız `BUSINESS.NOT_FOUND` ile ""kayıt yok"" sayılıyor (repo emsali);
+- adres, kuralın kabul ettiği satırdan alınıyor;
+- javadoc düzeltmeleri;
+- `3d9b4ab1f` mesajındaki ""500"" ifadesi düzeltildi: önceden çözülmüş yanıtlar 502, yanıtsız çağrılar 500 dönüyordu.
+
+Develop ikizi #655: `3ab09d1e0`, `94ca8134a`, `ce3865ed0` (aynı patch-id). Ayrıntı her thread'deki yanıtta.
+
+Not: DDYS-12023'ün backend kolu aynı servis sınıfına dokunuyor ve onayda unvanı yazacak. Bu PR'dan sonra merge edilmesi gerekiyor.
+",https://github.com/piaddys/ddys-application/pull/654#issuecomment-7732573609,issue_comment
+ddys-application,654,655,bot_comment,7732604644,sonarqubecloud[bot],Bot,2026-12-15T11:00:53Z,,,,,"<details>
+<summary><b>Code Review</b> <kbd>✅ Approved</kbd> <kbd>🔴 High risk</kbd> <kbd>1 closed / 1 findings</kbd></summary>
+
+Pinning the manufacturer identity to the certificate changes a sensitive regulatory-approval boundary; incorrect lookup results could associate a submission with the wrong firm.
+
+Pins the manufacturer identity to the certificate’s firm while allowing the submitted address to change, and locks read-only fields on submitted applications. The edited manufacturer title is now silently dropped at submission; no open issues were found.
+
+<details>
+<summary><kbd>✅ 1 closed</kbd></summary>
+
+<details>
+<summary>✅ <b>Cross-PR:</b> Edited manufacturer title from the portal is silently dropped at submit</summary>
+
+> <kbd>📄 src/main/java/tr/gov/uhdgm/ddys/application/service/impl/TypeApprovalChangeLifecycleServiceImpl.java:123-137</kbd>
+> **Breaks when** this PR and piaddys/ddys-portal#815 are both deployed, in either order, and a user edits the manufacturer title on a MANUFACTURER_UPDATE and submits it.
+>
+> **How**
+>
+> 1. piaddys/ddys-portal#815 makes the company title editable in `ManufacturerUpdateSection.tsx:48`.
+> 2. `pinManufacturerForSubmit` (`TypeApprovalChangeLifecycleServiceImpl.java:123-131`) replaces the submitted manufacturer block with a copy of the certificate's firm.
+> 3. `withSubmittedAddress` (`TypeApprovalChangeLifecycleServiceImpl.java:138-143`) copies back only the address fields, so the edited title never reaches review. Patches on a submitted change also restore the old block (`TypeApprovalChangeStrategy.java:125-140`).
+>
+> **Fix**
+>
+> - **This PR:** If title changes are meant to be allowed, overlay the submitted name too and validate it explicitly. Otherwise nothing is needed here.
+> - **piaddys/ddys-portal#815:** Keep the title read-only, or have the backend support title changes before the field ships, so users are not shown an edit that gets discarded.
+>
+> _Compared `c8b0763` with piaddys/ddys-portal#815 at `cd58379`_
+
+</details>
+
+</details>
+
+</details>
+
+<details>
+<summary><b>Verification</b> <kbd>Repos 1 inspected · PRs 2 inspected</kbd></summary>
+
+<details>
+<summary><b>Broader impact</b> <kbd>Repos 1 inspected</kbd> <kbd>PRs 2 inspected</kbd></summary>
+
+<details>
+<summary><b>Cross-repo</b> <kbd>1 repository inspected</kbd> <kbd>0 open impacts</kbd></summary>
+
+<dl>
+<dd>
+
+[piaddys/ddys-portal](https://github.com/piaddys/ddys-portal) <kbd>Inspected</kbd>
+
+</dd>
+</dl>
+
+
+
+</details>
+
+<details>
+<summary><b>Cross-PR</b> <kbd>2 PRs inspected</kbd> <kbd>0 open impacts</kbd></summary>
+
+<dl>
+<dd>
+
+PR 815: DDYS-12023 fix: Tip onay imalatçı değişikliğinde firma unvanını düzenlenebilir yap <kbd>Inspected</kbd>  
+PR 655: DDYS-12018 fix: pin type-approval change manufacturer to the certificate's firm <kbd>Inspected</kbd>
+
+</dd>
+</dl>
+
+
+
+</details>
+
+</details>
+
+</details>
+
+<sub>Introducing Sonar's Review Agent. <a href=""https://community.sonarsource.com/t/now-available-in-beta-agentic-code-reviews-on-github-pull-requests/192393"">Learn more here</a>.</sub>",https://github.com/piaddys/ddys-application/pull/654#issuecomment-7732604644,bot
+ddys-application,654,655,bot_comment,4928290827,sonarqubecloud[bot],Bot,2026-12-15T11:01:40Z,src/main/java/tr/gov/uhdgm/ddys/application/service/impl/TypeApprovalChangeLifecycleServiceImpl.java,236,6349601569,4924574636,"Kontrol ettim: mevcut submit akışı sertifika firmasını kopyalayıp gönderilen başlığı ve adresi bu bloğa alıyor (`TypeApprovalChangeLifecycleServiceImpl.java:143-145`, `:237-245`). Böylece kurum kimliği ve VKN sertifikadaki firmada kalırken düzenlenen unvan submit edilen blokta korunuyor; belirttiğiniz test de bu davranışı doğruluyor. Eski `withSubmittedAddress` açıklaması artık geçerli değil. Unvanın onay sırasında `ddys-organization`'a yazılması ayrı kapsamda olduğundan, bulgunun submit sırasında başlığın kaybolduğu iddiası mevcut akış için geçerli değil.",https://github.com/piaddys/ddys-application/pull/654#discussion_r4928290827,bot
+ddys-application,654,655,bot_comment,7734037562,sonarqubecloud[bot],Bot,2026-12-15T11:56:39Z,,,,,"## [![Quality Gate Passed](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/checks/QualityGateBadge/qg-passed-20px.png 'Quality Gate Passed')](https://sonarcloud.io/dashboard?id=piaddys_ddys-application&pullRequest=654) **Quality Gate passed**  
+Issues  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 New issues](https://sonarcloud.io/project/issues?id=piaddys_ddys-application&pullRequest=654&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/accepted-16px.png '') [0 Accepted issues](https://sonarcloud.io/project/issues?id=piaddys_ddys-application&pullRequest=654&issueStatuses=ACCEPTED)
+
+Measures  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 Security Hotspots](https://sonarcloud.io/project/security_hotspots?id=piaddys_ddys-application&pullRequest=654&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [100.0% Coverage on New Code](https://sonarcloud.io/component_measures?id=piaddys_ddys-application&pullRequest=654&metric=new_coverage&view=list)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Duplication on New Code](https://sonarcloud.io/component_measures?id=piaddys_ddys-application&pullRequest=654&metric=new_duplicated_lines_density&view=list)  
+  
+<!-- sqra-placement-anchor -->
+[See analysis details on SonarQube Cloud](https://sonarcloud.io/dashboard?id=piaddys_ddys-application&pullRequest=654)
+
+",https://github.com/piaddys/ddys-application/pull/654#issuecomment-7734037562,bot
+ddys-application,655,655,bot_comment,4924579879,sonarqubecloud[bot],Bot,2026-12-15T05:11:14Z,src/main/java/tr/gov/uhdgm/ddys/application/service/impl/TypeApprovalChangeLifecycleServiceImpl.java,,6344828072,,"<details>
+<summary>💡 <b>Quality:</b> Submit refusal throws raw Feign/SystemException, not the interface's BRV</summary>
+
+`SubmitHydratingStrategy.hydrateForSubmit` says implementations throw `BusinessRuleViolationException` when the owning service cannot answer (SubmitHydratingStrategy.java:33-34). `EcmAuthorizedStrategy.lookupBeneficiary` follows that contract: it catches `RetryableException`, `IntegrationException`, `CallNotPermittedException` and downstream faults and turns them into a business-rule refusal.
+
+`TypeApprovalChangeStrategy.hydrateForSubmit` → `pinManufacturerForSubmit` does neither:
+- **Unreachable service:** when ddys-type-approval cannot be reached, the raw Feign or Resilience exception from `getCertificateWithRelated` propagates unchanged.
+- **No manufacturer on the certificate:** it throws `SystemException(LIFECYCLE_MISSING_MANUFACTURER_ORG)`.
+
+So a customer whose submit is refused under the new fail-closed behaviour gets a system/500-style error instead of the business-rule refusal the interface describes.
+
+**Fix:** catch these exceptions in `pinManufacturerForSubmit` (or in `hydrateForSubmit`) the way EcmAuthorizedStrategy does, and throw a `BusinessRuleViolationException` for both the unreachable case and the missing-manufacturer case.
+
+
+<!-- gitar:closure --><kbd>Resolved</kbd><!-- /gitar:closure -->
+<sub><!-- gitar:footer-start -->Was this helpful? React with 👍 / 👎<!-- gitar:footer-end --></sub>
+
+</details>",https://github.com/piaddys/ddys-application/pull/655#discussion_r4924579879,bot
+ddys-application,655,655,bot_comment,4924579992,sonarqubecloud[bot],Bot,2026-12-15T05:11:15Z,src/main/java/tr/gov/uhdgm/ddys/application/service/impl/TypeApprovalChangeLifecycleServiceImpl.java,245,6344828217,,"<details>
+<summary>ℹ️ <b>Cross-PR:</b> Portal's newly editable manufacturer title is silently discarded on submit · <a href=""https://github.com/piaddys/ddys-portal/pull/815"">piaddys/ddys-portal #815</a></summary>
+
+**Breaks when** this PR and [piaddys/ddys-portal#815](<https://github.com/piaddys/ddys-portal/pull/815>) both ship, in either order, and a customer edits the firm title in a MANUFACTURER_UPDATE and submits it.
+
+**How**
+
+1. [piaddys/ddys-portal#815](<https://github.com/piaddys/ddys-portal/pull/815>) makes the company-title field editable (`ManufacturerUpdateSection.tsx:48`).
+2. `pinManufacturerForSubmit` replaces the submitted manufacturer block with a copy of the certificate's firm (`TypeApprovalChangeLifecycleServiceImpl.java:129-131`).
+3. `withSubmittedAddress` takes only the address from the payload, so the edited title is dropped with no error (`TypeApprovalChangeLifecycleServiceImpl.java:138-143`).
+4. `keepingSubmittedIdentity` also restores the old manufacturer block on revision patches (`TypeApprovalChangeStrategy.java:125-140`).
+
+**Fix**
+
+- **This PR:** If title changes are meant to be allowed (DDYS-12023), overlay the submitted name in `withSubmittedAddress` while keeping the VKN and id pinned. Otherwise keep the current behaviour.
+- **[piaddys/ddys-portal#815](<https://github.com/piaddys/ddys-portal/pull/815>):** If the title stays locked, keep the title field read-only. Otherwise ship it together with a backend change that accepts the title.
+
+_Compared `8285e2e` with [piaddys/ddys-portal#815](<https://github.com/piaddys/ddys-portal/pull/815>) at `cd58379`_
+
+
+<!-- gitar:closure --><kbd>Resolved</kbd><!-- /gitar:closure -->
+<sub><!-- gitar:footer-start -->Was this helpful? React with 👍 / 👎<!-- gitar:footer-end --></sub>
+
+</details>",https://github.com/piaddys/ddys-application/pull/655#discussion_r4924579992,bot
+ddys-application,655,655,inline_comment,4928262696,nazifsurucu,User,2026-12-15T10:59:33Z,src/main/java/tr/gov/uhdgm/ddys/application/service/impl/TypeApprovalChangeLifecycleServiceImpl.java,,6349567358,4924579879,"Düzeltildi: `3ab09d1e0`, `94ca8134a`, `ce3865ed0` (test kolu ikizleri `30b26e06d`, `3d9b4ab1f`, `03ca3fbb8`).
+
+Pinin red yolları artık hep `BusinessRuleViolationException`:
+- bilinmeyen sertifika (`BUSINESS.NOT_FOUND`'lu 404) → `CHANGE_CERTIFICATE_NOT_FOUND`;
+- imalatçı yok ya da kuruluş için iş 404'ü → `LIFECYCLE_MISSING_MANUFACTURER_ORG`;
+- arıza ya da yanıt alınamayan çağrı → `CHANGE_MANUFACTURER_LOOKUP_UNAVAILABLE`;
+- kullanılamaz id → ret kurallara bırakılıyor.
+
+Pindeki `SystemException` yolu kaldırıldı. 403 ya da kodsuz 404 gibi diğer yanıtlar çözülmüş istisna olarak aynen geçiyor. Testler #654'teki yanıtta listelendi.
+",https://github.com/piaddys/ddys-application/pull/655#discussion_r4928262696,author_reply
+ddys-application,655,655,inline_comment,4928263132,nazifsurucu,User,2026-12-15T10:59:35Z,src/main/java/tr/gov/uhdgm/ddys/application/service/impl/TypeApprovalChangeLifecycleServiceImpl.java,245,6349567860,4924579992,"#654'teki 4924574636 yanıtıyla aynı. `3ab09d1e0`'den beri unvan gönderilen bloktan alınıyor (`pinManufacturerForSubmit_given_editedTitle_then_takeTheTitleFromThePayload`). Onayda unvanın yazılması DDYS-12023'te.
+",https://github.com/piaddys/ddys-application/pull/655#discussion_r4928263132,author_reply
+ddys-application,655,655,bot_comment,4928299669,sonarqubecloud[bot],Bot,2026-12-15T11:02:25Z,src/main/java/tr/gov/uhdgm/ddys/application/service/impl/TypeApprovalChangeLifecycleServiceImpl.java,76,6349612537,,"<details>
+<summary>⚠️ <b>Bug:</b> Submitted manufacturer title goes to review but is dropped on approval</summary>
+
+In this commit, `withSubmittedTitleAndAddress` copies `submitted.getName()` onto the pinned block (line 240). A manufacturer title sent through the API, or edited on the form, is now stored on the change and shown to the ministry reviewer. The class Javadoc (lines 71-75) and the `ChangeRequiredFieldsRule` doc both say the submitted title is *not* applied on approval: `applyInfoChange` re-hydrates the manufacturer from the certificate and overlays only the address. So a reviewer can approve a title change that the re-issued certificate and the organization record never get.
+
+This also goes against the PR's stated intent. The description says the read-only manufacturer title should no longer reach review after an API edit, and that only the address is taken from the payload. With this change the title passes through again, while the previous-manufacturer block shows the certificate's title as the 'before' value.
+
+There are two ways to fix this. Either keep the firm's title at submit, which restores the address-only pin. Or carry the title through `applyInfoChange`/`overlayManufacturerAddress` so that an approved title is written to ddys-organization and printed on the certificate.
+
+
+**Keep the certificate firm's title at submit; take only the address from the payload:**
+````
+OwnerOrganization pinned = ownerOrganizationCopyMapper.copy(firm);
+submitted.getContacts().stream()
+    .filter(contact -> contact != null && !RuleChecks.isBlank(contact.getAddress()))
+    .findFirst()
+    .ifPresent(address -> OrganizationAddresses.applyAddress(pinned, address));
+return pinned;
+````
+
+
+<!-- gitar:closure --><kbd>Acknowledged</kbd><!-- /gitar:closure -->
+<sub><!-- gitar:footer-start -->Was this helpful? React with 👍 / 👎<!-- gitar:footer-end --></sub>
+
+</details>",https://github.com/piaddys/ddys-application/pull/655#discussion_r4928299669,bot
+ddys-application,655,655,bot_comment,7732646532,sonarqubecloud[bot],Bot,2026-12-15T11:02:32Z,,,,,"<details>
+<summary><b>Code Review</b> <kbd>✅ Approved</kbd> <kbd>🟡 Medium risk</kbd> <kbd>3 closed / 3 findings</kbd></summary>
+
+Pinning manufacturer identity to the certificate and refusing unavailable lookups could block legitimate submissions during downstream outages.
+
+Pins the type-approval change manufacturer to the certificate’s firm while preserving the submitted address and locking read-only fields on submitted applications. The resolved findings addressed submit error handling and manufacturer-title handling; no open issues were found.
+
+<details>
+<summary><kbd>✅ 3 closed</kbd></summary>
+
+<details>
+<summary>✅ <b>Quality:</b> Submit refusal throws raw Feign/SystemException, not the interface's BRV</summary>
+
+> <kbd>📄 src/main/java/tr/gov/uhdgm/ddys/application/service/impl/TypeApprovalChangeLifecycleServiceImpl.java:117-127</kbd> <kbd>📄 src/main/java/tr/gov/uhdgm/ddys/application/strategy/impl/TypeApprovalChangeStrategy.java:163-165</kbd> <kbd>📄 src/main/java/tr/gov/uhdgm/ddys/application/strategy/SubmitHydratingStrategy.java:21-35</kbd>
+> `SubmitHydratingStrategy.hydrateForSubmit` says implementations throw `BusinessRuleViolationException` when the owning service cannot answer (SubmitHydratingStrategy.java:33-34). `EcmAuthorizedStrategy.lookupBeneficiary` follows that contract: it catches `RetryableException`, `IntegrationException`, `CallNotPermittedException` and downstream faults and turns them into a business-rule refusal.
+>
+> `TypeApprovalChangeStrategy.hydrateForSubmit` → `pinManufacturerForSubmit` does neither:
+> - **Unreachable service:** when ddys-type-approval cannot be reached, the raw Feign or Resilience exception from `getCertificateWithRelated` propagates unchanged.
+> - **No manufacturer on the certificate:** it throws `SystemException(LIFECYCLE_MISSING_MANUFACTURER_ORG)`.
+>
+> So a customer whose submit is refused under the new fail-closed behaviour gets a system/500-style error instead of the business-rule refusal the interface describes.
+>
+> **Fix:** catch these exceptions in `pinManufacturerForSubmit` (or in `hydrateForSubmit`) the way EcmAuthorizedStrategy does, and throw a `BusinessRuleViolationException` for both the unreachable case and the missing-manufacturer case.
+
+</details>
+
+<details>
+<summary>✅ <b>Cross-PR:</b> Portal's newly editable manufacturer title is silently discarded on submit</summary>
+
+> <kbd>📄 src/main/java/tr/gov/uhdgm/ddys/application/service/impl/TypeApprovalChangeLifecycleServiceImpl.java:129-143</kbd>
+> **Breaks when** this PR and piaddys/ddys-portal#815 both ship, in either order, and a customer edits the firm title in a MANUFACTURER_UPDATE and submits it.
+>
+> **How**
+>
+> 1. piaddys/ddys-portal#815 makes the company-title field editable (`ManufacturerUpdateSection.tsx:48`).
+> 2. `pinManufacturerForSubmit` replaces the submitted manufacturer block with a copy of the certificate's firm (`TypeApprovalChangeLifecycleServiceImpl.java:129-131`).
+> 3. `withSubmittedAddress` takes only the address from the payload, so the edited title is dropped with no error (`TypeApprovalChangeLifecycleServiceImpl.java:138-143`).
+> 4. `keepingSubmittedIdentity` also restores the old manufacturer block on revision patches (`TypeApprovalChangeStrategy.java:125-140`).
+>
+> **Fix**
+>
+> - **This PR:** If title changes are meant to be allowed (DDYS-12023), overlay the submitted name in `withSubmittedAddress` while keeping the VKN and id pinned. Otherwise keep the current behaviour.
+> - **piaddys/ddys-portal#815:** If the title stays locked, keep the title field read-only. Otherwise ship it together with a backend change that accepts the title.
+>
+> _Compared `8285e2e` with piaddys/ddys-portal#815 at `cd58379`_
+
+</details>
+
+<details>
+<summary>✅ <b>Bug:</b> Submitted manufacturer title goes to review but is dropped on approval</summary>
+
+> <kbd>📄 src/main/java/tr/gov/uhdgm/ddys/application/service/impl/TypeApprovalChangeLifecycleServiceImpl.java:70-76</kbd> <kbd>📄 src/main/java/tr/gov/uhdgm/ddys/application/service/impl/TypeApprovalChangeLifecycleServiceImpl.java:237-246</kbd> <kbd>📄 src/main/java/tr/gov/uhdgm/ddys/application/validation/rule/typeapprovalchange/ChangeRequiredFieldsRule.java:33-36</kbd> <kbd>📄 src/main/java/tr/gov/uhdgm/ddys/application/service/TypeApprovalChangeLifecycleService.java:48-50</kbd>
+> In this commit, `withSubmittedTitleAndAddress` copies `submitted.getName()` onto the pinned block (line 240). A manufacturer title sent through the API, or edited on the form, is now stored on the change and shown to the ministry reviewer. The class Javadoc (lines 71-75) and the `ChangeRequiredFieldsRule` doc both say the submitted title is *not* applied on approval: `applyInfoChange` re-hydrates the manufacturer from the certificate and overlays only the address. So a reviewer can approve a title change that the re-issued certificate and the organization record never get.
+>
+> This also goes against the PR's stated intent. The description says the read-only manufacturer title should no longer reach review after an API edit, and that only the address is taken from the payload. With this change the title passes through again, while the previous-manufacturer block shows the certificate's title as the 'before' value.
+>
+> There are two ways to fix this. Either keep the firm's title at submit, which restores the address-only pin. Or carry the title through `applyInfoChange`/`overlayManufacturerAddress` so that an approved title is written to ddys-organization and printed on the certificate.
+
+</details>
+
+</details>
+
+</details>
+
+<details>
+<summary><b>Verification</b> <kbd>Repos 1 inspected · PRs 3 inspected</kbd></summary>
+
+<details>
+<summary><b>Broader impact</b> <kbd>Repos 1 inspected</kbd> <kbd>PRs 3 inspected</kbd></summary>
+
+<details>
+<summary><b>Cross-repo</b> <kbd>1 repository inspected</kbd> <kbd>0 open impacts</kbd></summary>
+
+<dl>
+<dd>
+
+[piaddys/ddys-portal](https://github.com/piaddys/ddys-portal) <kbd>Inspected</kbd>
+
+</dd>
+</dl>
+
+
+
+</details>
+
+<details>
+<summary><b>Cross-PR</b> <kbd>3 PRs inspected</kbd> <kbd>0 open impacts</kbd></summary>
+
+<dl>
+<dd>
+
+PR 654: DDYS-12018 fix: pin type-approval change manufacturer to the certificate's firm <kbd>Inspected</kbd>  
+PR 656: DDYS-11674 refactor: return plain ResponseEntity bodies instead of the BPMN envelope <kbd>Inspected</kbd>  
+PR 815: DDYS-12023 fix: Tip onay imalatçı değişikliğinde firma unvanını düzenlenebilir yap <kbd>Inspected</kbd>
+
+</dd>
+</dl>
+
+
+
+</details>
+
+</details>
+
+</details>
+
+<sub>Introducing Sonar's Review Agent. <a href=""https://community.sonarsource.com/t/now-available-in-beta-agentic-code-reviews-on-github-pull-requests/192393"">Learn more here</a>.</sub>",https://github.com/piaddys/ddys-application/pull/655#issuecomment-7732646532,bot
+ddys-application,655,655,bot_comment,4928310602,sonarqubecloud[bot],Bot,2026-12-15T11:03:20Z,src/main/java/tr/gov/uhdgm/ddys/application/service/impl/TypeApprovalChangeLifecycleServiceImpl.java,,6349625605,4924579879,"Anlaşıldı. Aktardığınız commitlerde pin reddinin bilinmeyen sertifika, eksik imalatçı/kuruluş 404'ü ve erişilemeyen hizmet için `BusinessRuleViolationException`'a dönüştürüldüğünü; kullanılamaz kimliklerin ise red kurallarına bırakıldığını not ettim. Bu yürütmede değişiklikleri ve testleri bağımsız olarak doğrulamadım.",https://github.com/piaddys/ddys-application/pull/655#discussion_r4928310602,bot
+ddys-application,655,655,bot_comment,4928310603,sonarqubecloud[bot],Bot,2026-12-15T11:03:20Z,src/main/java/tr/gov/uhdgm/ddys/application/service/impl/TypeApprovalChangeLifecycleServiceImpl.java,245,6349625604,4924579992,Anlaşıldı. Aktardığınız üzere `3ab09d1e0` ile gönderilen unvan submit sırasında korunuyor ve testi mevcut; onay aşamasında unvanın yazılması ise DDYS-12023 kapsamında ayrı bir adım. Bu yürütmede ilgili kodu ve testi bağımsız olarak doğrulamadım.,https://github.com/piaddys/ddys-application/pull/655#discussion_r4928310603,bot
+ddys-application,655,655,bot_comment,7733849528,sonarqubecloud[bot],Bot,2026-12-15T11:50:01Z,,,,,"## [![Quality Gate Passed](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/checks/QualityGateBadge/qg-passed-20px.png 'Quality Gate Passed')](https://sonarcloud.io/dashboard?id=piaddys_ddys-application&pullRequest=655) **Quality Gate passed**  
+Issues  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 New issues](https://sonarcloud.io/project/issues?id=piaddys_ddys-application&pullRequest=655&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/accepted-16px.png '') [0 Accepted issues](https://sonarcloud.io/project/issues?id=piaddys_ddys-application&pullRequest=655&issueStatuses=ACCEPTED)
+
+Measures  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 Security Hotspots](https://sonarcloud.io/project/security_hotspots?id=piaddys_ddys-application&pullRequest=655&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [100.0% Coverage on New Code](https://sonarcloud.io/component_measures?id=piaddys_ddys-application&pullRequest=655&metric=new_coverage&view=list)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Duplication on New Code](https://sonarcloud.io/component_measures?id=piaddys_ddys-application&pullRequest=655&metric=new_duplicated_lines_density&view=list)  
+  
+<!-- sqra-placement-anchor -->
+[See analysis details on SonarQube Cloud](https://sonarcloud.io/dashboard?id=piaddys_ddys-application&pullRequest=655)
+
+",https://github.com/piaddys/ddys-application/pull/655#issuecomment-7733849528,bot

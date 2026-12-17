@@ -1,0 +1,84 @@
+name: Publish dashboard to Pages
+
+# Called by dashboard.yml after a push and by weekly.yml after a collection, so the
+# build and the check on what may reach the public site live in exactly one place.
+on:
+  workflow_call:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # The branch tip, not github.sha. When weekly.yml calls this after committing
+          # the week's reports, github.sha still points at the commit that started the
+          # run, so checking that out would publish yesterday's dashboard.
+          ref: ${{ github.ref }}
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      # dashboard.py and metrics.py import nothing outside the standard library, so there
+      # is no dependency step here on purpose.
+      - name: Rebuild both dashboards from the committed CSVs
+        run: python dashboard.py --lang all
+
+      - name: Fail if the rebuild does not match what was committed
+        run: |
+          # The pipeline is deterministic: the same CSVs must produce the same bytes. A
+          # difference here means the committed dashboard was not built from the
+          # committed data, so the page would not match its own evidence.
+          if ! git diff --quiet -- docs/dashboard.html docs/dashboard-tr.html; then
+            echo "Rebuilt dashboard differs from the committed one:"
+            git diff --stat -- docs/dashboard.html docs/dashboard-tr.html
+            exit 1
+          fi
+
+      - name: Assemble the site
+        run: |
+          mkdir -p _site
+          cp docs/dashboard.html _site/index.html
+          cp docs/dashboard-tr.html _site/tr.html
+          printf 'User-agent: *\nDisallow: /\n' > _site/robots.txt
+          touch _site/.nojekyll
+
+      # Everything in _site becomes publicly readable. Fail the build rather than publish
+      # a file nobody put here on purpose. The weekly reports under reports/ are
+      # deliberately not copied here: they carry review comment bodies, and putting them
+      # on the published site is a separate decision from keeping them in the repository.
+      - name: Refuse to publish unexpected files
+        run: |
+          unexpected=$(cd _site && find . -type f \
+            ! -name index.html ! -name tr.html ! -name robots.txt ! -name .nojekyll)
+          if [ -n "$unexpected" ]; then
+            echo "Unexpected files in _site:"
+            echo "$unexpected"
+            exit 1
+          fi
+          ls -la _site
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

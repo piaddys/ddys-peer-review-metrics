@@ -1,0 +1,132 @@
+name: Weekly peer review report
+
+# Collects the week that just closed, rebuilds every report, commits them and publishes
+# the dashboard. Safe to run more often than weekly and safe to re-run: weekly.py builds
+# every week from the first one to the end of the collection and a week already on disk
+# comes out identical, so a cron run that GitHub delays or skips is made up by the next
+# one with no gap in reports/.
+on:
+  schedule:
+    # Monday 05:37 UTC, 08:37 in Istanbul. Off the hour because most schedules sit on :00
+    # and GitHub delays its busiest minutes, and early enough that the report is waiting
+    # at the start of the week. The previous ISO week has just closed, so it is collected
+    # complete rather than half-finished.
+    - cron: "37 5 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: weekly-peer-review
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    # Generous because a cache miss means collecting the whole period again rather than
+    # the week's difference. A normal run finishes in two or three minutes.
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check the token before spending twenty minutes finding out
+        env:
+          TOKEN: ${{ secrets.PEER_REVIEW_TOKEN }}
+        run: |
+          if [ -z "$TOKEN" ]; then
+            echo "::error::PEER_REVIEW_TOKEN is not set in this repository's secrets."
+            echo "The built-in GITHUB_TOKEN cannot stand in for it: it reads only this"
+            echo "repository, while the collection reads ten others in the organization,"
+            echo "and it is capped at 1,000 requests an hour against this repo."
+            exit 1
+          fi
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - run: pip install -r requirements.txt
+
+      # raw/ holds 78 MB of API responses and stays out of git, but collect.py reuses every
+      # file already on disk. Restored, a run costs around 50 calls; from nothing it costs
+      # about 2,800 today and more every week as the period grows, which would eventually
+      # cross the 5,000-an-hour limit and leave the run sleeping until the reset.
+      #
+      # The key is unique per run so every run saves a fresh copy, and restore-keys picks
+      # up the newest one. GitHub drops a cache nobody touched for 7 days and a weekly
+      # schedule sits exactly on that edge, so a miss has to be survivable rather than
+      # fatal: on a miss the run simply collects the whole period again.
+      - name: Restore the collected evidence
+        uses: actions/cache@v4
+        with:
+          path: raw
+          key: raw-${{ github.run_id }}
+          restore-keys: raw-
+
+      - name: Collect, measure and build every week
+        env:
+          PEER_REVIEW_TOKEN: ${{ secrets.PEER_REVIEW_TOKEN }}
+        run: |
+          # The window start lives in the manifest, so it cannot drift away from the
+          # evidence already collected under that start.
+          SINCE=$(python -c "import json; print(json.load(open('raw/_meta/sample_manifest.json'))['cutoff_utc'])")
+          echo "Window starts $SINCE"
+          python run.py --since "$SINCE"
+
+      - name: Commit the reports
+        id: commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # raw/ itself stays out of git: it is 78 MB of API responses and .gitignore
+          # already excludes everything under it except the manifest and the two inputs.
+          git add data docs logs reports raw/_meta/sample_manifest.json
+          if git diff --cached --quiet; then
+            echo "Nothing changed since the last run; no commit."
+          else
+            git commit -m "Weekly peer review report: week ending $(date -u -d '1 day ago' +%Y-%m-%d)"
+            git push
+          fi
+
+      - name: Say what came out
+        run: |
+          echo "### Weekly peer review report" >> "$GITHUB_STEP_SUMMARY"
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          head -1 reports/history.csv >> "$GITHUB_STEP_SUMMARY"
+          tail -3 reports/history.csv >> "$GITHUB_STEP_SUMMARY"
+
+      # A scheduled run has nobody watching it. GitHub emails only whoever last touched
+      # the cron line, which is easy to lose, so a failure is also written down where the
+      # whole team can see it.
+      - name: Report a failure as an issue
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          TITLE="Weekly peer review report failed"
+          BODY="The scheduled run did not finish: $RUN_URL
+
+          The published dashboard still shows the previous week; nothing was overwritten.
+          Re-run it from the Actions tab once the cause is fixed. weekly.py fills in every
+          week it finds missing, so a skipped week leaves no gap once a run succeeds."
+          NUM=$(gh issue list --state open --search "$TITLE in:title" --json number --jq '.[0].number // empty')
+          if [ -n "$NUM" ]; then
+            gh issue comment "$NUM" --body "$BODY"
+          else
+            gh issue create --title "$TITLE" --body "$BODY"
+          fi
+
+  publish:
+    needs: collect
+    uses: ./.github/workflows/publish.yml
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
