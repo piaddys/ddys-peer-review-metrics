@@ -31,7 +31,12 @@ jobs:
     # the week's difference. A normal run finishes in two or three minutes.
     timeout-minutes: 90
     steps:
+      # The workflow has to live on the default branch for a schedule to fire at all, but
+      # an organization ruleset requires a pull request on that branch, so nothing can be
+      # pushed to it. The run therefore works on the data branch from start to finish.
       - uses: actions/checkout@v4
+        with:
+          ref: dashboard
 
       - name: Check the token before spending twenty minutes finding out
         env:
@@ -91,7 +96,7 @@ jobs:
             echo "Nothing changed since the last run; no commit."
           else
             git commit -m "Weekly peer review report: week ending $(date -u -d '1 day ago' +%Y-%m-%d)"
-            git push
+            git push origin HEAD:dashboard
           fi
 
       - name: Say what came out
@@ -126,6 +131,8 @@ jobs:
   publish:
     needs: collect
     uses: ./.github/workflows/publish.yml
+    with:
+      ref: dashboard
     permissions:
       contents: read
       pages: write

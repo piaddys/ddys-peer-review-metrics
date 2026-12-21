@@ -4,6 +4,14 @@ name: Publish dashboard to Pages
 # build and the check on what may reach the public site live in exactly one place.
 on:
   workflow_call:
+    inputs:
+      ref:
+        description: >
+          Branch to build and publish. Defaults to the branch that carries the generated
+          data, because the default branch cannot hold it: an organization ruleset
+          requires a pull request there, so the weekly run can never push to it.
+        type: string
+        default: dashboard
   workflow_dispatch:
 
 permissions:
@@ -21,10 +29,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          # The branch tip, not github.sha. When weekly.yml calls this after committing
-          # the week's reports, github.sha still points at the commit that started the
-          # run, so checking that out would publish yesterday's dashboard.
-          ref: ${{ github.ref }}
+          # The data branch at its tip, not github.sha and not the caller's ref. The
+          # scheduled run starts on the default branch, which carries no reports, and
+          # github.sha names the commit that began the run rather than the one the
+          # weekly job has just pushed.
+          ref: ${{ inputs.ref || 'dashboard' }}
 
       - uses: actions/setup-python@v5
         with:

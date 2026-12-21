@@ -78,6 +78,19 @@ the window moves past it, it is reported as dropped instead of stopping the run.
 **Run workflow**, then commits `data/`, `docs/`, `reports/`, the log and the manifest, and publishes
 the dashboard through `publish.yml`.
 
+**Two branches, and why.** The organization ruleset `docs-tooling-pr-reviewing` requires a pull
+request on whatever branch is the default, and its bypass list is empty, so no automation can push
+there. A scheduled workflow, meanwhile, fires only from the default branch. The two constraints
+together mean the run cannot write where it starts:
+
+- `setup` is the default branch. It carries the code and the two workflow files, and changes to it
+  go through a pull request. The schedule fires from here.
+- `dashboard` carries the generated output. The weekly run checks it out, works on it, commits to
+  it and publishes it, and GitHub Pages serves it.
+
+Both branches hold the same code. When the code changes, the pull request lands on `setup` and
+`setup` is then merged into `dashboard`, which is where the run will pick it up.
+
 A week means **the approvals submitted in it**, taken from `approved_at`. That field never changes
 once written, so a past week always rebuilds identically. The collection window uses `updated_at`,
 which only ever moves forward, so it cannot be used to reconstruct a week that has passed.
@@ -92,7 +105,7 @@ Three things have to be set in the repository for it to run at all:
 | What | Where | Why |
 |---|---|---|
 | `PEER_REVIEW_TOKEN` secret | Settings → Secrets and variables → Actions | The built-in `GITHUB_TOKEN` reads only this repository, while the collection reads ten others, and it is capped at 1,000 requests an hour against this repo when a run takes closer to 1,400. A fine-grained PAT or a GitHub App token needs, on the sample repos, **Metadata: read** (mandatory for any fine-grained token), **Pull requests: read** for the PR list, PR details, reviews and review comments, and **Issues: read** for `/issues/{n}/timeline` and `/issues/comments`, which are issue endpoints even though they serve pull requests. On the organization it needs **Members: read** for `/orgs/{org}/teams` and team membership. An organization owner has to approve it. Leaving Issues out is the easy mistake: everything works until the timeline fetch, which is where dismissals and review requests come from. |
-| Default branch | Settings → General | A `schedule` trigger fires only from the default branch. |
+| Default branch | Settings → General | A `schedule` trigger fires only from the default branch, so `weekly.yml` and `publish.yml` have to live there. They reach it through a pull request like any other change. |
 | Pages source: GitHub Actions | Settings → Pages | `publish.yml` deploys the artifact; it does not publish a branch folder. |
 
 `raw/` is cached between runs with `actions/cache`. It stays out of git, and `collect.py` reuses every
