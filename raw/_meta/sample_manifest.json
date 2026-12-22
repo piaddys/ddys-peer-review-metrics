@@ -2,7 +2,7 @@
   "purpose": "CMMI L3 Peer Review evidence - raw PR review data SAMPLE",
   "org": "piaddys",
   "run_started_utc": "2026-11-04T08:00:11Z",
-  "window_days": 71,
+  "window_days": 78,
   "window_field": "updated_at",
   "cutoff_utc": "2026-10-05T08:00:11Z",
   "api_version": "2022-11-28",
@@ -20,68 +20,68 @@
   ],
   "per_repo": {
     "ddys-task-assignment": {
-      "pr_count": 21,
-      "files_reused_from_disk": 63,
-      "completed_utc": "2026-12-15T14:03:05Z",
-      "api_calls": 72
+      "pr_count": 24,
+      "files_reused_from_disk": 57,
+      "completed_utc": "2026-12-22T15:24:26Z",
+      "api_calls": 90
     },
     "ddys-portal": {
-      "pr_count": 289,
-      "files_reused_from_disk": 874,
-      "completed_utc": "2026-12-15T14:02:51Z",
-      "api_calls": 896
+      "pr_count": 310,
+      "files_reused_from_disk": 940,
+      "completed_utc": "2026-12-22T15:23:44Z",
+      "api_calls": 991
     },
     "ddys-application": {
-      "pr_count": 167,
-      "files_reused_from_disk": 509,
-      "completed_utc": "2026-12-15T14:02:53Z",
-      "api_calls": 524
+      "pr_count": 197,
+      "files_reused_from_disk": 548,
+      "completed_utc": "2026-12-22T15:23:53Z",
+      "api_calls": 585
     },
     "ddys-bpmn-engine": {
-      "pr_count": 69,
-      "files_reused_from_disk": 204,
-      "completed_utc": "2026-12-15T14:02:55Z",
-      "api_calls": 222
+      "pr_count": 74,
+      "files_reused_from_disk": 201,
+      "completed_utc": "2026-12-22T15:23:57Z",
+      "api_calls": 246
     },
     "application-model": {
-      "pr_count": 49,
+      "pr_count": 54,
       "files_reused_from_disk": 144,
-      "completed_utc": "2026-12-15T14:02:57Z",
-      "api_calls": 159
-    },
-    "ddys-notification": {
-      "pr_count": 18,
-      "files_reused_from_disk": 54,
-      "completed_utc": "2026-12-15T14:02:57Z",
-      "api_calls": 63
-    },
-    "ddys-report": {
-      "pr_count": 57,
-      "files_reused_from_disk": 171,
-      "completed_utc": "2026-12-15T14:02:58Z",
+      "completed_utc": "2026-12-22T15:24:00Z",
       "api_calls": 180
     },
+    "ddys-notification": {
+      "pr_count": 19,
+      "files_reused_from_disk": 51,
+      "completed_utc": "2026-12-22T15:24:02Z",
+      "api_calls": 72
+    },
+    "ddys-report": {
+      "pr_count": 63,
+      "files_reused_from_disk": 168,
+      "completed_utc": "2026-12-22T15:24:06Z",
+      "api_calls": 204
+    },
     "definition-model": {
-      "pr_count": 94,
+      "pr_count": 106,
       "files_reused_from_disk": 280,
-      "completed_utc": "2026-12-15T14:03:00Z",
-      "api_calls": 303
+      "completed_utc": "2026-12-22T15:24:13Z",
+      "api_calls": 347
     },
     "ddys-definition": {
-      "pr_count": 92,
+      "pr_count": 106,
       "files_reused_from_disk": 275,
-      "completed_utc": "2026-12-15T14:03:02Z",
-      "api_calls": 296
+      "completed_utc": "2026-12-22T15:24:21Z",
+      "api_calls": 347
     },
     "notification-model": {
-      "pr_count": 13,
-      "files_reused_from_disk": 39,
-      "completed_utc": "2026-12-15T14:03:04Z",
-      "api_calls": 48
+      "pr_count": 14,
+      "files_reused_from_disk": 36,
+      "completed_utc": "2026-12-22T15:24:22Z",
+      "api_calls": 57
     }
   },
-  "total_api_calls": 2763,
-  "updated_utc": "2026-12-15T14:03:05Z",
+  "total_api_calls": 3119,
+  "updated_utc": "2026-12-22T15:24:26Z",
   "window_mode": "fixed",
   "window_start_utc": "2026-10-05T08:00:11Z"
 }

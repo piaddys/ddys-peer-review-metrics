@@ -40,3 +40,18 @@
 2026-12-15T14:03:05Z repo=ddys-task-assignment prs=21 refetched=0 unchanged=21 api_calls=3 reused=63 elapsed=1.0s ratelimit_remaining=4490
 2026-12-15T14:03:05Z RUN end api_calls_this_run=50
 2026-12-15T14:03:06Z teams=11 members=56 api_calls=12 reused=0 ratelimit_remaining=4478
+2026-12-22T15:23:22Z RUN start org=piaddys mode=fixed cutoff=2026-10-05T08:00:11Z repos=ddys-portal,ddys-application,ddys-bpmn-engine,application-model,ddys-notification,ddys-report,definition-model,ddys-definition,notification-model,ddys-task-assignment
+2026-12-22T15:23:36Z repo=ddys-portal prs=310 refetched=24 unchanged=286 api_calls=85 reused=865 elapsed=13.6s ratelimit_remaining=4945
+2026-12-22T15:23:40Z RUN start org=piaddys mode=fixed cutoff=2026-10-05T08:00:11Z repos=ddys-portal,ddys-application,ddys-bpmn-engine,application-model,ddys-notification,ddys-report,definition-model,ddys-definition,notification-model,ddys-task-assignment
+2026-12-22T15:23:44Z repo=ddys-portal prs=310 refetched=0 unchanged=310 api_calls=10 reused=940 elapsed=4.3s ratelimit_remaining=4945
+2026-12-22T15:23:53Z repo=ddys-application prs=197 refetched=16 unchanged=181 api_calls=61 reused=548 elapsed=9.1s ratelimit_remaining=4864
+2026-12-22T15:23:57Z repo=ddys-bpmn-engine prs=74 refetched=7 unchanged=67 api_calls=24 reused=201 elapsed=3.7s ratelimit_remaining=4849
+2026-12-22T15:24:00Z repo=application-model prs=54 refetched=6 unchanged=48 api_calls=21 reused=144 elapsed=3.4s ratelimit_remaining=4836
+2026-12-22T15:24:02Z repo=ddys-notification prs=19 refetched=2 unchanged=17 api_calls=9 reused=51 elapsed=1.9s ratelimit_remaining=4831
+2026-12-22T15:24:06Z repo=ddys-report prs=63 refetched=7 unchanged=56 api_calls=24 reused=168 elapsed=4.0s ratelimit_remaining=4816
+2026-12-22T15:24:13Z repo=definition-model prs=106 refetched=13 unchanged=93 api_calls=44 reused=280 elapsed=6.8s ratelimit_remaining=4787
+2026-12-22T15:24:21Z repo=ddys-definition prs=106 refetched=15 unchanged=91 api_calls=51 reused=275 elapsed=7.6s ratelimit_remaining=4754
+2026-12-22T15:24:22Z repo=notification-model prs=14 refetched=2 unchanged=12 api_calls=9 reused=36 elapsed=1.8s ratelimit_remaining=4750
+2026-12-22T15:24:26Z repo=ddys-task-assignment prs=24 refetched=5 unchanged=19 api_calls=18 reused=57 elapsed=3.1s ratelimit_remaining=4738
+2026-12-22T15:24:26Z RUN end api_calls_this_run=271
+2026-12-22T15:24:27Z teams=11 members=56 api_calls=12 reused=0 ratelimit_remaining=4833
