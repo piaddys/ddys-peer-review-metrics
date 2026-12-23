@@ -29,10 +29,19 @@ import metrics as M
 
 ROOT = Path(__file__).resolve().parent
 OUTPUTS = {"en": ROOT / "docs" / "dashboard.html", "tr": ROOT / "docs" / "dashboard-tr.html"}
+# Set by --week: the Monday of the single week this page covers, or None for the whole
+# collected period. Forwarded to metrics.WINDOW, which does the filtering.
+WEEK: str | None = None
 RAW = ROOT / "raw"
 BNAMES = [b[0] for b in M.BUCKETS]
 STATE_COLORS = {"APPROVED": "var(--c-approve)", "CHANGES_REQUESTED": "var(--c-change)",
                 "COMMENTED": "var(--c-comment)"}
+MONTHS = {
+    "en": ["January", "February", "March", "April", "May", "June", "July", "August",
+           "September", "October", "November", "December"],
+    "tr": ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos",
+           "Eylül", "Ekim", "Kasım", "Aralık"],
+}
 
 esc = html.escape
 
@@ -65,6 +74,17 @@ class Locale:
     def day(self, d) -> str:
         """Short week label on the chart axis."""
         return d.strftime("%b %d") if self.lang == "en" else d.strftime("%d.%m")
+
+    def date_range(self, start, end) -> str:
+        """A week written the way a reader would: 7-13 Aralık 2026. Month and year are
+        repeated only when the week crosses one, which several of them do."""
+        m = MONTHS[self.lang]
+        if start.year != end.year:
+            return (f"{start.day} {m[start.month - 1]} {start.year} - "
+                    f"{end.day} {m[end.month - 1]} {end.year}")
+        if start.month != end.month:
+            return f"{start.day} {m[start.month - 1]} - {end.day} {m[end.month - 1]} {end.year}"
+        return f"{start.day}-{end.day} {m[start.month - 1]} {start.year}"
 
 
 def link(url: str, text: str) -> str:
@@ -113,8 +133,13 @@ def weekly_chart(reviews, loc: Locale, t: dict) -> str:
     for v in reviews:
         counts[monday(v["submitted_at"])][v["original_state"]] += 1
     W, H, L, B, T = 560, 260, 40, 40, 16
-    top = max(sum(c.values()) for c in counts.values())
-    top = int(-(-top // 20) * 20)
+    legend = "".join(f'<span><i style="background:{STATE_COLORS[s]}"></i>{t["state_legend"][s]}</span>'
+                     for s in states)
+    # A window with no reviews draws an empty frame instead of dividing by zero, and
+    # the axis keeps four readable steps even when the busiest week is tiny.
+    if not weeks:
+        return f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="{t["aria_weekly"]}"></svg>', legend, []
+    top = max(20, int(-(-max(sum(c.values()) for c in counts.values()) // 20) * 20))
     pw, ph = W - L - 10, H - B - T
     bw = pw / len(weeks)
     out = [f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="{t["aria_weekly"]}">']
@@ -137,8 +162,6 @@ def weekly_chart(reviews, loc: Locale, t: dict) -> str:
         out.append(f'<text x="{x + bw*0.32:.1f}" y="{y0-5:.1f}" class="val" text-anchor="middle">{loc.int(total)}</text>')
         out.append(f'<text x="{x + bw*0.32:.1f}" y="{H-B+16}" class="ax" text-anchor="middle">{loc.day(w)}</text>')
     out.append("</svg>")
-    legend = "".join(f'<span><i style="background:{STATE_COLORS[s]}"></i>{t["state_legend"][s]}</span>'
-                     for s in states)
     return "\n".join(out), legend, weeks
 
 
@@ -146,7 +169,10 @@ def bucket_chart(by_bucket, loc: Locale, t: dict) -> str:
     """Two aligned panels over the same five buckets: comment-free rate, then findings per PR."""
     W, L, R = 560, 46, 10
     pw = W - L - R
-    bw = pw / len(BNAMES)
+    # Only the buckets this window actually filled. A quiet window can leave one
+    # empty, and an empty bucket has no rate and no mean to draw.
+    names = [b for b in BNAMES if by_bucket.get(b)]
+    bw = pw / len(names)
     out = [f'<svg viewBox="0 0 {W} 330" role="img" aria-label="{t["aria_bucket"]}">']
     # Panel A: comment-free rate, 0-100%
     T, ph = 40, 100
@@ -155,7 +181,7 @@ def bucket_chart(by_bucket, loc: Locale, t: dict) -> str:
         y = T + ph - ph * p / 100
         out.append(f'<line x1="{L}" x2="{W-R}" y1="{y:.1f}" y2="{y:.1f}" class="grid"/>'
                    f'<text x="{L-6}" y="{y+4:.1f}" class="ax" text-anchor="end">{loc.pct(p, 0)}</text>')
-    for k, b in enumerate(BNAMES):
+    for k, b in enumerate(names):
         rs = by_bucket[b]
         rate = 100 * sum(r["comment_free"] for r in rs) / len(rs)
         x = L + k * bw + bw * 0.2
@@ -165,15 +191,15 @@ def bucket_chart(by_bucket, loc: Locale, t: dict) -> str:
                    f'<text x="{x+bw*0.3:.1f}" y="{T+ph-h-5:.1f}" class="val" text-anchor="middle">{loc.pct(rate)}</text>')
     # Panel B: findings per PR, median and mean
     T2, ph2 = 182, 100
-    means = {b: st.mean(r["findings"] for r in by_bucket[b]) for b in BNAMES}
-    meds = {b: float(st.median(r["findings"] for r in by_bucket[b])) for b in BNAMES}
-    top = max(1.0, max(means.values()) * 1.15)
+    means = {b: st.mean(r["findings"] for r in by_bucket[b]) for b in names}
+    meds = {b: float(st.median(r["findings"] for r in by_bucket[b])) for b in names}
+    top = max(1.0, max(means.values(), default=0.0) * 1.15)
     out.append(f'<text x="{L}" y="{T2-10}" class="panel">{t["panel_findings"]}</text>')
     for v in (0, top / 2, top):
         y = T2 + ph2 - ph2 * v / top
         out.append(f'<line x1="{L}" x2="{W-R}" y1="{y:.1f}" y2="{y:.1f}" class="grid"/>'
                    f'<text x="{L-6}" y="{y+4:.1f}" class="ax" text-anchor="end">{loc.num(v)}</text>')
-    for k, b in enumerate(BNAMES):
+    for k, b in enumerate(names):
         x = L + k * bw + bw * 0.14
         for j, (val, cls, name) in enumerate(((meds[b], "bar-med", t["median"]), (means[b], "bar-mean", t["mean"]))):
             h = ph2 * val / top
@@ -189,6 +215,8 @@ def bucket_chart(by_bucket, loc: Locale, t: dict) -> str:
 
 
 def spark(rates, loc: Locale, t: dict) -> str:
+    if not rates:
+        return ""
     W, H = 220, 64
     bw = W / len(rates)
     out = [f'<svg viewBox="0 0 {W} {H+16}" class="spark" role="img" aria-label="{t["aria_spark"]}">']
@@ -210,13 +238,19 @@ def render(lang: str, data) -> Path:
     loc, t0 = Locale(lang), TEXT[lang]
     by_bucket = M.groups(rows, lambda r: r["bucket"])
     n = len(rows)
+    if not n:
+        raise SystemExit(
+            "dashboard.py: no measured PR in this window, so there is nothing to draw. "
+            "Refusing to publish an empty page; the previous dashboard stays up. "
+            "Check logs/collect.log and raw/_meta/sample_manifest.json.")
     end = max(v["completed_utc"] for v in manifest["per_repo"].values())
 
     cf = sum(r["comment_free"] for r in rows)
     hours = [r["hours"] for r in rows]
     h_q1, h_med, h_q3 = q(hours)
     over24 = sum(h > 24 for h in hours)
-    rates = [(b, 100 * sum(r["comment_free"] for r in by_bucket[b]) / len(by_bucket[b])) for b in BNAMES]
+    rates = [(b, 100 * sum(r["comment_free"] for r in by_bucket[b]) / len(by_bucket[b]))
+             for b in BNAMES if by_bucket.get(b)]
     tot_f = sum(r["findings"] for r in rows)
     kloc = sum(r["size"] for r in rows) / 1000
     one = sum(r["rounds"] == 1 for r in rows)
@@ -226,7 +260,7 @@ def render(lang: str, data) -> Path:
 
     weekly_svg, weekly_legend, weeks = weekly_chart(reviews, loc, t0)
     bucket_svg, meds, means = bucket_chart(by_bucket, loc, t0)
-    partial = datetime.strptime(end, "%Y-%m-%dT%H:%M:%SZ").date() < weeks[-1] + timedelta(days=6)
+    partial = bool(weeks) and datetime.strptime(end, "%Y-%m-%dT%H:%M:%SZ").date() < weeks[-1] + timedelta(days=6)
 
     # Every number that appears in prose, formatted for this locale.
     v = dict(
@@ -236,12 +270,23 @@ def render(lang: str, data) -> Path:
         cf=loc.int(cf), h_q1=loc.num(h_q1), h_q3=loc.num(h_q3), over24=loc.int(over24),
         b_first=rates[0][0], b_last=rates[-1][0], r_first=loc.pct(rates[0][1]), r_last=loc.pct(rates[-1][1]),
         tot_f=loc.int(tot_f), kloc=loc.num(kloc), f_per_h=loc.num(tot_f / sum(hours), 3),
-        n_reviews=loc.int(len(reviews)), week=loc.day(weeks[-1]), end=loc.utc(end),
+        n_reviews=loc.int(len(reviews)), week=loc.day(weeks[-1]) if weeks else "", end=loc.utc(end),
         n_promo=loc.int(reasons["promotion"]), n_dup=loc.int(reasons["duplicate_of"]),
         n_unapproved=loc.int(len(kept) - n), n_findings=loc.int(tot_f),
         n_author_comments=loc.int(sum("author_comment" in r["excluded_reason"] for r in rv)),
         n_sonar=loc.int(sum(1 for f in findings if f["user"] == "sonarqubecloud[bot]")),
+        # Every string in the table is formatted below, the weekly variants included, so
+        # this has to exist even on the main panel, where no week is set.
+        week_range="",
     )
+    if WEEK:
+        lo, hi = M.week_bounds(WEEK)
+        v["window"] = f"{loc.utc(lo)} → {loc.utc(hi)}"
+        monday = datetime.strptime(WEEK, "%Y-%m-%d").date()
+        v["week_range"] = loc.date_range(monday, monday + timedelta(days=6))
+        # Heading and tab title say which week this is: seven files all called
+        # "Peer Review Evidence" are indistinguishable once saved or printed.
+        t0 = dict(t0, h1=t0["h1_week"], page_title=t0["page_title_week"])
     v["partial_note"] = t0["partial"].format(**v) if partial else ""
     # Page strings get the prose values; chart/JS templates (tip_*, count_js) keep their own placeholders.
     t = {k: x.format(**v) if isinstance(x, str) and k != "count_js" and not k.startswith("tip_") else x
@@ -285,7 +330,8 @@ def render(lang: str, data) -> Path:
     out = OUTPUTS[lang]
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(page, encoding="utf-8")
-    print(f"wrote {out.relative_to(ROOT)} ({out.stat().st_size/1024:.0f} KB): {n} PRs, {len(reviews)} reviews")
+    print(f"wrote {M.relative(out)} ({out.stat().st_size/1024:.0f} KB): "
+          f"{n} PRs, {len(reviews)} reviews")
     return out
 
 
@@ -293,7 +339,19 @@ def main():
     ap = argparse.ArgumentParser(description="Build the peer-review dashboard.")
     ap.add_argument("--lang", choices=["en", "tr", "all"], default="en",
                     help="en -> docs/dashboard.html, tr -> docs/dashboard-tr.html, all -> both (default en)")
+    ap.add_argument("--week", metavar="MONDAY",
+                    help="build a report for the ISO week starting this Monday, counting the "
+                         "approvals submitted in it, e.g. 2026-11-09")
+    ap.add_argument("--out-dir", metavar="DIR",
+                    help="write dashboard.html / dashboard-tr.html here instead of docs/")
     args = ap.parse_args()
+    global WEEK
+    if args.week:
+        WEEK = args.week
+        M.WINDOW = M.week_bounds(args.week)
+    if args.out_dir:
+        d = Path(args.out_dir)
+        OUTPUTS["en"], OUTPUTS["tr"] = d / "dashboard.html", d / "dashboard-tr.html"
     data = build()
     for lang in (["en", "tr"] if args.lang == "all" else [args.lang]):
         render(lang, data)
@@ -310,12 +368,13 @@ TEXT = {
     "en": dict(
         html_lang="en",
         page_title="Peer Review Evidence",
+        page_title_week="Peer Review Evidence · Weekly Report {week_range}",
         h1="Peer Review Evidence — piaddys",
+        h1_week="Peer Review Evidence — piaddys · Weekly Report, {week_range}",
         sub="CMMI Level 3 · Peer Review process area · GitHub pull request reviews",
         meta_window="Window (PR <code>updated_at</code>): <b>{window}</b>",
         meta_repos="Repositories: <b>{n_repos}</b>",
         meta_prs="PRs measured: <b>{n}</b> <span>(of {n_kept} kept, {n_all} collected)</span>",
-        note="This is a {days}-day sample of {n_repos} repositories, not the full organization.",
         cards_aria="Measurements",
         tagline="Primary measure",
         card_rounds_title="Review rounds",
@@ -397,34 +456,35 @@ TEXT = {
     "tr": dict(
         html_lang="tr",
         page_title="Peer Review Kanıtları",
+        page_title_week="Peer Review Kanıtları · Haftalık Rapor {week_range}",
         h1="Peer Review Kanıtları — piaddys",
+        h1_week="Peer Review Kanıtları — piaddys · Haftalık Rapor, {week_range}",
         sub="CMMI Seviye 3 · Peer Review süreç alanı · GitHub pull request review'ları",
         meta_window="Zaman aralığı (PR <code>updated_at</code>): <b>{window}</b>",
         meta_repos="Repo sayısı: <b>{n_repos}</b>",
         meta_prs="Ölçülen PR: <b>{n}</b> <span>(hariç tutulmayan {n_kept}, toplanan {n_all} PR içinden)</span>",
-        note="Bu, organizasyonun tamamı değil; {n_repos} repo'dan alınmış {days} günlük bir örneklemdir.",
         cards_aria="Ölçümler",
         tagline="Temel ölçüt",
-        card_rounds_title="İnceleme turu (review rounds)",
+        card_rounds_title="İnceleme turu",
         card_rounds_desc="Approval'a kadar gerçekleşen review alışverişleri",
         card_rounds_unit="medyan",
         card_rounds_reading="{n} PR'ın {one} tanesi ({one_pct}) tek turda approve edildi; {multi} tanesinde iki "
                             "veya daha fazla tur oldu.",
-        card_cf_title="Yorumsuz onay oranı (comment-free approvals)",
+        card_cf_title="Yorumsuz onay oranı",
         card_cf_desc="Reviewer yorumu ve change request içermeyen approval'lar",
         card_cf_unit="",
         card_cf_reading="{n} approval'ın {cf} tanesi.",
-        card_time_title="Onay süresi (time to approval)",
+        card_time_title="Onay süresi",
         card_time_desc="PR'ın açılmasından ilk approval'a kadar geçen süre",
         card_time_unit="saat, medyan",
         card_time_reading="Q1 {h_q1} saat, Q3 {h_q3} saat; {n} PR'ın {over24} tanesi 24 saatten uzun sürdü.",
-        card_depth_title="Değişiklik boyutuna göre inceleme derinliği (review depth by change size)",
+        card_depth_title="Değişiklik boyutuna göre inceleme derinliği",
         card_depth_desc="Yorumsuz onay oranının değişen satır sayısına göre değişimi",
         card_depth_unit="",
         card_depth_reading="Yorumsuz onay oranı {b_first} satırlık PR'larda {r_first}, {b_last} satırlık "
                            "PR'larda {r_last}.",
-        card_density_title="Bulgu yoğunluğu (finding density)",
-        card_density_desc="İncelenen bin satır başına bulgu (finding) sayısı",
+        card_density_title="Bulgu yoğunluğu",
+        card_density_desc="İncelenen bin satır başına bulgu sayısı",
         card_density_unit="KLOC başına",
         card_density_reading="{kloc} KLOC üzerinde {tot_f} bulgu; onay süresinin saati başına {f_per_h}.",
         table_h2="Ölçülen pull request'ler",
@@ -526,8 +586,6 @@ h2 {{ font-size:18px; margin:40px 0 4px; }}
 .sub {{ color:var(--muted); margin:0 0 14px; }}
 .meta {{ display:flex; flex-wrap:wrap; gap:8px 22px; color:var(--muted); font-size:14px; }}
 .meta b {{ color:var(--text); font-weight:600; }}
-.note {{ margin-top:10px; padding:8px 12px; border-left:3px solid var(--accent); background:var(--accent-soft);
-  font-size:14px; border-radius:0 6px 6px 0; }}
 .cards {{ display:grid; grid-template-columns:1fr 1.45fr 1fr 1.45fr 1fr; gap:14px; margin-top:22px; }}
 .card {{ background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:16px 16px 14px;
   display:flex; flex-direction:column; gap:6px; }}
@@ -595,7 +653,6 @@ footer b {{ color:var(--text); }}
     <span>{t[meta_repos]}</span>
     <span>{t[meta_prs]}</span>
   </div>
-  <div class="note">{t[note]}</div>
 </header>
 
 <section class="cards" aria-label="{t[cards_aria]}">

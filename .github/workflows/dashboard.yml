@@ -1,0 +1,19 @@
+name: Build and publish dashboard
+
+on:
+  push:
+    branches: [dashboard]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  publish:
+    uses: ./.github/workflows/publish.yml
+    permissions:
+      contents: read
+      pages: write
+      id-token: write

@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import csv
 import json
+import re
 from collections import Counter, defaultdict
 from datetime import datetime
 
@@ -16,6 +17,8 @@ import metrics as M
 
 OUT = D.ROOT / "docs" / "internal-notes.md"
 FAST_MERGE_S = 60
+STATE_WORDS = {"CHANGES_REQUESTED": "requests changes", "APPROVED": "approves",
+               "COMMENTED": "comments"}
 
 
 def t(s: str) -> datetime:
@@ -49,47 +52,121 @@ def main():
     w(f"Population: the {n} measured PRs on the dashboard, unless a section says otherwise. "
       f"Window starts {D.fmt_utc(manifest['cutoff_utc'])}.\n")
 
-    # 1. #692 / #693
-    def review(num, pred):
-        return next(v for v in rv if v["repo"] == "ddys-portal" and v["number"] == str(num) and pred(v))
-    p692, p693 = by_key[("ddys-portal", 692)], by_key[("ddys-portal", 693)]
-    cr692 = review(692, lambda v: v["original_state"] == "CHANGES_REQUESTED")
-    ap692 = review(692, lambda v: v["state"] == "APPROVED")
-    cr693 = review(693, lambda v: v["original_state"] == "CHANGES_REQUESTED")
-    ap693 = review(693, lambda v: v["state"] == "APPROVED")
-    dis = next(e for e in pages(D.RAW / manifest["org"] / "ddys-portal" / "pr" / "0693" / "timeline")
-               if e["event"] == "review_dismissed")
-    w("## 1. ddys-portal #692 / #693: change request overridden\n")
-    w(f"The same change, opened twice: [#692]({p692['pr_url']}) into `test` and [#693]({p693['pr_url']}) "
-      f"into `develop`. #692 is excluded from the dashboard as `{p692['excluded_reason']}`, so it does not "
-      f"appear in the dashboard table. #693 does.\n")
-    w(table(["Time (UTC)", "PR", "Event"], [
-        [D.fmt_utc(cr692["submitted_at"]), "#692", f"{cr692['reviewer']} [requests changes]({cr692['review_url']})"],
-        [D.fmt_utc(cr693["submitted_at"]), "#693", f"{cr693['reviewer']} [requests changes]({cr693['review_url']})"],
-        [D.fmt_utc(ap692["submitted_at"]), "#692", f"{ap692['reviewer']} approves; the change request stays open"],
-        [D.fmt_utc(p692["merged_at"]), "#692", f"{p692['merged_by']} merges, "
-         f"{p692['seconds_between_approval_and_merge']} s after approving, with the change request still open"],
-        [D.fmt_utc(ap693["submitted_at"]), "#693", f"{ap693['reviewer']} approves"],
-        [D.fmt_utc(dis["created_at"]), "#693", f"{dis['actor']['login']} dismisses the change request: "
-         f"“{dis['dismissed_review'].get('dismissal_message') or '(no message)'}”"],
-        [D.fmt_utc(p693["merged_at"]), "#693", f"{p693['merged_by']} merges, "
-         f"{int((t(p693['merged_at']) - t(dis['created_at'])).total_seconds())} s after the dismissal"],
-    ], text_cols=3))
-    w(f"\nThe approver, dismisser and merger on both PRs is the same account ({p693['merged_by']}). "
-      f"It is the only merged PR in the sample with an open change request at merge (#692), and the only "
-      f"manual dismissal of a review.\n")
+    # 1. Change requests that did not hold.
+    #
+    # Found from the data rather than named by hand, because a moving window drops the
+    # PRs an earlier run named. Two patterns count: a change request dismissed by a
+    # person (the branch rule only ever dismisses stale approvals, so a dismissed
+    # CHANGES_REQUESTED is manual), and a change request still standing at merge.
+    # Either deserves an appraiser's attention; neither is guaranteed in a window.
+    twin_of: dict = {}
+    for r in prs:
+        m = re.fullmatch(r"duplicate_of:(\d+)", r["excluded_reason"])
+        if m:
+            twin_of.setdefault((r["repo"], int(m.group(1))), []).append(int(r["number"]))
 
-    # 2. #636
-    p636 = by_key[("ddys-portal", 636)]
-    r636 = next(r for r in rows if r["repo"] == "ddys-portal" and r["number"] == 636)
-    inl = [f for f in findings if f["repo"] == "ddys-portal" and f["counted_on"] == "636" and not f["excluded_reason"]]
-    w("## 2. ddys-portal #636: 847 files, one inline comment\n")
-    w(f"[#636]({p636['pr_url']}): {r636['size']:,} lines (+{int(p636['additions']):,} / "
-      f"−{int(p636['deletions']):,}) across {int(p636['changed_files']):,} files. The largest measured PR.\n")
-    w(f"- Author {p636['author']}; one approval, from {p636['approver']}, {r636['hours']:.1f} h after creation.")
-    w(f"- {len(inl)} inline review comment" + (f" ({', '.join(f'[link]({f['url']})' for f in inl)})" if inl else "")
-      + "; no change request.")
-    w(f"- Merged by {p636['merged_by']} {int(p636['seconds_between_approval_and_merge']):,} s after the approval.\n")
+    def copies(repo, number):
+        return [number] + twin_of.get((repo, number), [])
+
+    def reviews_on(repo, numbers):
+        return sorted((v for v in rv if v["repo"] == repo and int(v["number"]) in numbers),
+                      key=lambda v: v["submitted_at"])
+
+    def dismissals(repo, numbers):
+        out = []
+        for num in numbers:
+            for e in pages(D.RAW / manifest["org"] / repo / "pr" / f"{num:04d}" / "timeline"):
+                if e["event"] == "review_dismissed":
+                    out.append((num, e))
+        return out
+
+    def case_table(repo, numbers):
+        """Every review, dismissal and merge across both copies of a pair, in time order."""
+        ev = []
+        for v in reviews_on(repo, numbers):
+            word = STATE_WORDS.get(v["original_state"], v["original_state"].lower())
+            note = " (later dismissed)" if v["state"] == "DISMISSED" else ""
+            ev.append((v["submitted_at"], f"#{v['number']}",
+                       f"{v['reviewer']} [{word}]({v['review_url']}){note}"))
+        for num, e in dismissals(repo, numbers):
+            was = (e["dismissed_review"].get("state") or "?").lower()
+            msg = e["dismissed_review"].get("dismissal_message") or "(no message)"
+            ev.append((e["created_at"], f"#{num}",
+                       f"{e['actor']['login']} dismisses a {was} review: \u201c{msg}\u201d"))
+        for num in numbers:
+            q = by_key.get((repo, num))
+            if q and q["merged_at"]:
+                ev.append((q["merged_at"], f"#{num}", f"{q['merged_by']} merges"))
+        return table(["Time (UTC)", "PR", "Event"],
+                     [[D.fmt_utc(t), num, txt] for t, num, txt in sorted(ev)], text_cols=3)
+
+    # One entry per measured PR, carrying every reason it qualified, so a PR that was
+    # both dismissed by hand and merged over an open request is reported once.
+    cases = []
+    for r in rows:
+        nums = copies(r["repo"], r["number"])
+        why = []
+        if any((e["dismissed_review"].get("state") or "").upper() == "CHANGES_REQUESTED"
+               for _, e in dismissals(r["repo"], nums)):
+            why.append("A change request on it was dismissed by hand.")
+        # Checked per copy: a request is open at merge when the reviewer who raised it
+        # never approved that same copy between the request and the merge.
+        open_on = []
+        for num in nums:
+            q = by_key.get((r["repo"], num))
+            if not q or not q["merged_at"]:
+                continue
+            vs = reviews_on(r["repo"], [num])
+            for v in vs:
+                if v["original_state"] != "CHANGES_REQUESTED" or v["state"] == "DISMISSED":
+                    continue
+                if not any(a["reviewer"] == v["reviewer"] and a["original_state"] == "APPROVED"
+                           and v["submitted_at"] < a["submitted_at"] <= q["merged_at"]
+                           for a in vs):
+                    open_on.append(num)
+                    break
+        if open_on:
+            why.append("It was merged with a change request still open on "
+                       + ", ".join(f"#{n}" for n in open_on) + ".")
+        if why:
+            cases.append((r, nums, why))
+
+    w("## 1. Change requests that did not hold\n")
+    if not cases:
+        w("No manually dismissed change request, and no change request still standing at "
+          "merge, among the measured PRs in this window.\n")
+    for r, nums, why in cases:
+        src_row = by_key[(r["repo"], r["number"])]
+        others = [n for n in nums if n != r["number"]]
+        twin = (" Opened twice; the `test` copy "
+                + ", ".join(f"#{n}" for n in others)
+                + " is excluded from the dashboard as a duplicate, so only this PR appears in "
+                  "the table.") if others else ""
+        w(f"### {r['repo']} [#{r['number']}]({src_row['pr_url']})\n")
+        w(f"{r['size']:,} lines, {r['rounds']} round(s), {r['findings']} finding(s). "
+          + " ".join(why) + twin + "\n")
+        w(case_table(r["repo"], nums))
+        w("")
+
+    # 2. The largest measured PR, whichever one that is in this window.
+    big = max(rows, key=lambda r: (r["size"], -r["number"]))
+    pbig = by_key[(big["repo"], big["number"])]
+    inl = [f for f in findings if f["repo"] == big["repo"]
+           and f["counted_on"] == str(big["number"]) and f["kind"] == "inline_comment"
+           and not f["excluded_reason"]]
+    links = ", ".join("[link](" + f["url"] + ")" for f in inl)
+    secs = pbig["seconds_between_approval_and_merge"]
+    w(f"## 2. {big['repo']} #{big['number']}: the largest measured PR\n")
+    w(f"[#{big['number']}]({pbig['pr_url']}): {big['size']:,} lines "
+      f"(+{int(pbig['additions']):,} / \u2212{int(pbig['deletions']):,}) across "
+      f"{int(pbig['changed_files']):,} files.\n")
+    w(f"- Author {pbig['author']}; approved by {pbig['approver']}, "
+      f"{big['hours']:.1f} h after creation.")
+    w(f"- {len(inl)} inline review comment" + (f" ({links})" if inl else "")
+      + ("; no change request." if pbig["had_changes_requested"] == "false"
+         else "; a change request was raised."))
+    w(f"- Merged by {pbig['merged_by']} {int(secs):,} s after the approval.\n" if secs
+      else "- Not merged.\n")
 
     # 3. approve-and-merge within 60 s
     fast = sorted((r for r in rows if r["secs"] is not None and r["secs"] < FAST_MERGE_S), key=lambda r: -r["size"])

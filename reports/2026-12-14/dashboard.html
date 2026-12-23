@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Peer Review Evidence · Weekly Report 14-20 December 2026</title>
+<style>
+:root {
+  --bg:#f6f7f9; --surface:#fff; --text:#1b1f24; --muted:#5b6470; --line:#dfe3e8; --grid:#e9ecf0;
+  --accent:#1f5fbf; --accent-soft:#e8f0fb; --c-approve:#3f7fd9; --c-change:#d9822b; --c-comment:#9aa5b1;
+  --bar-med:#9aa5b1; --bar-mean:#2f9e8f;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg:#111418; --surface:#1a1e24; --text:#e6e9ed; --muted:#9aa4b0; --line:#2c323a; --grid:#262b32;
+    --accent:#6ea1ec; --accent-soft:#1c2a3d; --c-approve:#5b95e6; --c-change:#e59a4c; --c-comment:#6c7682;
+    --bar-med:#6c7682; --bar-mean:#45b5a5;
+  }
+}
+:root[data-theme="dark"] {
+  --bg:#111418; --surface:#1a1e24; --text:#e6e9ed; --muted:#9aa4b0; --line:#2c323a; --grid:#262b32;
+  --accent:#6ea1ec; --accent-soft:#1c2a3d; --c-approve:#5b95e6; --c-change:#e59a4c; --c-comment:#6c7682;
+  --bar-med:#6c7682; --bar-mean:#45b5a5;
+}
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--text);
+  font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif; }
+main { max-width:1240px; margin:0 auto; padding:28px 16px 48px; }
+a { color:var(--accent); }
+h1 { font-size:26px; margin:0 0 6px; letter-spacing:-.01em; }
+h2 { font-size:18px; margin:40px 0 4px; }
+.sub { color:var(--muted); margin:0 0 14px; }
+.meta { display:flex; flex-wrap:wrap; gap:8px 22px; color:var(--muted); font-size:14px; }
+.meta b { color:var(--text); font-weight:600; }
+.cards { display:grid; grid-template-columns:1fr 1.45fr 1fr 1.45fr 1fr; gap:14px; margin-top:22px; }
+.card { background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:16px 16px 14px;
+  display:flex; flex-direction:column; gap:6px; }
+.card.primary { border:2px solid var(--accent); box-shadow:0 0 0 4px var(--accent-soft); }
+.tagline { font-size:11px; font-weight:600; color:var(--accent); text-transform:uppercase; letter-spacing:.06em; min-height:14px; }
+.card .title { font-size:16px; margin:0; line-height:1.25; }
+.desc { font-size:13px; color:var(--muted); margin-bottom:4px; }
+.big { font-size:34px; font-weight:700; line-height:1.1; font-variant-numeric:tabular-nums; }
+.card.primary .big { font-size:42px; }
+.card.primary .big.tight { font-size:32px; white-space:nowrap; }
+.unit { font-size:15px; font-weight:500; color:var(--muted); margin-left:6px; white-space:nowrap; display:inline-block; }
+.reading { font-size:13.5px; margin:0; }
+.spark { width:100%; max-width:260px; height:auto; }
+.panelbox { background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:16px; }
+.controls { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin:10px 0; font-size:14px; }
+select, input { font:inherit; padding:5px 8px; border:1px solid var(--line); border-radius:6px;
+  background:var(--surface); color:var(--text); }
+.tablewrap { max-height:560px; overflow:auto; border:1px solid var(--line); border-radius:10px; background:var(--surface); }
+table { border-collapse:collapse; width:100%; font-size:14px; }
+th, td { padding:7px 10px; border-bottom:1px solid var(--line); text-align:left; white-space:nowrap; }
+th { position:sticky; top:0; background:var(--surface); font-weight:600; z-index:1; }
+#prs th { cursor:pointer; user-select:none; }
+#prs th:hover { color:var(--accent); }
+th .arrow { color:var(--accent); font-size:11px; margin-left:3px; }
+td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; }
+tbody tr:hover { background:var(--accent-soft); }
+.cards > *, .charts > * { min-width:0; }
+.panelbox { overflow-x:auto; }
+.meta span { overflow-wrap:anywhere; }
+.charts { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:12px; }
+.charts svg { width:100%; height:auto; display:block; }
+.charts h3 { margin:0 0 2px; font-size:15px; }
+.caption { font-size:13px; color:var(--muted); margin:8px 0 0; }
+.legend { display:flex; gap:14px; font-size:13px; color:var(--muted); margin:6px 0 4px; flex-wrap:wrap; }
+.legend i { display:inline-block; width:11px; height:11px; border-radius:2px; margin-right:5px; vertical-align:-1px; }
+svg .grid { stroke:var(--grid); stroke-width:1; }
+svg .ax { fill:var(--muted); font-size:11px; }
+svg .ax.dim { font-size:10px; opacity:.8; }
+svg .val { fill:var(--text); font-size:11.5px; font-weight:600; }
+svg .val.sm, svg .ax.sm { font-size:10px; }
+svg .panel { fill:var(--text); font-size:12.5px; font-weight:600; }
+svg .bar-key { fill:var(--accent); }
+svg .bar-med { fill:var(--bar-med); }
+svg .bar-mean { fill:var(--bar-mean); }
+.minitable { margin-top:10px; font-size:13px; }
+.minitable th, .minitable td { padding:4px 8px; }
+footer { margin-top:44px; padding-top:18px; border-top:1px solid var(--line); font-size:13.5px; color:var(--muted); }
+footer h3 { color:var(--text); font-size:14px; margin:14px 0 4px; }
+footer ul { margin:4px 0; padding-left:20px; }
+footer b { color:var(--text); }
+@media (max-width:1100px) { .cards { grid-template-columns:repeat(2, 1fr); } }
+@media (max-width:820px) { .charts { grid-template-columns:1fr; } }
+@media (max-width:560px) { .cards { grid-template-columns:1fr; } h1 { font-size:22px; } }
+@media print { .tablewrap { max-height:none; overflow:visible; } .controls { display:none; } }
+</style>
+</head>
+<body>
+<main>
+
+<header>
+  <h1>Peer Review Evidence — piaddys · Weekly Report, 14-20 December 2026</h1>
+  <p class="sub">CMMI Level 3 · Peer Review process area · GitHub pull request reviews</p>
+  <div class="meta">
+    <span>Window (PR <code>updated_at</code>): <b>2026-12-14 00:00 UTC → 2026-12-21 00:00 UTC</b></span>
+    <span>Repositories: <b>10</b></span>
+    <span>PRs measured: <b>65</b> <span>(of 666 kept, 967 collected)</span></span>
+  </div>
+</header>
+
+<section class="cards" aria-label="Measurements">
+
+      <article class="card">
+        <div class="tagline">&nbsp;</div>
+        <h2 class="title">Review rounds</h2>
+        <div class="desc">Review exchanges before approval</div>
+        <div class="big ">1.0<span class="unit">median</span></div>
+        
+        <p class="reading">37 of 65 PRs (56.9%) were approved in one round; 28 had two or more.</p>
+      </article>
+
+      <article class="card primary">
+        <div class="tagline">Primary measure</div>
+        <h2 class="title">Comment-free approvals</h2>
+        <div class="desc">Approvals with no reviewer comment and no change request</div>
+        <div class="big ">81.5%<span class="unit"></span></div>
+        
+        <p class="reading">53 of 65 approvals.</p>
+      </article>
+
+      <article class="card">
+        <div class="tagline">&nbsp;</div>
+        <h2 class="title">Time to approval</h2>
+        <div class="desc">From PR creation to first approval</div>
+        <div class="big ">6.1<span class="unit">hours, median</span></div>
+        
+        <p class="reading">Q1 1.6 h, Q3 18.6 h; 3 of 65 PRs took over 24 h.</p>
+      </article>
+
+      <article class="card primary">
+        <div class="tagline">Primary measure</div>
+        <h2 class="title">Review depth by change size</h2>
+        <div class="desc">How comment-free rate varies with lines changed</div>
+        <div class="big tight">92% → 72.0%<span class="unit"></span></div>
+        <svg viewBox="0 0 220 80" class="spark" role="img" aria-label="Comment-free rate by size bucket"><rect x="6.6" y="17.8" width="30.8" height="46.2" class="bar-key"><title>0-50 lines: 92.3%</title></rect><text x="22.0" y="14.8" class="val sm" text-anchor="middle">92%</text><text x="22.0" y="76" class="ax sm" text-anchor="middle">≤50</text><rect x="50.6" y="17.6" width="30.8" height="46.4" class="bar-key"><title>51-200 lines: 92.9%</title></rect><text x="66.0" y="14.6" class="val sm" text-anchor="middle">93%</text><text x="66.0" y="76" class="ax sm" text-anchor="middle">≤200</text><rect x="94.6" y="14.0" width="30.8" height="50.0" class="bar-key"><title>201-500 lines: 100.0%</title></rect><text x="110.0" y="11.0" class="val sm" text-anchor="middle">100%</text><text x="110.0" y="76" class="ax sm" text-anchor="middle">≤500</text><rect x="138.6" y="30.7" width="30.8" height="33.3" class="bar-key"><title>501-1000 lines: 66.7%</title></rect><text x="154.0" y="27.7" class="val sm" text-anchor="middle">67%</text><text x="154.0" y="76" class="ax sm" text-anchor="middle">≤1k</text><rect x="182.6" y="28.0" width="30.8" height="36.0" class="bar-key"><title>1001+ lines: 72.0%</title></rect><text x="198.0" y="25.0" class="val sm" text-anchor="middle">72%</text><text x="198.0" y="76" class="ax sm" text-anchor="middle">>1k</text></svg>
+        <p class="reading">Comment-free rate is 92.3% for PRs of 0-50 lines and 72.0% for PRs of 1001+ lines.</p>
+      </article>
+
+      <article class="card">
+        <div class="tagline">&nbsp;</div>
+        <h2 class="title">Finding density</h2>
+        <div class="desc">Findings per thousand lines reviewed</div>
+        <div class="big ">0.15<span class="unit">per KLOC</span></div>
+        
+        <p class="reading">45 findings over 306.8 KLOC; 0.068 per hour of time to approval.</p>
+      </article>
+</section>
+
+<h2>Measured pull requests</h2>
+<p class="sub">Every PR behind the numbers above. Click a column to sort; links open the PR on GitHub.</p>
+<div class="controls">
+  <label>Repository <select id="repo"><option value="">All repositories</option><option value="ddys-portal">ddys-portal</option><option value="ddys-application">ddys-application</option><option value="ddys-bpmn-engine">ddys-bpmn-engine</option><option value="application-model">application-model</option><option value="ddys-notification">ddys-notification</option><option value="ddys-report">ddys-report</option><option value="definition-model">definition-model</option><option value="ddys-definition">ddys-definition</option><option value="notification-model">notification-model</option><option value="ddys-task-assignment">ddys-task-assignment</option></select></label>
+  <span id="count"></span>
+</div>
+<div class="tablewrap">
+<table id="prs">
+  <thead><tr>
+    <th data-k="repo">Repository</th><th data-k="n" class="num">PR</th><th data-k="author">Author</th>
+    <th data-k="approver">Approver</th><th data-k="rounds" class="num">Rounds</th>
+    <th data-k="hours" class="num">Hours to approval</th>
+    <th data-k="merge_s" class="num">Seconds approval → merge</th><th data-k="lines" class="num">Lines changed</th>
+    <th data-k="findings" class="num">Findings</th>
+  </tr></thead>
+  <tbody></tbody>
+</table>
+</div>
+<noscript><p class="caption">The table needs JavaScript. All values are also in data/prs.csv.</p></noscript>
+
+<h2>Review activity and depth</h2>
+<div class="charts">
+  <div class="panelbox">
+    <h3>Reviews submitted per week</h3>
+    <div class="legend"><span><i style="background:var(--c-approve)"></i>Approved</span><span><i style="background:var(--c-change)"></i>Changes Requested</span><span><i style="background:var(--c-comment)"></i>Commented</span></div>
+    <svg viewBox="0 0 560 260" role="img" aria-label="Reviews submitted per week, by state">
+<line x1="40" x2="550" y1="220.0" y2="220.0" class="grid"/><text x="34" y="224.0" class="ax" text-anchor="end">0</text>
+<line x1="40" x2="550" y1="169.0" y2="169.0" class="grid"/><text x="34" y="173.0" class="ax" text-anchor="end">45</text>
+<line x1="40" x2="550" y1="118.0" y2="118.0" class="grid"/><text x="34" y="122.0" class="ax" text-anchor="end">90</text>
+<line x1="40" x2="550" y1="67.0" y2="67.0" class="grid"/><text x="34" y="71.0" class="ax" text-anchor="end">135</text>
+<line x1="40" x2="550" y1="16.0" y2="16.0" class="grid"/><text x="34" y="20.0" class="ax" text-anchor="end">180</text>
+<rect x="131.8" y="130.5" width="326.4" height="89.5" style="fill:var(--c-approve)"><title>approved: 79</title></rect>
+<rect x="131.8" y="116.9" width="326.4" height="13.6" style="fill:var(--c-change)"><title>changes requested: 12</title></rect>
+<rect x="131.8" y="26.2" width="326.4" height="90.7" style="fill:var(--c-comment)"><title>commented: 80</title></rect>
+<text x="295.0" y="21.2" class="val" text-anchor="middle">171</text>
+<text x="295.0" y="236" class="ax" text-anchor="middle">Dec 14</text>
+</svg>
+    <p class="caption">171 non-author reviews on measured PRs, grouped by the Monday of the week they were
+    submitted (UTC). Approvals that were later dismissed are shown as approvals.</p>
+  </div>
+  <div class="panelbox">
+    <h3>Findings and comment-free rate by PR size</h3>
+    <div class="legend"><span><i style="background:var(--accent)"></i>Comment-free rate</span>
+      <span><i style="background:var(--bar-med)"></i>Median findings</span>
+      <span><i style="background:var(--bar-mean)"></i>Mean findings</span></div>
+    <svg viewBox="0 0 560 330" role="img" aria-label="Comment-free rate and findings per PR by size bucket">
+<text x="46" y="12" class="panel">Comment-free approval rate</text>
+<line x1="46" x2="550" y1="140.0" y2="140.0" class="grid"/><text x="40" y="144.0" class="ax" text-anchor="end">0%</text>
+<line x1="46" x2="550" y1="90.0" y2="90.0" class="grid"/><text x="40" y="94.0" class="ax" text-anchor="end">50%</text>
+<line x1="46" x2="550" y1="40.0" y2="40.0" class="grid"/><text x="40" y="44.0" class="ax" text-anchor="end">100%</text>
+<rect x="66.2" y="47.7" width="60.5" height="92.3" class="bar-key"><title>0-50 lines: 92.3% of 13 approvals</title></rect><text x="96.4" y="42.7" class="val" text-anchor="middle">92.3%</text>
+<rect x="167.0" y="47.1" width="60.5" height="92.9" class="bar-key"><title>51-200 lines: 92.9% of 14 approvals</title></rect><text x="197.2" y="42.1" class="val" text-anchor="middle">92.9%</text>
+<rect x="267.8" y="40.0" width="60.5" height="100.0" class="bar-key"><title>201-500 lines: 100.0% of 4 approvals</title></rect><text x="298.0" y="35.0" class="val" text-anchor="middle">100.0%</text>
+<rect x="368.6" y="73.3" width="60.5" height="66.7" class="bar-key"><title>501-1000 lines: 66.7% of 9 approvals</title></rect><text x="398.8" y="68.3" class="val" text-anchor="middle">66.7%</text>
+<rect x="469.4" y="68.0" width="60.5" height="72.0" class="bar-key"><title>1001+ lines: 72.0% of 25 approvals</title></rect><text x="499.6" y="63.0" class="val" text-anchor="middle">72.0%</text>
+<text x="46" y="172" class="panel">Findings per PR</text>
+<line x1="46" x2="550" y1="282.0" y2="282.0" class="grid"/><text x="40" y="286.0" class="ax" text-anchor="end">0.0</text>
+<line x1="46" x2="550" y1="232.0" y2="232.0" class="grid"/><text x="40" y="236.0" class="ax" text-anchor="end">0.7</text>
+<line x1="46" x2="550" y1="182.0" y2="182.0" class="grid"/><text x="40" y="186.0" class="ax" text-anchor="end">1.4</text>
+<rect x="60.1" y="282.0" width="34.3" height="0.0" class="bar-med"><title>0-50 lines, median: 0.00</title></rect><text x="77.2" y="278.0" class="val sm" text-anchor="middle">0.0</text>
+<rect x="97.4" y="270.9" width="34.3" height="11.1" class="bar-mean"><title>0-50 lines, mean: 0.15</title></rect><text x="114.5" y="266.9" class="val sm" text-anchor="middle">0.2</text>
+<text x="96.4" y="300" class="ax" text-anchor="middle">0-50</text><text x="96.4" y="314" class="ax dim" text-anchor="middle">n=13</text>
+<rect x="160.9" y="282.0" width="34.3" height="0.0" class="bar-med"><title>51-200 lines, median: 0.00</title></rect><text x="178.0" y="278.0" class="val sm" text-anchor="middle">0.0</text>
+<rect x="198.2" y="261.3" width="34.3" height="20.7" class="bar-mean"><title>51-200 lines, mean: 0.29</title></rect><text x="215.3" y="257.3" class="val sm" text-anchor="middle">0.3</text>
+<text x="197.2" y="300" class="ax" text-anchor="middle">51-200</text><text x="197.2" y="314" class="ax dim" text-anchor="middle">n=14</text>
+<rect x="261.7" y="282.0" width="34.3" height="0.0" class="bar-med"><title>201-500 lines, median: 0.00</title></rect><text x="278.8" y="278.0" class="val sm" text-anchor="middle">0.0</text>
+<rect x="299.0" y="282.0" width="34.3" height="0.0" class="bar-mean"><title>201-500 lines, mean: 0.00</title></rect><text x="316.1" y="278.0" class="val sm" text-anchor="middle">0.0</text>
+<text x="298.0" y="300" class="ax" text-anchor="middle">201-500</text><text x="298.0" y="314" class="ax dim" text-anchor="middle">n=4</text>
+<rect x="362.5" y="282.0" width="34.3" height="0.0" class="bar-med"><title>501-1000 lines, median: 0.00</title></rect><text x="379.6" y="278.0" class="val sm" text-anchor="middle">0.0</text>
+<rect x="399.8" y="209.5" width="34.3" height="72.5" class="bar-mean"><title>501-1000 lines, mean: 1.00</title></rect><text x="416.9" y="205.5" class="val sm" text-anchor="middle">1.0</text>
+<text x="398.8" y="300" class="ax" text-anchor="middle">501-1000</text><text x="398.8" y="314" class="ax dim" text-anchor="middle">n=9</text>
+<rect x="463.3" y="282.0" width="34.3" height="0.0" class="bar-med"><title>1001+ lines, median: 0.00</title></rect><text x="480.4" y="278.0" class="val sm" text-anchor="middle">0.0</text>
+<rect x="500.6" y="195.0" width="34.3" height="87.0" class="bar-mean"><title>1001+ lines, mean: 1.20</title></rect><text x="517.7" y="191.0" class="val sm" text-anchor="middle">1.2</text>
+<text x="499.6" y="300" class="ax" text-anchor="middle">1001+</text><text x="499.6" y="314" class="ax dim" text-anchor="middle">n=25</text>
+<text x="298.0" y="328" class="ax" text-anchor="middle">Lines changed (additions + deletions)</text>
+</svg>
+    <table class="minitable">
+      <thead><tr><th>Lines</th><th class="num">PRs</th><th class="num">Comment-free</th>
+      <th class="num">Median findings</th><th class="num">Mean findings</th></tr></thead>
+      <tbody><tr><td>0-50</td><td class='num'>13</td><td class='num'>92.3%</td><td class='num'>0.0</td><td class='num'>0.15</td></tr><tr><td>51-200</td><td class='num'>14</td><td class='num'>92.9%</td><td class='num'>0.0</td><td class='num'>0.29</td></tr><tr><td>201-500</td><td class='num'>4</td><td class='num'>100.0%</td><td class='num'>0.0</td><td class='num'>0.00</td></tr><tr><td>501-1000</td><td class='num'>9</td><td class='num'>66.7%</td><td class='num'>0.0</td><td class='num'>1.00</td></tr><tr><td>1001+</td><td class='num'>25</td><td class='num'>72.0%</td><td class='num'>0.0</td><td class='num'>1.20</td></tr></tbody>
+    </table>
+    <p class="caption">The median is 0 findings in every bucket. The mean is shown alongside so the bars
+    are not all empty.</p>
+  </div>
+</div>
+
+<footer>
+  <h3>Exclusion rules applied</h3>
+  <ul>
+    <li><b>Promotion PRs</b> (51 excluded). “Develop to test” branch promotions, opened and merged by
+        the same person. These are not peer reviews.</li>
+    <li><b>Duplicate pairs</b> (250 excluded). When the same change was opened into both
+        <code>develop</code> and <code>test</code>, it is counted once, as the develop PR. Reviews and findings
+        from both copies are counted on that PR.</li>
+    <li><b>Author self-comments</b> (266 reviews excluded). A COMMENTED review by the PR's own
+        author is a reply, not a review. The author's inline replies are not findings either.</li>
+    <li><b>Sonar comments</b> (1,183 comments). Comments by <code>sonarqubecloud[bot]</code> are not
+        counted as findings.</li>
+    <li><b>Not approved</b> (601 PRs). Kept PRs with no approval (drafts, abandoned or open) are not
+        measured. None of them was merged.</li>
+  </ul>
+  <h3>Metric definitions</h3>
+  <ul>
+    <li><b>Rounds</b>: review exchanges on the PR, with both copies of a duplicate pair counted together. The
+        first review counts, and so does every change request and every approval that follows a change request
+        or a new push. When the same reviewer approves both copies within 10 minutes, that counts once.</li>
+    <li><b>Time to approval</b>: from the PR's <code>created_at</code> to the <code>submitted_at</code> of its
+        first approval.</li>
+    <li><b>Findings</b>: human inline review comments plus CHANGES_REQUESTED reviews (45 on
+        measured PRs). A comment-free approval is one with no inline comment from the approver and no change
+        request on the PR.</li>
+  </ul>
+  <p>Source: GitHub REST API (version 2022-11-28), collected verbatim into <code>raw/</code>, normalized into
+     <code>data/*.csv</code>. Data collected up to 2026-12-22 15:24 UTC; page generated by <code>dashboard.py</code>.</p>
+</footer>
+
+</main>
+<script>
+const DATA = [{"repo":"application-model","n":229,"url":"https://github.com/piaddys/application-model/pull/229","author":"muhammetyetis","approver":"kerimalt-pia","rounds":2,"hours":18.5,"merge_s":38,"lines":1539,"findings":0},{"repo":"application-model","n":230,"url":"https://github.com/piaddys/application-model/pull/230","author":"eksifurkan","approver":"kerimalt-pia","rounds":1,"hours":12.0,"merge_s":7,"lines":49,"findings":0},{"repo":"application-model","n":231,"url":"https://github.com/piaddys/application-model/pull/231","author":"eksifurkan","approver":"kerimalt-pia","rounds":2,"hours":0.5,"merge_s":7,"lines":105,"findings":0},{"repo":"ddys-application","n":655,"url":"https://github.com/piaddys/ddys-application/pull/655","author":"nazifsurucu","approver":"kerimalt-pia","rounds":3,"hours":7.6,"merge_s":23,"lines":1234,"findings":4},{"repo":"ddys-application","n":657,"url":"https://github.com/piaddys/ddys-application/pull/657","author":"muhammetyetis","approver":"kerimalt-pia","rounds":5,"hours":22.8,"merge_s":14,"lines":34875,"findings":1},{"repo":"ddys-application","n":658,"url":"https://github.com/piaddys/ddys-application/pull/658","author":"mucahitarslanpia","approver":"kerimalt-pia","rounds":1,"hours":12.6,"merge_s":11,"lines":2548,"findings":0},{"repo":"ddys-application","n":660,"url":"https://github.com/piaddys/ddys-application/pull/660","author":"nazifsurucu","approver":"kerimalt-pia","rounds":1,"hours":6.1,"merge_s":8,"lines":724,"findings":0},{"repo":"ddys-application","n":662,"url":"https://github.com/piaddys/ddys-application/pull/662","author":"nazifsurucu","approver":"kerimalt-pia","rounds":2,"hours":8.5,"merge_s":17,"lines":1508,"findings":0},{"repo":"ddys-application","n":664,"url":"https://github.com/piaddys/ddys-application/pull/664","author":"nazifsurucu","approver":"kerimalt-pia","rounds":1,"hours":22.6,"merge_s":9,"lines":682,"findings":0},{"repo":"ddys-application","n":665,"url":"https://github.com/piaddys/ddys-application/pull/665","author":"mucahitarslanpia","approver":"kerimalt-pia","rounds":1,"hours":1.4,"merge_s":7,"lines":55,"findings":0},{"repo":"ddys-application","n":666,"url":"https://github.com/piaddys/ddys-application/pull/666","author":"nazifsurucu","approver":"kerimalt-pia","rounds":2,"hours":18.7,"merge_s":21,"lines":682,"findings":0},{"repo":"ddys-application","n":667,"url":"https://github.com/piaddys/ddys-application/pull/667","author":"mucahitarslanpia","approver":"kerimalt-pia","rounds":2,"hours":19.2,"merge_s":9,"lines":768,"findings":3},{"repo":"ddys-application","n":668,"url":"https://github.com/piaddys/ddys-application/pull/668","author":"mucahitarslanpia","approver":"kerimalt-pia","rounds":1,"hours":13.3,"merge_s":7,"lines":2060,"findings":0},{"repo":"ddys-application","n":669,"url":"https://github.com/piaddys/ddys-application/pull/669","author":"egeveyisoglupia","approver":"kerimalt-pia","rounds":1,"hours":3.6,"merge_s":17,"lines":41,"findings":0},{"repo":"ddys-application","n":671,"url":"https://github.com/piaddys/ddys-application/pull/671","author":"nazifsurucu","approver":"kerimalt-pia","rounds":1,"hours":23.6,"merge_s":7,"lines":1185,"findings":0},{"repo":"ddys-application","n":672,"url":"https://github.com/piaddys/ddys-application/pull/672","author":"eksifurkan","approver":"kerimalt-pia","rounds":4,"hours":13.4,"merge_s":7,"lines":6781,"findings":5},{"repo":"ddys-application","n":673,"url":"https://github.com/piaddys/ddys-application/pull/673","author":"eksifurkan","approver":"kerimalt-pia","rounds":2,"hours":18.8,"merge_s":8,"lines":4485,"findings":0},{"repo":"ddys-application","n":678,"url":"https://github.com/piaddys/ddys-application/pull/678","author":"muhammetyetis","approver":"kerimalt-pia","rounds":2,"hours":2.9,"merge_s":6481,"lines":521,"findings":4},{"repo":"ddys-application","n":679,"url":"https://github.com/piaddys/ddys-application/pull/679","author":"muhammetyetis","approver":"kerimalt-pia","rounds":2,"hours":1.9,"merge_s":18,"lines":554,"findings":2},{"repo":"ddys-application","n":680,"url":"https://github.com/piaddys/ddys-application/pull/680","author":"muhammetyetis","approver":"kerimalt-pia","rounds":1,"hours":1.6,"merge_s":4737,"lines":85,"findings":0},{"repo":"ddys-application","n":681,"url":"https://github.com/piaddys/ddys-application/pull/681","author":"muhammetyetis","approver":"kerimalt-pia","rounds":1,"hours":0.8,"merge_s":6,"lines":101,"findings":0},{"repo":"ddys-bpmn-engine","n":359,"url":"https://github.com/piaddys/ddys-bpmn-engine/pull/359","author":"muhammetyetis","approver":"kerimalt-pia","rounds":2,"hours":18.7,"merge_s":34,"lines":72090,"findings":0},{"repo":"ddys-bpmn-engine","n":360,"url":"https://github.com/piaddys/ddys-bpmn-engine/pull/360","author":"eksifurkan","approver":"kerimalt-pia","rounds":1,"hours":12.0,"merge_s":7,"lines":529,"findings":0},{"repo":"ddys-bpmn-engine","n":361,"url":"https://github.com/piaddys/ddys-bpmn-engine/pull/361","author":"muhammetyetis","approver":"kerimalt-pia","rounds":1,"hours":0.1,"merge_s":786,"lines":4,"findings":0},{"repo":"ddys-definition","n":151,"url":"https://github.com/piaddys/ddys-definition/pull/151","author":"muhammetyetis","approver":"kerimalt-pia","rounds":2,"hours":20.4,"merge_s":22,"lines":39,"findings":0},{"repo":"ddys-definition","n":152,"url":"https://github.com/piaddys/ddys-definition/pull/152","author":"mucahitarslanpia","approver":"kerimalt-pia","rounds":3,"hours":10.5,"merge_s":15,"lines":3285,"findings":2},{"repo":"ddys-definition","n":153,"url":"https://github.com/piaddys/ddys-definition/pull/153","author":"mucahitarslanpia","approver":"kerimalt-pia","rounds":1,"hours":2.0,"merge_s":15,"lines":1,"findings":0},{"repo":"ddys-definition","n":154,"url":"https://github.com/piaddys/ddys-definition/pull/154","author":"mucahitarslanpia","approver":"kerimalt-pia","rounds":1,"hours":18.2,"merge_s":4680,"lines":168,"findings":0},{"repo":"ddys-definition","n":155,"url":"https://github.com/piaddys/ddys-definition/pull/155","author":"mucahitarslanpia","approver":"kerimalt-pia","rounds":2,"hours":13.3,"merge_s":24,"lines":3423,"findings":0},{"repo":"ddys-definition","n":156,"url":"https://github.com/piaddys/ddys-definition/pull/156","author":"egeveyisoglupia","approver":"kerimalt-pia","rounds":2,"hours":3.4,"merge_s":8,"lines":20,"findings":0},{"repo":"ddys-definition","n":158,"url":"https://github.com/piaddys/ddys-definition/pull/158","author":"nazifsurucu","approver":"kerimalt-pia","rounds":1,"hours":24.2,"merge_s":7,"lines":62,"findings":0},{"repo":"ddys-definition","n":159,"url":"https://github.com/piaddys/ddys-definition/pull/159","author":"mucahitarslanpia","approver":"kerimalt-pia","rounds":2,"hours":24.2,"merge_s":17,"lines":43,"findings":0},{"repo":"ddys-definition","n":162,"url":"https://github.com/piaddys/ddys-definition/pull/162","author":"berkayburakmdev","approver":"murat-pia","rounds":1,"hours":1.8,"merge_s":7,"lines":19,"findings":0},{"repo":"ddys-definition","n":163,"url":"https://github.com/piaddys/ddys-definition/pull/163","author":"berkayburakmdev","approver":"murat-pia","rounds":1,"hours":1.9,"merge_s":6,"lines":1967,"findings":0},{"repo":"ddys-portal","n":819,"url":"https://github.com/piaddys/ddys-portal/pull/819","author":"omerfbolat","approver":"berkayburakmdev","rounds":4,"hours":1.4,"merge_s":1566,"lines":172,"findings":4},{"repo":"ddys-portal","n":820,"url":"https://github.com/piaddys/ddys-portal/pull/820","author":"kerimalt-pia","approver":"berkayburakmdev","rounds":3,"hours":53.0,"merge_s":291,"lines":33,"findings":2},{"repo":"ddys-portal","n":821,"url":"https://github.com/piaddys/ddys-portal/pull/821","author":"egeveyisoglupia","approver":"omerfbolat","rounds":2,"hours":2.2,"merge_s":3599,"lines":12891,"findings":1},{"repo":"ddys-portal","n":822,"url":"https://github.com/piaddys/ddys-portal/pull/822","author":"yavuzyalcinpia","approver":"omerfbolat","rounds":1,"hours":1.4,"merge_s":4736,"lines":72,"findings":0},{"repo":"ddys-portal","n":823,"url":"https://github.com/piaddys/ddys-portal/pull/823","author":"egeveyisoglupia","approver":"omerfbolat","rounds":1,"hours":0.1,"merge_s":3916,"lines":76,"findings":0},{"repo":"ddys-portal","n":825,"url":"https://github.com/piaddys/ddys-portal/pull/825","author":"omerfbolat","approver":"yavuzyalcinpia","rounds":1,"hours":1.3,"merge_s":57613,"lines":707,"findings":0},{"repo":"ddys-portal","n":826,"url":"https://github.com/piaddys/ddys-portal/pull/826","author":"egeveyisoglupia","approver":"omerfbolat","rounds":1,"hours":1.3,"merge_s":127,"lines":3147,"findings":0},{"repo":"ddys-portal","n":827,"url":"https://github.com/piaddys/ddys-portal/pull/827","author":"egeveyisoglupia","approver":"berkayburakmdev","rounds":1,"hours":2.6,"merge_s":51295,"lines":126,"findings":0},{"repo":"ddys-portal","n":829,"url":"https://github.com/piaddys/ddys-portal/pull/829","author":"omerfbolat","approver":"yavuzyalcinpia","rounds":1,"hours":0.5,"merge_s":56754,"lines":66,"findings":0},{"repo":"ddys-portal","n":830,"url":"https://github.com/piaddys/ddys-portal/pull/830","author":"berkayburakmdev","approver":"yavuzyalcinpia","rounds":2,"hours":23.7,"merge_s":8422,"lines":29639,"findings":8},{"repo":"ddys-portal","n":831,"url":"https://github.com/piaddys/ddys-portal/pull/831","author":"yavuzyalcinpia","approver":"berkayburakmdev","rounds":1,"hours":1.6,"merge_s":49085,"lines":276,"findings":0},{"repo":"ddys-portal","n":832,"url":"https://github.com/piaddys/ddys-portal/pull/832","author":"egeveyisoglupia","approver":"berkayburakmdev","rounds":1,"hours":1.2,"merge_s":49684,"lines":22,"findings":0},{"repo":"ddys-portal","n":833,"url":"https://github.com/piaddys/ddys-portal/pull/833","author":"egeveyisoglupia","approver":"omerfbolat","rounds":2,"hours":2.0,"merge_s":90,"lines":1128,"findings":0},{"repo":"ddys-portal","n":834,"url":"https://github.com/piaddys/ddys-portal/pull/834","author":"yavuzyalcinpia","approver":"berkayburakmdev","rounds":2,"hours":2.3,"merge_s":2783,"lines":3952,"findings":0},{"repo":"ddys-portal","n":835,"url":"https://github.com/piaddys/ddys-portal/pull/835","author":"yavuzyalcinpia","approver":"berkayburakmdev","rounds":3,"hours":3.0,"merge_s":4577,"lines":21946,"findings":9},{"repo":"ddys-portal","n":836,"url":"https://github.com/piaddys/ddys-portal/pull/836","author":"egeveyisoglupia","approver":"berkayburakmdev","rounds":1,"hours":0.7,"merge_s":4711,"lines":61,"findings":0},{"repo":"ddys-portal","n":837,"url":"https://github.com/piaddys/ddys-portal/pull/837","author":"berkayburakmdev","approver":"murat-pia","rounds":1,"hours":1.6,"merge_s":45,"lines":75406,"findings":0},{"repo":"ddys-report","n":131,"url":"https://github.com/piaddys/ddys-report/pull/131","author":"muhammetyetis","approver":"kerimalt-pia","rounds":1,"hours":20.5,"merge_s":16,"lines":3908,"findings":0},{"repo":"ddys-report","n":132,"url":"https://github.com/piaddys/ddys-report/pull/132","author":"muhammetyetis","approver":"kerimalt-pia","rounds":1,"hours":1.0,"merge_s":7,"lines":87,"findings":0},{"repo":"ddys-report","n":133,"url":"https://github.com/piaddys/ddys-report/pull/133","author":"egeveyisoglupia","approver":"kerimalt-pia","rounds":1,"hours":3.6,"merge_s":13,"lines":16,"findings":0},{"repo":"ddys-report","n":134,"url":"https://github.com/piaddys/ddys-report/pull/134","author":"mucahitarslanpia","approver":"kerimalt-pia","rounds":1,"hours":20.3,"merge_s":7,"lines":14,"findings":0},{"repo":"ddys-task-assignment","n":87,"url":"https://github.com/piaddys/ddys-task-assignment/pull/87","author":"muhammetyetis","approver":"kerimalt-pia","rounds":1,"hours":18.6,"merge_s":18,"lines":158,"findings":0},{"repo":"definition-model","n":156,"url":"https://github.com/piaddys/definition-model/pull/156","author":"muhammetyetis","approver":"kerimalt-pia","rounds":2,"hours":18.6,"merge_s":6,"lines":1939,"findings":0},{"repo":"definition-model","n":157,"url":"https://github.com/piaddys/definition-model/pull/157","author":"mucahitarslanpia","approver":"kerimalt-pia","rounds":1,"hours":1.4,"merge_s":15,"lines":201,"findings":0},{"repo":"definition-model","n":158,"url":"https://github.com/piaddys/definition-model/pull/158","author":"mucahitarslanpia","approver":"kerimalt-pia","rounds":1,"hours":12.6,"merge_s":6,"lines":2861,"findings":0},{"repo":"definition-model","n":159,"url":"https://github.com/piaddys/definition-model/pull/159","author":"mucahitarslanpia","approver":"kerimalt-pia","rounds":2,"hours":17.7,"merge_s":15,"lines":440,"findings":0},{"repo":"definition-model","n":161,"url":"https://github.com/piaddys/definition-model/pull/161","author":"nazifsurucu","approver":"kerimalt-pia","rounds":3,"hours":20.3,"merge_s":15,"lines":660,"findings":0},{"repo":"definition-model","n":162,"url":"https://github.com/piaddys/definition-model/pull/162","author":"mucahitarslanpia","approver":"kerimalt-pia","rounds":2,"hours":22.6,"merge_s":108,"lines":278,"findings":0},{"repo":"definition-model","n":165,"url":"https://github.com/piaddys/definition-model/pull/165","author":"berkayburakmdev","approver":"kerimalt-pia","rounds":1,"hours":0.1,"merge_s":1624,"lines":2784,"findings":0},{"repo":"definition-model","n":166,"url":"https://github.com/piaddys/definition-model/pull/166","author":"berkayburakmdev","approver":"murat-pia","rounds":1,"hours":0.1,"merge_s":653,"lines":1420,"findings":0},{"repo":"notification-model","n":98,"url":"https://github.com/piaddys/notification-model/pull/98","author":"muhammetyetis","approver":"kerimalt-pia","rounds":1,"hours":18.5,"merge_s":20,"lines":42,"findings":0}];
+const cols = ["repo","n","author","approver","rounds","hours","merge_s","lines","findings"];
+const numeric = new Set(["n","rounds","hours","merge_s","lines","findings"]);
+let sortKey = "repo", sortDir = 1;
+const tbody = document.querySelector("#prs tbody");
+const repoSel = document.getElementById("repo");
+const count = document.getElementById("count");
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const LOC = "en-US";
+const fmt = (k, v) => v === null ? "–" : k === "lines" || k === "merge_s" ? v.toLocaleString(LOC)
+  : k === "hours" ? v.toLocaleString(LOC, {minimumFractionDigits: 1, maximumFractionDigits: 1}) : v;
+function render() {
+  const repo = repoSel.value;
+  const rows = DATA.filter(r => !repo || r.repo === repo).sort((a, b) => {
+    const x = a[sortKey], y = b[sortKey];
+    const c = numeric.has(sortKey) ? x - y : String(x).localeCompare(String(y));
+    return (c || a.repo.localeCompare(b.repo) || a.n - b.n) * sortDir;
+  });
+  tbody.innerHTML = rows.map(r => "<tr>" + cols.map(k => {
+    if (k === "n") return `<td class="num"><a href="${esc(r.url)}" target="_blank" rel="noopener">#${r.n}</a></td>`;
+    return `<td${numeric.has(k) ? ' class="num"' : ""}>${esc(fmt(k, r[k]))}</td>`;
+  }).join("") + "</tr>").join("");
+  count.textContent = `${rows.length} of ${DATA.length} PRs`;
+  document.querySelectorAll("#prs th").forEach(th => {
+    th.querySelector(".arrow")?.remove();
+    if (th.dataset.k === sortKey) th.insertAdjacentHTML("beforeend", `<span class="arrow">${sortDir > 0 ? "▲" : "▼"}</span>`);
+    th.setAttribute("aria-sort", th.dataset.k === sortKey ? (sortDir > 0 ? "ascending" : "descending") : "none");
+  });
+}
+document.querySelectorAll("#prs th").forEach(th => th.addEventListener("click", () => {
+  const k = th.dataset.k;
+  if (k === sortKey) sortDir = -sortDir; else { sortKey = k; sortDir = numeric.has(k) ? -1 : 1; }
+  render();
+}));
+repoSel.addEventListener("change", render);
+render();
+</script>
+</body>
+</html>

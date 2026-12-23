@@ -1,0 +1,1942 @@
+repo,number,counted_on,kind,id,user,user_type,created_at,path,line,pull_request_review_id,in_reply_to_id,body,url,excluded_reason
+ddys-portal,814,815,bot_comment,7620321110,sonarqubecloud[bot],Bot,2026-12-11T12:23:55Z,,,,,"<details>
+<summary><b>Code Review</b> <kbd>✅ Approved</kbd> <kbd>🟡 Medium risk</kbd></summary>
+
+Making manufacturer company titles editable and preserving them in drafts could submit an unintended title for a type-approval change.
+
+Allows users to edit the manufacturer’s company title while keeping the VKN read-only, and preserves title edits in drafts. No issues were found.
+
+</details>
+
+<details>
+<summary><b>Verification</b> <kbd>PRs 1 inspected</kbd></summary>
+
+<details>
+<summary><b>Broader impact</b> <kbd>PRs 1 inspected</kbd></summary>
+
+<details>
+<summary><b>Cross-PR</b> <kbd>1 PR inspected</kbd> <kbd>0 open impacts</kbd></summary>
+
+<dl>
+<dd>
+
+PR 815: DDYS-12023 fix: Tip onay imalatçı değişikliğinde firma unvanını düzenlenebilir yap <kbd>Inspected</kbd>
+
+</dd>
+</dl>
+
+
+
+</details>
+
+</details>
+
+</details>
+
+<sub>Introducing Sonar's Review Agent. <a href=""https://community.sonarsource.com/t/now-available-in-beta-agentic-code-reviews-on-github-pull-requests/192393"">Learn more here</a>.</sub>",https://github.com/piaddys/ddys-portal/pull/814#issuecomment-7620321110,bot
+ddys-portal,814,815,bot_comment,7914549918,sonarqubecloud[bot],Bot,2026-12-21T14:02:57Z,,,,,"## [![Quality Gate Passed](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/checks/QualityGateBadge/qg-passed-20px.png 'Quality Gate Passed')](https://sonarcloud.io/dashboard?id=piaddys_ddys-portal&pullRequest=814) **Quality Gate passed**  
+Issues  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 New issues](https://sonarcloud.io/project/issues?id=piaddys_ddys-portal&pullRequest=814&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/accepted-16px.png '') [0 Accepted issues](https://sonarcloud.io/project/issues?id=piaddys_ddys-portal&pullRequest=814&issueStatuses=ACCEPTED)
+
+Measures  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 Security Hotspots](https://sonarcloud.io/project/security_hotspots?id=piaddys_ddys-portal&pullRequest=814&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [100.0% Coverage on New Code](https://sonarcloud.io/component_measures?id=piaddys_ddys-portal&pullRequest=814&metric=new_coverage&view=list)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Duplication on New Code](https://sonarcloud.io/component_measures?id=piaddys_ddys-portal&pullRequest=814&metric=new_duplicated_lines_density&view=list)  
+  
+<!-- sqra-placement-anchor -->
+[See analysis details on SonarQube Cloud](https://sonarcloud.io/dashboard?id=piaddys_ddys-portal&pullRequest=814)
+
+",https://github.com/piaddys/ddys-portal/pull/814#issuecomment-7914549918,bot
+ddys-portal,815,815,bot_comment,7620345533,sonarqubecloud[bot],Bot,2026-12-11T12:24:51Z,,,,,"<details>
+<summary><b>Code Review</b> <kbd>👍 Approved with suggestions</kbd> <kbd>🟡 Medium risk</kbd> <kbd>0 closed / 1 findings</kbd></summary>
+
+Making the manufacturer company title editable in type-approval requests could submit unintended or incorrect organization names for review.
+
+Makes the manufacturer’s company title editable while keeping the VKN read-only, and preserves title edits in drafts. Approved with a suggestion: update the Turkish and English `addressOnlyInfo` translation records and their expected values in `ddys-definition`, and track that dependency before deploying so users see the updated hint.
+
+<details>
+<summary>💡 <b>Cross-Repo:</b> ddys-definition still serves old addressOnlyInfo text (no title)</summary>
+
+<kbd>📄 <a href=""https://github.com/piaddys/ddys-portal/pull/815/files#diff-fc03c740cc451f5b050858359ac289a2a5bc20a09338dfc210e9a40fa87f6cf5R34"">messages/tr/type-approval-change.json:34</a></kbd> <kbd>📄 <a href=""https://github.com/piaddys/ddys-portal/pull/815/files#diff-50e7c01ea45645883f20983019ff7e99c909bf017175566413983c0ba573f7dbR34"">messages/en/type-approval-change.json:34</a></kbd>
+
+**Fix here and in [`piaddys/ddys-definition`](https://github.com/piaddys/ddys-definition)**
+
+**Breaks in:** [`piaddys/ddys-definition`](https://github.com/piaddys/ddys-definition) - [`src/test/java/tr/gov/uhdgm/ddys/definition/service/impl/i18n/Sprint16PortalTextSeedIT.java`](https://github.com/piaddys/ddys-definition/blob/HEAD/src/test/java/tr/gov/uhdgm/ddys/definition/service/impl/i18n/Sprint16PortalTextSeedIT.java) - `assertTexts`
+
+This PR rewrites `changeForm.manufacturer.addressOnlyInfo` in the bundled tr/en JSON so the hint says the company title can now be edited too. The portal prefers the server-side translation from piaddys/ddys-definition over these JSON files, though. The record seeded and checked there (`Sprint16PortalTextSeedIT.assertTexts`) still says only province, district and open address can change. Until that record is refreshed, users in deployed environments keep seeing a hint that leaves out the newly editable title. The PR description already notes this refresh is needed, but no change for it is part of this PR.
+
+**Here:** Keep the JSON change. Don't merge or deploy it until the matching ddys-definition change ships, and link that ticket or PR in the description so the order is tracked.
+
+**There:** In piaddys/ddys-definition, update the tr and en translation records for `changeForm.manufacturer.addressOnlyInfo` to the new wording (with a seed or migration). Update the expected texts in `Sprint16PortalTextSeedIT.assertTexts` to match.
+
+In piaddys/ddys-definition - `src/test/java/tr/gov/uhdgm/ddys/definition/service/impl/i18n/Sprint16PortalTextSeedIT.java`:
+
+````
+// tr: ""İmalatçı değiştirilemez; yalnızca imalatçının unvan, il, ilçe ve açık adres bilgisi güncellenebilir.""
+// en: ""The manufacturer cannot be changed; only the manufacturer's company title, province, district and open address can be updated.""
+````
+
+</details>
+
+</details>
+
+<details>
+<summary><b>Verification</b> <kbd>Repos 1 inspected · PRs 1 inspected</kbd></summary>
+
+<details>
+<summary><b>Broader impact</b> <kbd>Repos 1 inspected</kbd> <kbd>PRs 1 inspected</kbd></summary>
+
+<details>
+<summary><b>Cross-repo</b> <kbd>1 repository inspected</kbd> <kbd>1 open impact</kbd></summary>
+
+<dl>
+<dd>
+
+[piaddys/ddys-definition](https://github.com/piaddys/ddys-definition) <kbd>Inspected</kbd>
+
+</dd>
+</dl>
+
+
+
+</details>
+
+<details>
+<summary><b>Cross-PR</b> <kbd>1 PR inspected</kbd> <kbd>0 open impacts</kbd></summary>
+
+<dl>
+<dd>
+
+PR 814: DDYS-12023 fix: Tip onay imalatçı değişikliğinde firma unvanını düzenlenebilir yap <kbd>Inspected</kbd>
+
+</dd>
+</dl>
+
+
+
+</details>
+
+</details>
+
+</details>
+
+<sub>Introducing Sonar's Review Agent. <a href=""https://community.sonarsource.com/t/now-available-in-beta-agentic-code-reviews-on-github-pull-requests/192393"">Learn more here</a>.</sub>",https://github.com/piaddys/ddys-portal/pull/815#issuecomment-7620345533,bot
+ddys-portal,815,815,bot_comment,4887631898,sonarqubecloud[bot],Bot,2026-12-11T12:24:53Z,messages/tr/type-approval-change.json,34,6298550893,,"<details>
+<summary>💡 <b>Cross-Repo:</b> ddys-definition still serves old addressOnlyInfo text (no title)</summary>
+
+**Fix here and in [`piaddys/ddys-definition`](https://github.com/piaddys/ddys-definition)**
+
+**Breaks in:** [`piaddys/ddys-definition`](https://github.com/piaddys/ddys-definition) - [`src/test/java/tr/gov/uhdgm/ddys/definition/service/impl/i18n/Sprint16PortalTextSeedIT.java`](https://github.com/piaddys/ddys-definition/blob/HEAD/src/test/java/tr/gov/uhdgm/ddys/definition/service/impl/i18n/Sprint16PortalTextSeedIT.java) - `assertTexts`
+
+This PR rewrites `changeForm.manufacturer.addressOnlyInfo` in the bundled tr/en JSON so the hint says the company title can now be edited too. The portal prefers the server-side translation from piaddys/ddys-definition over these JSON files, though. The record seeded and checked there (`Sprint16PortalTextSeedIT.assertTexts`) still says only province, district and open address can change. Until that record is refreshed, users in deployed environments keep seeing a hint that leaves out the newly editable title. The PR description already notes this refresh is needed, but no change for it is part of this PR.
+
+**Here:** Keep the JSON change. Don't merge or deploy it until the matching ddys-definition change ships, and link that ticket or PR in the description so the order is tracked.
+
+**There:** In piaddys/ddys-definition, update the tr and en translation records for `changeForm.manufacturer.addressOnlyInfo` to the new wording (with a seed or migration). Update the expected texts in `Sprint16PortalTextSeedIT.assertTexts` to match.
+
+In piaddys/ddys-definition - `src/test/java/tr/gov/uhdgm/ddys/definition/service/impl/i18n/Sprint16PortalTextSeedIT.java`:
+
+````
+// tr: ""İmalatçı değiştirilemez; yalnızca imalatçının unvan, il, ilçe ve açık adres bilgisi güncellenebilir.""
+// en: ""The manufacturer cannot be changed; only the manufacturer's company title, province, district and open address can be updated.""
+````
+
+
+<!-- gitar:closure --><!-- /gitar:closure -->
+<sub><!-- gitar:footer-start --><!-- gitar:footer-end --></sub>
+
+</details>",https://github.com/piaddys/ddys-portal/pull/815#discussion_r4887631898,bot
+ddys-portal,815,815,bot_comment,7914581030,sonarqubecloud[bot],Bot,2026-12-21T14:03:57Z,,,,,"## [![Quality Gate Passed](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/checks/QualityGateBadge/qg-passed-20px.png 'Quality Gate Passed')](https://sonarcloud.io/dashboard?id=piaddys_ddys-portal&pullRequest=815) **Quality Gate passed**  
+Issues  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 New issues](https://sonarcloud.io/project/issues?id=piaddys_ddys-portal&pullRequest=815&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/accepted-16px.png '') [0 Accepted issues](https://sonarcloud.io/project/issues?id=piaddys_ddys-portal&pullRequest=815&issueStatuses=ACCEPTED)
+
+Measures  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 Security Hotspots](https://sonarcloud.io/project/security_hotspots?id=piaddys_ddys-portal&pullRequest=815&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [100.0% Coverage on New Code](https://sonarcloud.io/component_measures?id=piaddys_ddys-portal&pullRequest=815&metric=new_coverage&view=list)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Duplication on New Code](https://sonarcloud.io/component_measures?id=piaddys_ddys-portal&pullRequest=815&metric=new_duplicated_lines_density&view=list)  
+  
+<!-- sqra-placement-anchor -->
+[See analysis details on SonarQube Cloud](https://sonarcloud.io/dashboard?id=piaddys_ddys-portal&pullRequest=815)
+
+",https://github.com/piaddys/ddys-portal/pull/815#issuecomment-7914581030,bot
+ddys-portal,838,838,bot_comment,4993103570,sonarqubecloud[bot],Bot,2026-12-20T13:11:09Z,src/features/registration-request/hooks/useCompanyLookup.ts,80,6430346645,,"<details>
+<summary>⚠️ <b>Bug:</b> Stale MERSIS lookup response applied after number changes</summary>
+
+If the user edits `mersisNumber` or calls `clear()` while a lookup is in flight, `onSuccess` still fills the form with the old company's fields and sets `queried=true`. The company step then passes `holdUnqueried` with data that belongs to a different MERSIS number. This breaks the rule that changing the MERSIS number invalidates the lookup result. Compare the current `getValues('mersisNumber')` with the queried number before applying the result.
+
+
+**Fix:**
+````
+onSuccess: (company) => {
+          if (getValues('mersisNumber') !== mersisNumber) return;
+          const values = companyValues(company);
+          for (const name of COMPANY_FIELDS) {
+            setValue(name, values[name]);
+          }
+          setQueried(true);
+        },
+````
+
+
+<!-- gitar:closure --><!-- /gitar:closure -->
+<sub><!-- gitar:footer-start --><!-- gitar:footer-end --></sub>
+
+</details>",https://github.com/piaddys/ddys-portal/pull/838#discussion_r4993103570,bot
+ddys-portal,838,838,bot_comment,7887304444,sonarqubecloud[bot],Bot,2026-12-20T13:11:09Z,,,,,"<details>
+<summary><b>Code Review</b> <kbd>✅ Approved</kbd> <kbd>🔴 High risk</kbd> <kbd>2 closed / 2 findings</kbd></summary>
+
+MERSİS-based representative eligibility checks now gate organization registration, and incorrect verification could allow unauthorized representatives to submit company applications.
+
+Adds MERSİS verification of company and representative details to the organization registration flow. Changes are requested: an in-flight lookup can apply stale company data after the MERSİS number changes or the lookup is cleared, and the multipart request sets `Content-Type` explicitly without a boundary.
+
+<details>
+<summary><kbd>✅ 2 closed</kbd></summary>
+
+<details>
+<summary>Closed: <b>Bug:</b> Stale MERSIS lookup response applied after number changes</summary>
+
+> <kbd>📄 src/features/registration-request/hooks/useCompanyLookup.ts:74-80</kbd>
+> If the user edits `mersisNumber` or calls `clear()` while a lookup is in flight, `onSuccess` still fills the form with the old company's fields and sets `queried=true`. The company step then passes `holdUnqueried` with data that belongs to a different MERSIS number. This breaks the rule that changing the MERSIS number invalidates the lookup result. Compare the current `getValues('mersisNumber')` with the queried number before applying the result.
+
+</details>
+
+<details>
+<summary>Closed: <b>Bug:</b> Explicit multipart Content-Type may drop the boundary</summary>
+
+> <kbd>📄 src/lib/api/services/application.service.ts:35-39</kbd>
+> JOINT-authority registrations send FormData with a hard-coded 'Content-Type: multipart/form-data' header that has no boundary parameter. If apiClient's defaults or interceptors keep this header instead of letting the browser regenerate it, the backend cannot parse the request and authority-document parts. Remove the explicit header and let axios or the browser set it for FormData.
+
+</details>
+
+</details>
+
+</details>
+
+<details>
+<summary><b>Verification</b> <kbd>Repos 2 inspected · PRs 2 inspected</kbd></summary>
+
+<details>
+<summary><b>Broader impact</b> <kbd>Repos 2 inspected</kbd> <kbd>PRs 2 inspected</kbd></summary>
+
+<details>
+<summary><b>Cross-repo</b> <kbd>2 repositories inspected</kbd> <kbd>0 open impacts</kbd></summary>
+
+<dl>
+<dd>
+
+[piaddys/ddys-gateway](https://github.com/piaddys/ddys-gateway) <kbd>Inspected</kbd>  
+[piaddys/ddys-application](https://github.com/piaddys/ddys-application) <kbd>Inspected</kbd>
+
+</dd>
+</dl>
+
+
+
+</details>
+
+<details>
+<summary><b>Cross-PR</b> <kbd>2 PRs inspected</kbd> <kbd>0 open impacts</kbd></summary>
+
+<dl>
+<dd>
+
+PR 355: DDYS-11687 feat(wiremock): unet and mersis stubs of sprint 17 for test <kbd>Inspected</kbd>  
+PR 656: DDYS-11674 refactor: return plain ResponseEntity bodies instead of the BPMN envelope <kbd>Inspected</kbd>
+
+</dd>
+</dl>
+
+
+
+</details>
+
+</details>
+
+</details>
+
+<sub>Introducing Sonar's Review Agent. <a href=""https://community.sonarsource.com/t/now-available-in-beta-agentic-code-reviews-on-github-pull-requests/192393"">Learn more here</a>.</sub>",https://github.com/piaddys/ddys-portal/pull/838#issuecomment-7887304444,bot
+ddys-portal,838,838,bot_comment,4993103578,sonarqubecloud[bot],Bot,2026-12-20T13:11:10Z,src/lib/api/services/application.service.ts,39,6430346645,,"<details>
+<summary>💡 <b>Bug:</b> Explicit multipart Content-Type may drop the boundary</summary>
+
+JOINT-authority registrations send FormData with a hard-coded 'Content-Type: multipart/form-data' header that has no boundary parameter. If apiClient's defaults or interceptors keep this header instead of letting the browser regenerate it, the backend cannot parse the request and authority-document parts. Remove the explicit header and let axios or the browser set it for FormData.
+
+
+**Fix:**
+````
+const response = await apiClient.post<ApplicationResponse>(
+      ORG_REGISTRATION_PATH,
+      orgRegistrationMultipart(payload, authorityDocument),
+      { headers: captchaHeaders(captchaToken) },
+    );
+````
+
+
+<!-- gitar:closure --><!-- /gitar:closure -->
+<sub><!-- gitar:footer-start --><!-- gitar:footer-end --></sub>
+
+</details>",https://github.com/piaddys/ddys-portal/pull/838#discussion_r4993103578,bot
+ddys-portal,838,838,bot_comment,7888920831,sonarqubecloud[bot],Bot,2026-12-20T14:59:41Z,,,,,"## [![Quality Gate Passed](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/checks/QualityGateBadge/qg-passed-20px.png 'Quality Gate Passed')](https://sonarcloud.io/dashboard?id=piaddys_ddys-portal&pullRequest=838) **Quality Gate passed**  
+Issues  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 New issues](https://sonarcloud.io/project/issues?id=piaddys_ddys-portal&pullRequest=838&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/accepted-16px.png '') [0 Accepted issues](https://sonarcloud.io/project/issues?id=piaddys_ddys-portal&pullRequest=838&issueStatuses=ACCEPTED)
+
+Measures  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 Security Hotspots](https://sonarcloud.io/project/security_hotspots?id=piaddys_ddys-portal&pullRequest=838&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [100.0% Coverage on New Code](https://sonarcloud.io/component_measures?id=piaddys_ddys-portal&pullRequest=838&metric=new_coverage&view=list)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Duplication on New Code](https://sonarcloud.io/component_measures?id=piaddys_ddys-portal&pullRequest=838&metric=new_duplicated_lines_density&view=list)  
+  
+<!-- sqra-placement-anchor -->
+[See analysis details on SonarQube Cloud](https://sonarcloud.io/dashboard?id=piaddys_ddys-portal&pullRequest=838)
+
+",https://github.com/piaddys/ddys-portal/pull/838#issuecomment-7888920831,bot
+ddys-portal,838,838,inline_comment,4997886983,yavuzyalcinpia,User,2026-12-21T06:54:08Z,src/features/registration-request/hooks/useCompanyLookup.ts,93,6436012827,,"MERSİS numarası sorgudan sonra (ya da sorgu sürerken) değiştirildiğinde sonuç sıfırlanmıyor: hook alanı izlemiyor ve `MersisField` sorgudan sonra da düzenlenebilir. Bu durumda `queried` `true` kalıyor, adım geçiliyor ve formda/özette eski firmanın unvanı, VKN'si ve adresi görünüyor; yetkili sorgusu ve gönderim ise yeni numarayla yapılıyor. Backend gönderimde MERSİS'i yeni numarayla yeniden okuduğu için kayıt yeni firmaya açılıyor, kullanıcı eski firmanın bilgisini görerek onaylamış oluyor.
+
+Sorgulanan numara saklanıp numara değişince firma alanları ve `queried` sıfırlanmalı, `onSuccess`'te numaranın hâlâ aynı olduğu kontrol edilmeli; ya da sorgudan sonra alan salt okunur yapılıp yalnız X ile temizlenebilir bırakılmalı.
+
+Not: Sonar'ın multipart `Content-Type` önerisi uygulanmamalı; `apiClient`'ın varsayılan `application/json` başlığı yüzünden axios FormData'yı JSON'a çevirir, sabit başlık bunu engelliyor.",https://github.com/piaddys/ddys-portal/pull/838#discussion_r4997886983,
+ddys-portal,838,838,changes_requested,6436012827,yavuzyalcinpia,User,2026-12-21T06:54:08Z,,,6436012827,,,https://github.com/piaddys/ddys-portal/pull/838#pullrequestreview-6436012827,
+ddys-portal,838,838,inline_comment,4997988933,omerfbolat,User,2026-12-21T07:08:33Z,src/features/registration-request/hooks/useCompanyLookup.ts,93,6436145928,4997886983,"MersisField mevcut durumda disabled={mersisQuerying || mersisQueried} kontrolüyle sorgu sırasında ve sonrasında kilitleniyor. × butonu ise MERSİS numarasını, firma bilgilerini ve queried state'ini birlikte sıfırlıyor. Dolayısıyla önerdiğin üçüncü çözüm develop'ta zaten mevcut.
+
+Multipart konusunda haklısın. Mevcut Content-Type başlığını koruyorum.",https://github.com/piaddys/ddys-portal/pull/838#discussion_r4997988933,author_reply
+ddys-portal,839,839,bot_comment,7887601460,sonarqubecloud[bot],Bot,2026-12-20T13:31:32Z,,,,,"<details>
+<summary><b>Code Review</b> <kbd>✅ Approved</kbd> <kbd>🔴 High risk</kbd></summary>
+
+Replacing uploaded authority evidence and date checks with U-NET data and backend eligibility gates could block or permit ineligible safety-certificate applications.
+
+EYS emniyet sertifikası başvurusunda DB yetki belgelerini ve başvuru süresi durumunu U-NET'ten getiriyor; gönderilmiş başvurularda kayıtlı belgeleri gösteriyor. İncelemede açık sorun bulunmadı.
+
+</details>
+
+<details>
+<summary><b>Verification</b> <kbd>Repos 1 inspected · PRs 1 inspected</kbd></summary>
+
+<details>
+<summary><b>Broader impact</b> <kbd>Repos 1 inspected</kbd> <kbd>PRs 1 inspected</kbd></summary>
+
+<details>
+<summary><b>Cross-repo</b> <kbd>1 repository inspected</kbd> <kbd>0 open impacts</kbd></summary>
+
+<dl>
+<dd>
+
+[piaddys/ddys-application](https://github.com/piaddys/ddys-application) <kbd>Inspected</kbd>
+
+</dd>
+</dl>
+
+
+
+</details>
+
+<details>
+<summary><b>Cross-PR</b> <kbd>1 PR inspected</kbd> <kbd>0 open impacts</kbd></summary>
+
+<dl>
+<dd>
+
+PR 355: DDYS-11687 feat(wiremock): unet and mersis stubs of sprint 17 for test <kbd>Inspected</kbd>
+
+</dd>
+</dl>
+
+
+
+</details>
+
+</details>
+
+</details>
+
+<sub>Introducing Sonar's Review Agent. <a href=""https://community.sonarsource.com/t/now-available-in-beta-agentic-code-reviews-on-github-pull-requests/192393"">Learn more here</a>.</sub>",https://github.com/piaddys/ddys-portal/pull/839#issuecomment-7887601460,bot
+ddys-portal,839,839,bot_comment,7888864869,sonarqubecloud[bot],Bot,2026-12-20T14:55:54Z,,,,,"## [![Quality Gate Passed](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/checks/QualityGateBadge/qg-passed-20px.png 'Quality Gate Passed')](https://sonarcloud.io/dashboard?id=piaddys_ddys-portal&pullRequest=839) **Quality Gate passed**  
+Issues  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 New issues](https://sonarcloud.io/project/issues?id=piaddys_ddys-portal&pullRequest=839&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/accepted-16px.png '') [0 Accepted issues](https://sonarcloud.io/project/issues?id=piaddys_ddys-portal&pullRequest=839&issueStatuses=ACCEPTED)
+
+Measures  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 Security Hotspots](https://sonarcloud.io/project/security_hotspots?id=piaddys_ddys-portal&pullRequest=839&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [100.0% Coverage on New Code](https://sonarcloud.io/component_measures?id=piaddys_ddys-portal&pullRequest=839&metric=new_coverage&view=list)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.3% Duplication on New Code](https://sonarcloud.io/component_measures?id=piaddys_ddys-portal&pullRequest=839&metric=new_duplicated_lines_density&view=list)  
+  
+<!-- sqra-placement-anchor -->
+[See analysis details on SonarQube Cloud](https://sonarcloud.io/dashboard?id=piaddys_ddys-portal&pullRequest=839)
+
+",https://github.com/piaddys/ddys-portal/pull/839#issuecomment-7888864869,bot
+ddys-application,656,656,bot_comment,4926286889,sonarqubecloud[bot],Bot,2026-12-15T08:26:16Z,src/main/java/tr/gov/uhdgm/ddys/application/controller/ApplicationPaymentController.java,105,6347060246,,"<details>
+<summary>⚠️ <b>Cross-Repo:</b> ddys-bpmn-engine ST_RegisterPayment still reads data.* from register</summary>
+
+**Fix here and in [`piaddys/ddys-bpmn-engine`](https://github.com/piaddys/ddys-bpmn-engine)**
+
+**Breaks in:** [`piaddys/ddys-bpmn-engine`](https://github.com/piaddys/ddys-bpmn-engine) - [`src/main/resources/processes/application-payment.bpmn`](https://github.com/piaddys/ddys-bpmn-engine/blob/HEAD/src/main/resources/processes/application-payment.bpmn) - `ST_RegisterPayment`
+
+`ApplicationPaymentController` now returns `PaymentRegistrationResponseDto` as the root JSON body. On its default branch, piaddys/ddys-bpmn-engine still has `ST_RegisterPayment` in `src/main/resources/processes/application-payment.bpmn` reading `data.paymentRefId`, `data.paymentNo` and `data.paymentCheckInterval`. Against the new body those variables stay unset, so the payment check that follows has no payment id and no interval.
+
+The PR description says this PR merges after ddys-bpmn-engine[#356](https://github.com/piaddys/ddys-bpmn-engine/pull/356), so the break is planned. Two things still need confirming: that #356 changes this task's extraction, or unwraps the body in the connector, and that process instances already running on the old definition version still work after this service is deployed.
+
+**Here:** Do not release this until ddys-bpmn-engine[#356](https://github.com/piaddys/ddys-bpmn-engine/pull/356) is deployed and covers ST_RegisterPayment. If in-flight instances on old definitions must survive, keep a transition period in which these BPMN callback endpoints still return the envelope.
+
+**There:** In application-payment.bpmn ST_RegisterPayment, read paymentRefId, paymentNo and paymentCheckInterval from the root of the response instead of data.*. Alternatively, make the #356 connector change cover this task, and plan a migration for running instances.
+
+
+<!-- gitar:closure --><kbd>Acknowledged</kbd><!-- /gitar:closure -->
+<sub><!-- gitar:footer-start -->Was this helpful? React with 👍 / 👎<!-- gitar:footer-end --></sub>
+
+</details>",https://github.com/piaddys/ddys-application/pull/656#discussion_r4926286889,bot
+ddys-application,656,656,bot_comment,4926287041,sonarqubecloud[bot],Bot,2026-12-15T08:26:17Z,src/main/java/tr/gov/uhdgm/ddys/application/controller/ApplicationPaymentController.java,155,6347060452,,"<details>
+<summary>⚠️ <b>Cross-Repo:</b> ddys-bpmn-engine ST_CheckPayment still reads data.* from check</summary>
+
+**Fix here and in [`piaddys/ddys-bpmn-engine`](https://github.com/piaddys/ddys-bpmn-engine)**
+
+**Breaks in:** [`piaddys/ddys-bpmn-engine`](https://github.com/piaddys/ddys-bpmn-engine) - [`src/main/resources/processes/application-payment.bpmn`](https://github.com/piaddys/ddys-bpmn-engine/blob/HEAD/src/main/resources/processes/application-payment.bpmn) - `ST_CheckPayment`
+
+The payment check endpoint now returns its DTO as the root JSON body. On its default branch, piaddys/ddys-bpmn-engine still has `ST_CheckPayment` in `application-payment.bpmn` reading `data.paymentCompleted`, `data.paymentResult` and `data.paymentCheckInterval`. Those result variables stay unset, so the payment-complete gateway never sees a paid verdict and the flow does not move on.
+
+The merge order behind ddys-bpmn-engine[#356](https://github.com/piaddys/ddys-bpmn-engine/pull/356) is planned. Confirm that #356 covers this task, and that instances already running on old definition versions still work.
+
+**Here:** Hold the release until ddys-bpmn-engine[#356](https://github.com/piaddys/ddys-bpmn-engine/pull/356) is live and covers ST_CheckPayment. Consider keeping the envelope on this callback during the transition if running instances must keep working.
+
+**There:** In application-payment.bpmn ST_CheckPayment, extract paymentCompleted, paymentResult and paymentCheckInterval from the root of the response instead of data.*. Alternatively, confirm that #356 unwraps this in the connector.
+
+
+<!-- gitar:closure --><kbd>Acknowledged</kbd><!-- /gitar:closure -->
+<sub><!-- gitar:footer-start -->Was this helpful? React with 👍 / 👎<!-- gitar:footer-end --></sub>
+
+</details>",https://github.com/piaddys/ddys-application/pull/656#discussion_r4926287041,bot
+ddys-application,656,656,bot_comment,4926287193,sonarqubecloud[bot],Bot,2026-12-15T08:26:18Z,src/main/java/tr/gov/uhdgm/ddys/application/controller/ApplicationBelgenetController.java,71,6347060674,,"<details>
+<summary>⚠️ <b>Cross-Repo:</b> ddys-bpmn-engine Belgenet status tasks still read data.completed</summary>
+
+**Fix here and in [`piaddys/ddys-bpmn-engine`](https://github.com/piaddys/ddys-bpmn-engine)**
+
+**Breaks in:** [`piaddys/ddys-bpmn-engine`](https://github.com/piaddys/ddys-bpmn-engine) - [`src/main/resources/processes/desm-change.bpmn`](https://github.com/piaddys/ddys-bpmn-engine/blob/HEAD/src/main/resources/processes/desm-change.bpmn) - `ST_CheckRejResultFromBnet`
+
+`ApplicationBelgenetController.refreshStatus` now returns `BelgenetStatusResponseDto` directly, so `completed` sits at the root of the body. On its default branch, piaddys/ddys-bpmn-engine still has `ST_CheckRejResultFromBnet` in `src/main/resources/processes/desm-change.bpmn` extracting `data.completed` into `BnetRejResultCompleted`. The other Belgenet status tasks in that process do the same. Those variables stay unset and the finalized-result gateway never takes the completed branch.
+
+The merge order behind ddys-bpmn-engine[#356](https://github.com/piaddys/ddys-bpmn-engine/pull/356) is planned. Confirm that #356 changes every Belgenet status task, or unwraps the body in the connector, and that in-flight instances still work.
+
+**Here:** Release only after ddys-bpmn-engine[#356](https://github.com/piaddys/ddys-bpmn-engine/pull/356) is deployed and covers the Belgenet status tasks. Keep the envelope during the transition if running instances on old definitions must survive.
+
+**There:** In desm-change.bpmn, change ST_CheckRejResultFromBnet and the other Belgenet status tasks to read `completed` from the root of the response instead of `data.completed`.
+
+
+<!-- gitar:closure --><kbd>Acknowledged</kbd><!-- /gitar:closure -->
+<sub><!-- gitar:footer-start -->Was this helpful? React with 👍 / 👎<!-- gitar:footer-end --></sub>
+
+</details>",https://github.com/piaddys/ddys-application/pull/656#discussion_r4926287193,bot
+ddys-application,656,656,inline_comment,4977265084,kerimalt-pia,User,2026-12-18T12:17:56Z,src/main/java/tr/gov/uhdgm/ddys/application/controller/ApplicationPaymentController.java,105,6410291633,4926286889,"Merge sırasıyla karşılanıyor: ddys-bpmn-engine #356 bu PR'dan önce deploy edilir. #356'daki `ResponseFieldExtractor`, yanıtta `data` alanı yoksa `data.x` yolunu kökten okuyor; bu, tüm BPMN görevlerini ve eski tanımla çalışan instance'ları da kapsar (değişiklik engine tarafında). BPMN'lerdeki `data.` öneklerinin temizliği sonraki adımda yapılacak.",https://github.com/piaddys/ddys-application/pull/656#discussion_r4977265084,author_reply
+ddys-application,656,656,inline_comment,4977265433,kerimalt-pia,User,2026-12-18T12:17:57Z,src/main/java/tr/gov/uhdgm/ddys/application/controller/ApplicationPaymentController.java,155,6410292085,4926287041,"Merge sırasıyla karşılanıyor: ddys-bpmn-engine #356 bu PR'dan önce deploy edilir. #356'daki `ResponseFieldExtractor`, yanıtta `data` alanı yoksa `data.x` yolunu kökten okuyor; bu, tüm BPMN görevlerini ve eski tanımla çalışan instance'ları da kapsar (değişiklik engine tarafında). BPMN'lerdeki `data.` öneklerinin temizliği sonraki adımda yapılacak.",https://github.com/piaddys/ddys-application/pull/656#discussion_r4977265433,author_reply
+ddys-application,656,656,inline_comment,4977265684,kerimalt-pia,User,2026-12-18T12:17:59Z,src/main/java/tr/gov/uhdgm/ddys/application/controller/ApplicationBelgenetController.java,71,6410292419,4926287193,"Merge sırasıyla karşılanıyor: ddys-bpmn-engine #356 bu PR'dan önce deploy edilir. #356'daki `ResponseFieldExtractor`, yanıtta `data` alanı yoksa `data.x` yolunu kökten okuyor; bu, tüm BPMN görevlerini ve eski tanımla çalışan instance'ları da kapsar (değişiklik engine tarafında). BPMN'lerdeki `data.` öneklerinin temizliği sonraki adımda yapılacak.",https://github.com/piaddys/ddys-application/pull/656#discussion_r4977265684,author_reply
+ddys-application,656,656,bot_comment,4977280975,sonarqubecloud[bot],Bot,2026-12-18T12:19:28Z,src/main/java/tr/gov/uhdgm/ddys/application/controller/ApplicationPaymentController.java,105,6410311982,4926286889,"Erişilebilir `ddys-bpmn-engine` default-branch kodunu kontrol ettim. `ResponseFieldExtractor` önce yalnızca tam anahtar eşleşmesini, sonra da `NestedMapAccessor` üzerinden `data.paymentRefId` gibi yolu baştan sona çözmeyi deniyor; `data` yoksa `paymentRefId` alanına kökten geri düşen bir mantık bulunmuyor. `application-payment.bpmn` hâlâ kayıt ve kontrol adımlarında `data.*` alanlarını kullanıyor. Bu nedenle #356’nın bu snapshot’ta iddia edilen uyumluluğu sağladığını veya eski instance’ları koruduğunu doğrulayamıyorum; dağıtım sırasını da kaynak koddan doğrulamak mümkün değil. Bulgudaki engine düzeltmesi/BPMN güncellemesi ve dağıtım doğrulaması hâlâ gerekli.",https://github.com/piaddys/ddys-application/pull/656#discussion_r4977280975,bot
+ddys-application,656,656,bot_comment,4977280977,sonarqubecloud[bot],Bot,2026-12-18T12:19:28Z,src/main/java/tr/gov/uhdgm/ddys/application/controller/ApplicationPaymentController.java,155,6410311987,4926287041,"Erişilebilir `ddys-bpmn-engine` default-branch kodunu kontrol ettim. `ResponseFieldExtractor` `data.paymentCompleted`, `data.paymentResult` ve `data.paymentCheckInterval` yollarını eksiksiz çözmeye çalışıyor; yanıtta `data` yoksa alanları kökten okuyan bir geri dönüş yok. `application-payment.bpmn` içindeki `ST_CheckPayment` de bu `data.*` yollarını kullanmaya devam ediyor. Bu snapshot #356’nın eski ve yeni instance’ları kapsadığını doğrulamıyor; canlıya alınma sırası/dağıtım durumu da buradan doğrulanamaz. Belirtildiği gibi engine tarafındaki uyumluluk düzeltmesi veya BPMN alanlarının güncellenmesi ve dağıtım teyidi gerekli.",https://github.com/piaddys/ddys-application/pull/656#discussion_r4977280977,bot
+ddys-application,656,656,bot_comment,4977280979,sonarqubecloud[bot],Bot,2026-12-18T12:19:28Z,src/main/java/tr/gov/uhdgm/ddys/application/controller/ApplicationBelgenetController.java,71,6410311990,4926287193,Erişilebilir `ddys-bpmn-engine` default-branch kodunu kontrol ettim. `ResponseFieldExtractor` `data.completed` yolunu olduğu gibi çözmeye çalışıyor ve `data` yoksa kök `completed` alanına geri düşmüyor. `desm-change.bpmn` içindeki Belgenet durum adımları hâlâ `data.completed` kullanıyor. Dolayısıyla bu snapshot #356’nın tüm Belgenet görevlerini veya eski process instance’larını kapsadığını doğrulamıyor; dağıtım sırası ve canlıya alınma durumu da kaynak koddan teyit edilemez. Bulgudaki engine düzeltmesi/BPMN değişikliği ve dağıtım doğrulaması hâlâ gerekli.,https://github.com/piaddys/ddys-application/pull/656#discussion_r4977280979,bot
+ddys-application,656,656,bot_comment,7907298769,sonarqubecloud[bot],Bot,2026-12-21T09:14:50Z,,,,,"<details>
+<summary><b>Code Review</b> <kbd>✅ Approved</kbd> <kbd>🔴 High risk</kbd> <kbd>3 closed / 3 findings</kbd></summary>
+
+Changing 52 endpoint response contracts from envelopes to payloads or 204 may break consumers that still expect the old format.
+
+Removes the BPMN response envelope from application endpoints and updates Feign clients to handle both plain and legacy responses. The resolved ddys-bpmn-engine findings addressed stale `data.*` references in payment and Belgenet status tasks; the review is approved with no open findings.
+
+<details>
+<summary><kbd>✅ 3 closed</kbd></summary>
+
+<details>
+<summary>✅ <b>Cross-Repo:</b> ddys-bpmn-engine ST_RegisterPayment still reads data.* from register</summary>
+
+> <kbd>📄 src/main/java/tr/gov/uhdgm/ddys/application/controller/ApplicationPaymentController.java:105</kbd>
+> **Fix here and in [`piaddys/ddys-bpmn-engine`](https://github.com/piaddys/ddys-bpmn-engine)**
+>
+> **Breaks in:** [`piaddys/ddys-bpmn-engine`](https://github.com/piaddys/ddys-bpmn-engine) - [`src/main/resources/processes/application-payment.bpmn`](https://github.com/piaddys/ddys-bpmn-engine/blob/HEAD/src/main/resources/processes/application-payment.bpmn) - `ST_RegisterPayment`
+>
+> `ApplicationPaymentController` now returns `PaymentRegistrationResponseDto` as the root JSON body. On its default branch, piaddys/ddys-bpmn-engine still has `ST_RegisterPayment` in `src/main/resources/processes/application-payment.bpmn` reading `data.paymentRefId`, `data.paymentNo` and `data.paymentCheckInterval`. Against the new body those variables stay unset, so the payment check that follows has no payment id and no interval.
+>
+> The PR description says this PR merges after ddys-bpmn-engine[#356](https://github.com/piaddys/ddys-bpmn-engine/pull/356), so the break is planned. Two things still need confirming: that #356 changes this task's extraction, or unwraps the body in the connector, and that process instances already running on the old definition version still work after this service is deployed.
+>
+> **Here:** Do not release this until ddys-bpmn-engine[#356](https://github.com/piaddys/ddys-bpmn-engine/pull/356) is deployed and covers ST_RegisterPayment. If in-flight instances on old definitions must survive, keep a transition period in which these BPMN callback endpoints still return the envelope.
+>
+> **There:** In application-payment.bpmn ST_RegisterPayment, read paymentRefId, paymentNo and paymentCheckInterval from the root of the response instead of data.*. Alternatively, make the #356 connector change cover this task, and plan a migration for running instances.
+
+</details>
+
+<details>
+<summary>✅ <b>Cross-Repo:</b> ddys-bpmn-engine ST_CheckPayment still reads data.* from check</summary>
+
+> <kbd>📄 src/main/java/tr/gov/uhdgm/ddys/application/controller/ApplicationPaymentController.java:155</kbd>
+> **Fix here and in [`piaddys/ddys-bpmn-engine`](https://github.com/piaddys/ddys-bpmn-engine)**
+>
+> **Breaks in:** [`piaddys/ddys-bpmn-engine`](https://github.com/piaddys/ddys-bpmn-engine) - [`src/main/resources/processes/application-payment.bpmn`](https://github.com/piaddys/ddys-bpmn-engine/blob/HEAD/src/main/resources/processes/application-payment.bpmn) - `ST_CheckPayment`
+>
+> The payment check endpoint now returns its DTO as the root JSON body. On its default branch, piaddys/ddys-bpmn-engine still has `ST_CheckPayment` in `application-payment.bpmn` reading `data.paymentCompleted`, `data.paymentResult` and `data.paymentCheckInterval`. Those result variables stay unset, so the payment-complete gateway never sees a paid verdict and the flow does not move on.
+>
+> The merge order behind ddys-bpmn-engine[#356](https://github.com/piaddys/ddys-bpmn-engine/pull/356) is planned. Confirm that #356 covers this task, and that instances already running on old definition versions still work.
+>
+> **Here:** Hold the release until ddys-bpmn-engine[#356](https://github.com/piaddys/ddys-bpmn-engine/pull/356) is live and covers ST_CheckPayment. Consider keeping the envelope on this callback during the transition if running instances must keep working.
+>
+> **There:** In application-payment.bpmn ST_CheckPayment, extract paymentCompleted, paymentResult and paymentCheckInterval from the root of the response instead of data.*. Alternatively, confirm that #356 unwraps this in the connector.
+
+</details>
+
+<details>
+<summary>✅ <b>Cross-Repo:</b> ddys-bpmn-engine Belgenet status tasks still read data.completed</summary>
+
+> <kbd>📄 src/main/java/tr/gov/uhdgm/ddys/application/controller/ApplicationBelgenetController.java:71</kbd>
+> **Fix here and in [`piaddys/ddys-bpmn-engine`](https://github.com/piaddys/ddys-bpmn-engine)**
+>
+> **Breaks in:** [`piaddys/ddys-bpmn-engine`](https://github.com/piaddys/ddys-bpmn-engine) - [`src/main/resources/processes/desm-change.bpmn`](https://github.com/piaddys/ddys-bpmn-engine/blob/HEAD/src/main/resources/processes/desm-change.bpmn) - `ST_CheckRejResultFromBnet`
+>
+> `ApplicationBelgenetController.refreshStatus` now returns `BelgenetStatusResponseDto` directly, so `completed` sits at the root of the body. On its default branch, piaddys/ddys-bpmn-engine still has `ST_CheckRejResultFromBnet` in `src/main/resources/processes/desm-change.bpmn` extracting `data.completed` into `BnetRejResultCompleted`. The other Belgenet status tasks in that process do the same. Those variables stay unset and the finalized-result gateway never takes the completed branch.
+>
+> The merge order behind ddys-bpmn-engine[#356](https://github.com/piaddys/ddys-bpmn-engine/pull/356) is planned. Confirm that #356 changes every Belgenet status task, or unwraps the body in the connector, and that in-flight instances still work.
+>
+> **Here:** Release only after ddys-bpmn-engine[#356](https://github.com/piaddys/ddys-bpmn-engine/pull/356) is deployed and covers the Belgenet status tasks. Keep the envelope during the transition if running instances on old definitions must survive.
+>
+> **There:** In desm-change.bpmn, change ST_CheckRejResultFromBnet and the other Belgenet status tasks to read `completed` from the root of the response instead of `data.completed`.
+
+</details>
+
+</details>
+
+</details>
+
+<details>
+<summary><b>Verification</b> <kbd>Repos 2 inspected · PRs 3 inspected</kbd></summary>
+
+<details>
+<summary><b>Broader impact</b> <kbd>Repos 2 inspected</kbd> <kbd>PRs 3 inspected</kbd></summary>
+
+<details>
+<summary><b>Cross-repo</b> <kbd>2 repositories inspected</kbd> <kbd>0 open impacts</kbd></summary>
+
+<dl>
+<dd>
+
+[piaddys/ddys-bpmn-engine](https://github.com/piaddys/ddys-bpmn-engine) <kbd>Inspected</kbd>  
+[piaddys/ddys-task-assignment](https://github.com/piaddys/ddys-task-assignment) <kbd>Inspected</kbd>
+
+</dd>
+</dl>
+
+
+
+</details>
+
+<details>
+<summary><b>Cross-PR</b> <kbd>3 PRs inspected</kbd> <kbd>0 open impacts</kbd></summary>
+
+<dl>
+<dd>
+
+PR 115: DDYS-11674 refactor: return plain ResponseEntity bodies instead of the BPMN envelope <kbd>Inspected</kbd>  
+PR 56: DDYS-11674 refactor: return plain ResponseEntity bodies instead of the BPMN envelope <kbd>Inspected</kbd>  
+PR 30: DDYS-11674 refactor: return plain ResponseEntity bodies instead of the BPMN envelope <kbd>Inspected</kbd>
+
+</dd>
+</dl>
+
+
+
+</details>
+
+</details>
+
+</details>
+
+<sub>Introducing Sonar's Review Agent. <a href=""https://community.sonarsource.com/t/now-available-in-beta-agentic-code-reviews-on-github-pull-requests/192393"">Learn more here</a>.</sub>",https://github.com/piaddys/ddys-application/pull/656#issuecomment-7907298769,bot
+ddys-application,656,656,bot_comment,7908033586,sonarqubecloud[bot],Bot,2026-12-21T09:44:28Z,,,,,"## [![Quality Gate Passed](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/checks/QualityGateBadge/qg-passed-20px.png 'Quality Gate Passed')](https://sonarcloud.io/dashboard?id=piaddys_ddys-application&pullRequest=656) **Quality Gate passed**  
+Issues  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 New issues](https://sonarcloud.io/project/issues?id=piaddys_ddys-application&pullRequest=656&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/accepted-16px.png '') [0 Accepted issues](https://sonarcloud.io/project/issues?id=piaddys_ddys-application&pullRequest=656&issueStatuses=ACCEPTED)
+
+Measures  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 Security Hotspots](https://sonarcloud.io/project/security_hotspots?id=piaddys_ddys-application&pullRequest=656&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [96.8% Coverage on New Code](https://sonarcloud.io/component_measures?id=piaddys_ddys-application&pullRequest=656&metric=new_coverage&view=list)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.7% Duplication on New Code](https://sonarcloud.io/component_measures?id=piaddys_ddys-application&pullRequest=656&metric=new_duplicated_lines_density&view=list)  
+  
+<!-- sqra-placement-anchor -->
+[See analysis details on SonarQube Cloud](https://sonarcloud.io/dashboard?id=piaddys_ddys-application&pullRequest=656)
+
+",https://github.com/piaddys/ddys-application/pull/656#issuecomment-7908033586,bot
+ddys-application,674,675,bot_comment,4974306517,sonarqubecloud[bot],Bot,2026-12-18T07:35:52Z,src/main/java/tr/gov/uhdgm/ddys/application/service/impl/TypeApprovalChangeLifecycleServiceImpl.java,494,6406466585,,"<details>
+<summary>💡 <b>Bug:</b> Prefill fallback uses hasLength; whitespace-only display name breaks it</summary>
+
+changedTitle picks the prefill with StringUtils.hasLength(baseline.getDisplayName()), so a whitespace-only display name is chosen and strips to an empty string instead of falling back to the firm's name. A submission that echoes the legal name then fails the prefill check and is treated as a new title, overwriting the record. Use hasText, consistent with applyTitle and the form's trim-based prefill.
+
+
+**Fix:**
+````
+String prefill =
+        StringUtils.hasText(baseline.getDisplayName())
+            ? baseline.getDisplayName()
+            : baseline.getName();
+````
+
+
+<!-- gitar:closure --><kbd>Acknowledged</kbd><!-- /gitar:closure -->
+<sub><!-- gitar:footer-start -->Was this helpful? React with 👍 / 👎<!-- gitar:footer-end --></sub>
+
+</details>",https://github.com/piaddys/ddys-application/pull/674#discussion_r4974306517,bot
+ddys-application,674,675,inline_comment,4975165589,nazifsurucu,User,2026-12-18T08:55:33Z,src/main/java/tr/gov/uhdgm/ddys/application/service/impl/TypeApprovalChangeLifecycleServiceImpl.java,494,6407534370,4974306517,"Bu bilinçli; kodu değiştirmedim.
+
+`hasLength` portalın önceden doldurmasıyla aynı kuralı izliyor: form `displayName || name` ile dolduruyor, yalnız boşluktan oluşan görünen ad JS'te dolu sayılıyor, bu yüzden formda `"" ""` görünüyor. `hasText`'e dönülürse prefill yasal ad sayılır. Yasal adı yazan gönderim de ""değişmedi"" sayılır ve görünen ad `"" ""` olarak kalır. Sertifika görünen adı öne bastığı için ad boş çıkar.
+
+Bulgudaki senaryoda (firma `(N, "" "")`, gönderim `(N, N)`) yasal ad ezilmiyor: `name` zaten `N`, değişen tek şey boş görünen adın `N` ile dolması. Firmanın kendi çifti, prefill kıyasından önce `samePair` ile yakalanıyor.
+
+Kilit testleri:
+- `applyInfoChange_given_whitespaceDisplayNamePrefilled_then_takeTheTypedTitle`
+- `applyInfoChange_given_firmsOwnPairWithABlankDisplayName_then_keepTheTitle`
+
+İkiz PR #675'te kod aynı.
+",https://github.com/piaddys/ddys-application/pull/674#discussion_r4975165589,author_reply
+ddys-application,674,675,bot_comment,4975176957,sonarqubecloud[bot],Bot,2026-12-18T08:56:46Z,src/main/java/tr/gov/uhdgm/ddys/application/service/impl/TypeApprovalChangeLifecycleServiceImpl.java,494,6407549485,4974306517,"Kontrol ettim; mevcut kod ve regresyon testleri açıkladığınız davranışı doğruluyor. `changedTitle` önce gönderilen çifti baseline ve güncel firmayla karşılaştırıp birebir aynı `(N, "" "")` çiftini değişiklik saymıyor (`TypeApprovalChangeLifecycleServiceImpl.java:487-488`). Boşluklardan oluşan `displayName` için `hasLength` prefill değerini seçiyor; böylece formdaki boşluk prefill'inin üzerine yazılan `N`, yeni başlık olarak alınıyor (`TypeApprovalChangeLifecycleServiceImpl.java:490-494`). `applyTitle` da bu başlığı hem yasal hem görünen ad olarak yazar (`TypeApprovalChangeLifecycleServiceImpl.java:511-519`).
+
+`applyInfoChange_given_whitespaceDisplayNamePrefilled_then_takeTheTypedTitle` testi yasal adın `N` kaldığını, görünen adın `N` ile doldurulduğunu ve senkronizasyonu doğruluyor (`TypeApprovalChangeLifecycleServiceImplTest.java:551-570`); firma çiftinin aynen geri gönderilmesi ayrı testte korunuyor. `hasText` önerisi whitespace'i prefill saymayıp yasal adı karşılaştırırdı; bu durumda ad değişikliği algılanmaz ve boş görünen ad kalır. Bu nedenle bulgunun önerdiği değişiklik burada uygun görünmüyor.",https://github.com/piaddys/ddys-application/pull/674#discussion_r4975176957,bot
+ddys-application,674,675,inline_comment,4998765999,kerimalt-pia,User,2026-12-21T08:43:28Z,src/main/java/tr/gov/uhdgm/ddys/application/service/OrganizationTitleSynchronizer.java,,6437148659,,"**Önemli: Unvan değişikliği firmanın Keycloak grubunu ikiye bölüyor**
+
+kc-integrator firma grubunu `{vkn}-{organizationName}` adıyla arıyor ve bulamazsa yeni grup açıyor (`KeycloakUserServiceImpl.resolveOrCreateOrganizationGroupId` / `createOrganizationAccount`, `findOrganizationGroupId` → `createOrganizationGroup`). Bu ad `displayName`'den geliyor:
+- `SubAuthorizedPersonProvisioningMapper` L134: `organizationName ← organization.displayName`
+- `OrganizationProvisioningMapper` L148: `organizationName ← ownerOrg.displayName`
+
+**Senaryo:** Firmanın grubu `{vkn}-D`. MANUFACTURER_UPDATE ile unvan X olarak onaylanıyor ve org kaydı X oluyor. Bundan sonra firmaya eklenen ilk alt yetkili için kc-integrator `{vkn}-X` grubunu bulamıyor ve yeni bir grup açıyor. Yeni kullanıcı mevcut firma grubunun dışında kalıyor, firmanın görevlerini ve görünürlüğünü alamıyor. Firmanın kullanıcıları iki gruba dağılıyor.
+
+PR gövdesinde bu ""bilinen sınır"" diye geçiyor, ama etkisi yalnız eski bir yolun güncellenmemesi değil, kullanıcıların bölünmesi.
+
+**Öneri:** Unvan senkronunda Keycloak grubu da yeniden adlandırılmalı (kc-integrator'a bir rename ucu eklenebilir) ya da grup VKN/organizationId ile aranmalı. Bu yapılana kadar `displayName`'e yazılmamalı, yalnız `name` güncellenmeli.",https://github.com/piaddys/ddys-application/pull/674#discussion_r4998765999,
+ddys-application,674,675,inline_comment,4998766007,kerimalt-pia,User,2026-12-21T08:43:28Z,src/main/java/tr/gov/uhdgm/ddys/application/service/OrganizationTitleSynchronizer.java,55,6437148659,,"**Önemli: 255 karakterden uzun unvan onayı kalıcı olarak kilitliyor**
+
+`OrganizationPatchRequestDto` içinde `name` ve `displayName` alanlarında `@Size(max = 255)` var. Application tarafında ne `OwnerOrganization.name` ne de `ChangeRequiredFieldsRule` bir uzunluk sınırı koyuyor.
+
+**Senaryo:** Forma 300 karakterlik bir unvan girilip onaylanıyor. `applyInfoChange` içinde adres senkronu başarılı oluyor, ardından bu PATCH 400 alıyor. 400, `organizationVknResolution` retry'ında (varsayılan küme) tekrar deneniyor ve tip onay ile tescilin VKN çözümünde ortak kullandığı breaker'a hata olarak sayılıyor. `typeApprovalChangeApply` 503 olmadığı için yeniden denemiyor ve onay callback'i hata veriyor. Her yeniden denemede aynı hata alınıyor; başvuru onaylı kalıyor ama belge yeniden basılamıyor.
+
+**Öneri:** Submit sırasında MANUFACTURER_UPDATE unvanı için 255 karakter sınırı bir kurala eklenmeli (`ChangeRequiredFieldsRule` ya da yeni bir kural). İsterseniz 4xx yanıtlar bu çağrının retry ve breaker sayımından da çıkarılabilir.",https://github.com/piaddys/ddys-application/pull/674#discussion_r4998766007,
+ddys-application,674,675,inline_comment,4999666402,nazifsurucu,User,2026-12-21T10:13:40Z,src/main/java/tr/gov/uhdgm/ddys/application/service/OrganizationTitleSynchronizer.java,,6438305067,4998765999,"Haklısın, giderildi: 5e6602957 (#675: a2e8b9d4c). Synchronizer artık org kaydına yalnız `name` yazıyor, `displayName`'e hiç dokunmuyor. Firmanın `{vkn}-{displayName}` Keycloak grubu ve aynı anahtarla kurulan BPMN görev grupları (eys, registration-change, type-approval-suspension vb.) değişmeden kalıyor. Yeniden basılan sertifika yeni unvanı yine değişiklik belgesinden basıyor; belge embed'i iki alanı da yeni unvanla taşıyor.
+
+Grubun VKN/organizationId ile aranması ya da koordineli yeniden adlandırılması kc-integrator ve bpmn-engine'e dokunuyor, bu PR'ın dışında; ayrı kayıt olarak öneriyoruz. O gelene kadar org kaydının `displayName`'ini okuyan ekranlar eski görünen adı gösterir. Bu açık README'de ve PR açıklamasında yazıyor.
+",https://github.com/piaddys/ddys-application/pull/674#discussion_r4999666402,author_reply
+ddys-application,674,675,inline_comment,4999666776,nazifsurucu,User,2026-12-21T10:13:42Z,src/main/java/tr/gov/uhdgm/ddys/application/service/OrganizationTitleSynchronizer.java,55,6438305495,4998766007,"Giderildi: 446731138 (#675: 570582683). `ChangeRequiredFieldsRule` artık MANUFACTURER_UPDATE unvanını (name ve displayName ayrı ayrı, boşluklar kırpılarak) 255 karakterde kesiyor. Daha uzun unvan submit'te `APPLICATION.CHANGE.MANUFACTURER_COMPANY_TITLE_TOO_LONG` ile reddediliyor, onaya hiç ulaşmıyor.
+
+Not: `organizationVknResolution` retry'ı `DownstreamFaultRetryPredicate`, breaker'ı `DownstreamFaultRecordPredicate` kullanıyor. İkisi de 4xx'i (409 hariç) tekrar denemiyor ve hata saymıyor (application.yml). Yani 400 breaker'ı açmıyordu. Asıl sorun, onayın her denemede 400 ile düşmesiydi; o da artık submit'te kapanıyor.
+",https://github.com/piaddys/ddys-application/pull/674#discussion_r4999666776,author_reply
+ddys-application,674,675,issue_comment,7908747617,nazifsurucu,User,2026-12-21T10:13:44Z,,,,,"İki bulgu da giderildi. Commit'ler, test → develop ikizi:
+- 5e6602957 → a2e8b9d4c: unvan org kaydına yalnız `name` olarak yazılıyor; Keycloak grubu ve BPMN grup anahtarları korunuyor.
+- 446731138 → 570582683: unvan submit'te 255 karakterle sınırlanıyor.
+- 18b8e7b88 → fc47cad6d: README.
+
+Grup aramasının VKN/organizationId'ye bağlanması (kc-integrator + bpmn-engine) ayrı kayıt olarak önerildi. Ayrıntılar inline yanıtlarda.
+",https://github.com/piaddys/ddys-application/pull/674#issuecomment-7908747617,issue_comment
+ddys-application,674,675,bot_comment,7911267011,sonarqubecloud[bot],Bot,2026-12-21T11:59:12Z,,,,,"<details>
+<summary><b>Code Review</b> <kbd>✅ Approved</kbd> <kbd>🟡 Medium risk</kbd> <kbd>1 closed / 1 findings</kbd></summary>
+
+Updating manufacturer names in organization records and certificate approval could temporarily leave the organization title ahead of the approved certificate after failures.
+
+The change updates the manufacturer's title on type-approval approval and carries it into the certificate and organization record. The resolved prefill issue ensures whitespace-only display names use the fallback; no open findings remain.
+
+<details>
+<summary><kbd>✅ 1 closed</kbd></summary>
+
+<details>
+<summary>✅ <b>Bug:</b> Prefill fallback uses hasLength; whitespace-only display name breaks it</summary>
+
+> <kbd>📄 src/main/java/tr/gov/uhdgm/ddys/application/service/impl/TypeApprovalChangeLifecycleServiceImpl.java:490-493</kbd>
+> changedTitle picks the prefill with StringUtils.hasLength(baseline.getDisplayName()), so a whitespace-only display name is chosen and strips to an empty string instead of falling back to the firm's name. A submission that echoes the legal name then fails the prefill check and is treated as a new title, overwriting the record. Use hasText, consistent with applyTitle and the form's trim-based prefill.
+
+</details>
+
+</details>
+
+</details>
+
+<details>
+<summary><b>Verification</b> <kbd>Repos 1 inspected · PRs 2 inspected</kbd></summary>
+
+<details>
+<summary><b>Broader impact</b> <kbd>Repos 1 inspected</kbd> <kbd>PRs 2 inspected</kbd></summary>
+
+<details>
+<summary><b>Cross-repo</b> <kbd>1 repository inspected</kbd> <kbd>0 open impacts</kbd></summary>
+
+<dl>
+<dd>
+
+[piaddys/ddys-portal](https://github.com/piaddys/ddys-portal) <kbd>Inspected</kbd>
+
+</dd>
+</dl>
+
+
+
+</details>
+
+<details>
+<summary><b>Cross-PR</b> <kbd>2 PRs inspected</kbd> <kbd>0 open impacts</kbd></summary>
+
+<dl>
+<dd>
+
+PR 815: DDYS-12023 fix: Tip onay imalatçı değişikliğinde firma unvanını düzenlenebilir yap <kbd>Inspected</kbd>  
+PR 814: DDYS-12023 fix: Tip onay imalatçı değişikliğinde firma unvanını düzenlenebilir yap <kbd>Inspected</kbd>
+
+</dd>
+</dl>
+
+
+
+</details>
+
+</details>
+
+</details>
+
+<sub>Introducing Sonar's Review Agent. <a href=""https://community.sonarsource.com/t/now-available-in-beta-agentic-code-reviews-on-github-pull-requests/192393"">Learn more here</a>.</sub>
+
+<!-- gitar-dashboard-repost:01a28814-25d4-7540-8ac6-c40e644e0048:7908794024 -->",https://github.com/piaddys/ddys-application/pull/674#issuecomment-7911267011,bot
+ddys-application,674,675,bot_comment,7913340638,sonarqubecloud[bot],Bot,2026-12-21T13:18:52Z,,,,,"## [![Quality Gate Passed](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/checks/QualityGateBadge/qg-passed-20px.png 'Quality Gate Passed')](https://sonarcloud.io/dashboard?id=piaddys_ddys-application&pullRequest=674) **Quality Gate passed**  
+Issues  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 New issues](https://sonarcloud.io/project/issues?id=piaddys_ddys-application&pullRequest=674&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/accepted-16px.png '') [0 Accepted issues](https://sonarcloud.io/project/issues?id=piaddys_ddys-application&pullRequest=674&issueStatuses=ACCEPTED)
+
+Measures  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 Security Hotspots](https://sonarcloud.io/project/security_hotspots?id=piaddys_ddys-application&pullRequest=674&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [98.2% Coverage on New Code](https://sonarcloud.io/component_measures?id=piaddys_ddys-application&pullRequest=674&metric=new_coverage&view=list)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Duplication on New Code](https://sonarcloud.io/component_measures?id=piaddys_ddys-application&pullRequest=674&metric=new_duplicated_lines_density&view=list)  
+  
+<!-- sqra-placement-anchor -->
+[See analysis details on SonarQube Cloud](https://sonarcloud.io/dashboard?id=piaddys_ddys-application&pullRequest=674)
+
+",https://github.com/piaddys/ddys-application/pull/674#issuecomment-7913340638,bot
+ddys-application,675,675,bot_comment,4974622272,sonarqubecloud[bot],Bot,2026-12-18T08:06:10Z,src/main/java/tr/gov/uhdgm/ddys/application/service/impl/TypeApprovalChangeLifecycleServiceImpl.java,495,6406863992,,"<details>
+<summary>⚠️ <b>Bug:</b> Prefill shortcut ignores display name, dropping real display-name edits</summary>
+
+When the submitted name equals the baseline's prefill (its display name, or name if empty) but the submitted display name differs (e.g. name 'ACME' equals the baseline display name, display name edited to 'ACME Turkiye'), both samePair checks fail and the prefill check only compares the name, so changedTitle returns null. The display-name edit is silently discarded and never written to the organization record or the certificate. The prefill shortcut should also require the submitted display name to be blank or equal to the prefill.
+
+
+**Fix:**
+````
+String prefill =
+        StringUtils.hasLength(baseline.getDisplayName())
+            ? baseline.getDisplayName()
+            : baseline.getName();
+    String submittedDisplayName = stripped(deltaManufacturer.getDisplayName());
+    boolean displayIsPrefill =
+        !StringUtils.hasText(submittedDisplayName)
+            || submittedDisplayName.equals(stripped(prefill));
+    return displayIsPrefill && deltaManufacturer.getName().strip().equals(stripped(prefill))
+        ? null
+        : deltaManufacturer;
+````
+
+
+
+<sub><!-- gitar:footer-start -->Was this helpful? React with 👍 / 👎<!-- gitar:footer-end --></sub>
+
+</details>",https://github.com/piaddys/ddys-application/pull/675#discussion_r4974622272,bot
+ddys-application,675,675,inline_comment,4975165887,nazifsurucu,User,2026-12-18T08:55:35Z,src/main/java/tr/gov/uhdgm/ddys/application/service/impl/TypeApprovalChangeLifecycleServiceImpl.java,495,6407534779,4974622272,"Bu durum PR açıklamasında ""Bilinen sınırlar"" altında yazılı; kodu değiştirmedim.
+
+Portal `name` ile `displayName`'i her zaman aynı gönderiyor, bu yük yalnız doğrudan API'den gelebilir. Önerilen düzeltme daha ağır bir sorunu yeniden açar. Firma `(Yasal, Görünen)` iken `(Görünen, Yeni)` yükü yeni unvan sayılır ve `name` = `Görünen` yazılır, yani yasal ad eski görünen adla ezilir. Prefill kıyası tam bu durumu önlemek için var. Kilit testleri:
+- `applyInfoChange_given_titlePrefilledWithTheDisplayName_then_keepTheLegalName`
+- `applyInfoChange_given_legalNameReplacingTheDisplayName_then_takeTheLegalNameAsBoth`
+
+Görünen adın ayrı düzenlenmesi bu kaydın kapsamında değil (form tek unvan alanı gönderiyor). Gerekirse sözleşmeyle birlikte ayrı kayıtta ele alınmalı.
+
+İkiz PR #674'te kod aynı.
+",https://github.com/piaddys/ddys-application/pull/675#discussion_r4975165887,author_reply
+ddys-application,675,675,bot_comment,4975174627,sonarqubecloud[bot],Bot,2026-12-18T08:56:32Z,src/main/java/tr/gov/uhdgm/ddys/application/service/impl/TypeApprovalChangeLifecycleServiceImpl.java,495,6407546649,4974622272,"Kod ve iki testi kontrol ettim. `changedTitle` (`TypeApprovalChangeLifecycleServiceImpl.java:487-494`) önce hem `name` hem `displayName` çiftini karşılaştırıyor, ardından prefill'i yalnızca `name` ile kıyaslıyor; dolayısıyla belirttiğiniz `name = prefill`, `displayName = yeni değer` girdisi mevcut kodda gerçekten atlanır. Ancak önerilen ek koşul bu kayıt için güvenli değil: bu girdiyi başlık değişikliği sayarsa `applyTitle` (`TypeApprovalChangeLifecycleServiceImpl.java:511-519`) `name` alanına prefill değerini yazar. Belirttiğiniz iki test de formun tek başlık alanı sözleşmesini ve yasal adın korunmasını sabitliyor. Bu nedenle bulgu, sözleşme dışı doğrudan API yükünü teknik olarak tarif ediyor; fakat verdiğiniz kayıt kapsamı ve yasal ad koruma gereksinimiyle önerilen düzeltme uygulanmamalı.",https://github.com/piaddys/ddys-application/pull/675#discussion_r4975174627,bot
+ddys-application,675,675,bot_comment,7911271323,sonarqubecloud[bot],Bot,2026-12-21T11:59:24Z,,,,,"<details>
+<summary><b>Code Review</b> <kbd>✅ Approved</kbd> <kbd>🔴 High risk</kbd> <kbd>1 closed / 1 findings</kbd></summary>
+
+Updating a manufacturer’s company title changes the organization record and certificate output, which could leave records and certificates inconsistent if approval fails.
+
+Updates the manufacturer’s organization name when a type approval change is submitted, while preserving `displayName` and enforcing the 255-character limit. No open issues were found.
+
+<details>
+<summary><kbd>✅ 1 closed</kbd></summary>
+
+<details>
+<summary>Closed: <b>Bug:</b> Prefill shortcut ignores display name, dropping real display-name edits</summary>
+
+> <kbd>📄 src/main/java/tr/gov/uhdgm/ddys/application/service/impl/TypeApprovalChangeLifecycleServiceImpl.java:490-494</kbd>
+> When the submitted name equals the baseline's prefill (its display name, or name if empty) but the submitted display name differs (e.g. name 'ACME' equals the baseline display name, display name edited to 'ACME Turkiye'), both samePair checks fail and the prefill check only compares the name, so changedTitle returns null. The display-name edit is silently discarded and never written to the organization record or the certificate. The prefill shortcut should also require the submitted display name to be blank or equal to the prefill.
+
+</details>
+
+</details>
+
+</details>
+
+<details>
+<summary><b>Verification</b> <kbd>Repos 1 inspected · PRs 2 inspected</kbd></summary>
+
+<details>
+<summary><b>Broader impact</b> <kbd>Repos 1 inspected</kbd> <kbd>PRs 2 inspected</kbd></summary>
+
+<details>
+<summary><b>Cross-repo</b> <kbd>1 repository inspected</kbd> <kbd>0 open impacts</kbd></summary>
+
+<dl>
+<dd>
+
+[piaddys/ddys-portal](https://github.com/piaddys/ddys-portal) <kbd>Inspected</kbd>
+
+</dd>
+</dl>
+
+
+
+</details>
+
+<details>
+<summary><b>Cross-PR</b> <kbd>2 PRs inspected</kbd> <kbd>0 open impacts</kbd></summary>
+
+<dl>
+<dd>
+
+PR 814: DDYS-12023 fix: Tip onay imalatçı değişikliğinde firma unvanını düzenlenebilir yap <kbd>Inspected</kbd>  
+PR 815: DDYS-12023 fix: Tip onay imalatçı değişikliğinde firma unvanını düzenlenebilir yap <kbd>Inspected</kbd>
+
+</dd>
+</dl>
+
+
+
+</details>
+
+</details>
+
+</details>
+
+<sub>Introducing Sonar's Review Agent. <a href=""https://community.sonarsource.com/t/now-available-in-beta-agentic-code-reviews-on-github-pull-requests/192393"">Learn more here</a>.</sub>
+
+<!-- gitar-dashboard-repost:01a2882f-e0b8-7461-9d44-f98425358fef:7908793376 -->",https://github.com/piaddys/ddys-application/pull/675#issuecomment-7911271323,bot
+ddys-application,675,675,bot_comment,7912353147,sonarqubecloud[bot],Bot,2026-12-21T12:42:57Z,,,,,"## [![Quality Gate Passed](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/checks/QualityGateBadge/qg-passed-20px.png 'Quality Gate Passed')](https://sonarcloud.io/dashboard?id=piaddys_ddys-application&pullRequest=675) **Quality Gate passed**  
+Issues  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 New issues](https://sonarcloud.io/project/issues?id=piaddys_ddys-application&pullRequest=675&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/accepted-16px.png '') [0 Accepted issues](https://sonarcloud.io/project/issues?id=piaddys_ddys-application&pullRequest=675&issueStatuses=ACCEPTED)
+
+Measures  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 Security Hotspots](https://sonarcloud.io/project/security_hotspots?id=piaddys_ddys-application&pullRequest=675&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [98.2% Coverage on New Code](https://sonarcloud.io/component_measures?id=piaddys_ddys-application&pullRequest=675&metric=new_coverage&view=list)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Duplication on New Code](https://sonarcloud.io/component_measures?id=piaddys_ddys-application&pullRequest=675&metric=new_duplicated_lines_density&view=list)  
+  
+<!-- sqra-placement-anchor -->
+[See analysis details on SonarQube Cloud](https://sonarcloud.io/dashboard?id=piaddys_ddys-application&pullRequest=675)
+
+",https://github.com/piaddys/ddys-application/pull/675#issuecomment-7912353147,bot
+ddys-application,683,683,bot_comment,7916032902,sonarqubecloud[bot],Bot,2026-12-21T14:48:27Z,,,,,"## [![Quality Gate Passed](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/checks/QualityGateBadge/qg-passed-20px.png 'Quality Gate Passed')](https://sonarcloud.io/dashboard?id=piaddys_ddys-application&pullRequest=683) **Quality Gate passed**  
+Issues  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 New issues](https://sonarcloud.io/project/issues?id=piaddys_ddys-application&pullRequest=683&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/accepted-16px.png '') [0 Accepted issues](https://sonarcloud.io/project/issues?id=piaddys_ddys-application&pullRequest=683&issueStatuses=ACCEPTED)
+
+Measures  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 Security Hotspots](https://sonarcloud.io/project/security_hotspots?id=piaddys_ddys-application&pullRequest=683&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [98.6% Coverage on New Code](https://sonarcloud.io/component_measures?id=piaddys_ddys-application&pullRequest=683&metric=new_coverage&view=list)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.1% Duplication on New Code](https://sonarcloud.io/component_measures?id=piaddys_ddys-application&pullRequest=683&metric=new_duplicated_lines_density&view=list)  
+  
+<!-- sqra-placement-anchor -->
+[See analysis details on SonarQube Cloud](https://sonarcloud.io/dashboard?id=piaddys_ddys-application&pullRequest=683)
+
+",https://github.com/piaddys/ddys-application/pull/683#issuecomment-7916032902,bot
+ddys-application,687,687,bot_comment,7951229131,sonarqubecloud[bot],Bot,2026-12-22T12:40:28Z,,,,,"## [![Quality Gate Passed](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/checks/QualityGateBadge/qg-passed-20px.png 'Quality Gate Passed')](https://sonarcloud.io/dashboard?id=piaddys_ddys-application&pullRequest=687) **Quality Gate passed**  
+Issues  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 New issues](https://sonarcloud.io/project/issues?id=piaddys_ddys-application&pullRequest=687&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/accepted-16px.png '') [0 Accepted issues](https://sonarcloud.io/project/issues?id=piaddys_ddys-application&pullRequest=687&issueStatuses=ACCEPTED)
+
+Measures  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 Security Hotspots](https://sonarcloud.io/project/security_hotspots?id=piaddys_ddys-application&pullRequest=687&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [100.0% Coverage on New Code](https://sonarcloud.io/component_measures?id=piaddys_ddys-application&pullRequest=687&metric=new_coverage&view=list)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Duplication on New Code](https://sonarcloud.io/component_measures?id=piaddys_ddys-application&pullRequest=687&metric=new_duplicated_lines_density&view=list)  
+  
+<!-- sqra-placement-anchor -->
+[See analysis details on SonarQube Cloud](https://sonarcloud.io/dashboard?id=piaddys_ddys-application&pullRequest=687)
+
+",https://github.com/piaddys/ddys-application/pull/687#issuecomment-7951229131,bot
+ddys-bpmn-engine,356,356,bot_comment,7886769569,sonarqubecloud[bot],Bot,2026-12-20T12:33:48Z,,,,,"## [![Quality Gate Passed](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/checks/QualityGateBadge/qg-passed-20px.png 'Quality Gate Passed')](https://sonarcloud.io/dashboard?id=piaddys_ddys-bpmn-engine&pullRequest=356) **Quality Gate passed**  
+Issues  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 New issues](https://sonarcloud.io/project/issues?id=piaddys_ddys-bpmn-engine&pullRequest=356&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/accepted-16px.png '') [0 Accepted issues](https://sonarcloud.io/project/issues?id=piaddys_ddys-bpmn-engine&pullRequest=356&issueStatuses=ACCEPTED)
+
+Measures  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 Security Hotspots](https://sonarcloud.io/project/security_hotspots?id=piaddys_ddys-bpmn-engine&pullRequest=356&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [98.6% Coverage on New Code](https://sonarcloud.io/component_measures?id=piaddys_ddys-bpmn-engine&pullRequest=356&metric=new_coverage&view=list)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Duplication on New Code](https://sonarcloud.io/component_measures?id=piaddys_ddys-bpmn-engine&pullRequest=356&metric=new_duplicated_lines_density&view=list)  
+  
+<!-- sqra-placement-anchor -->
+[See analysis details on SonarQube Cloud](https://sonarcloud.io/dashboard?id=piaddys_ddys-bpmn-engine&pullRequest=356)
+
+",https://github.com/piaddys/ddys-bpmn-engine/pull/356#issuecomment-7886769569,bot
+ddys-bpmn-engine,362,363,bot_comment,4976391095,sonarqubecloud[bot],Bot,2026-12-18T10:53:36Z,src/test/java/tr/gov/uhdgm/ddys/bpmn/process/RegistrationChangeRevisionAssigneeNameTest.java,,6409154860,,"<details>
+<summary>⚠️ <b>Quality:</b> Engine-backed test deploys production BPMN, against repo convention</summary>
+
+The test deploys the production `processes/registration-change.bpmn` into an in-memory engine and asserts script-task routing and task-listener field wiring for `JS_SetOwnerRevision`/`JS_SetVehicleOwnerRevision`/`UT_RG_CH_Revision`. The repo [forbids BPMN flow tests](https://app.gitar.ai/dashboard/knowledge?fact=01a2880a-815a-7312-a343-6b3a1f78961d&organization=org_iSyc3FFD3Ia3WnIt): production BPMN changes are verified by startup deployment and review, and engine-backed Java behavior must use fixture BPMNs under `src/test/resources/stage/`. Remove this test, or move any needed engine behavior onto a fixture BPMN.
+
+
+<!-- gitar:closure --><kbd>Resolved</kbd><!-- /gitar:closure -->
+<sub><!-- gitar:footer-start -->Was this helpful? React with 👍 / 👎<!-- gitar:footer-end --></sub>
+
+</details>",https://github.com/piaddys/ddys-bpmn-engine/pull/362#discussion_r4976391095,bot
+ddys-bpmn-engine,362,363,inline_comment,4976832895,nazifsurucu,User,2026-12-18T11:36:46Z,src/test/java/tr/gov/uhdgm/ddys/bpmn/process/RegistrationChangeRevisionAssigneeNameTest.java,,6409746040,4976391095,"Haklısın; develop CLAUDE.md'deki 10.12 kararı (""BPMN flows have no tests"") BPMN akış/bağlama testini dışlıyor. `RegistrationChangeRevisionAssigneeNameTest` kaldırıldı: 193cab6 (bu kol), ikiz #363'te 3d0e346. PR artık yalnız `registration-change.bpmn` içindeki `JS_SetOwnerRevision` tek satır düzeltmesini taşıyor; doğrulama başlangıçtaki deployment ve review ile. `BpmnExpressionArchTest` + ArchUnit testleri iki kolda yeşil.",https://github.com/piaddys/ddys-bpmn-engine/pull/362#discussion_r4976832895,author_reply
+ddys-bpmn-engine,362,363,bot_comment,7839210283,sonarqubecloud[bot],Bot,2026-12-18T11:37:05Z,,,,,"<details>
+<summary><b>Code Review</b> <kbd>✅ Approved</kbd> <kbd>🟡 Medium risk</kbd> <kbd>1 closed / 1 findings</kbd></summary>
+
+Using ownerFullName for revision-task announcements could display the wrong or missing applicant name if the process variable is unset or inaccurate.
+
+Updates the registration-change revision task to greet applicants by their full name and adds an engine-backed test. The resolved concern about deploying production BPMN in the test is addressed; no open issues remain.
+
+<details>
+<summary><kbd>✅ 1 closed</kbd></summary>
+
+<details>
+<summary>✅ <b>Quality:</b> Engine-backed test deploys production BPMN, against repo convention</summary>
+
+> <kbd>📄 src/test/java/tr/gov/uhdgm/ddys/bpmn/process/RegistrationChangeRevisionAssigneeNameTest.java:38-52</kbd>
+> The test deploys the production `processes/registration-change.bpmn` into an in-memory engine and asserts script-task routing and task-listener field wiring for `JS_SetOwnerRevision`/`JS_SetVehicleOwnerRevision`/`UT_RG_CH_Revision`. The repo [forbids BPMN flow tests](https://app.gitar.ai/dashboard/knowledge?fact=01a2880a-815a-7312-a343-6b3a1f78961d&organization=org_iSyc3FFD3Ia3WnIt): production BPMN changes are verified by startup deployment and review, and engine-backed Java behavior must use fixture BPMNs under `src/test/resources/stage/`. Remove this test, or move any needed engine behavior onto a fixture BPMN.
+
+</details>
+
+</details>
+
+</details>
+
+<details>
+<summary><b>Verification</b> <kbd>Knowledge 🔎 1</kbd></summary>
+
+<details>
+<summary><b>Knowledge</b> <kbd>🔎 1 informed a finding</kbd></summary>
+
+<dl>
+<dd>
+
+🔎 Do not add BPMN flow tests; maintain Java guardrails <kbd>informed a finding, resolved</kbd> -> Engine-backed test deploys production BPMN, against repo convention
+
+</dd>
+</dl>
+
+
+
+</details>
+
+</details>
+
+<sub>Introducing Sonar's Review Agent. <a href=""https://community.sonarsource.com/t/now-available-in-beta-agentic-code-reviews-on-github-pull-requests/192393"">Learn more here</a>.</sub>",https://github.com/piaddys/ddys-bpmn-engine/pull/362#issuecomment-7839210283,bot
+ddys-bpmn-engine,362,363,bot_comment,4976839249,sonarqubecloud[bot],Bot,2026-12-18T11:37:21Z,src/test/java/tr/gov/uhdgm/ddys/bpmn/process/RegistrationChangeRevisionAssigneeNameTest.java,,6409753829,4976391095,"Understood. The finding is marked resolved, and your explanation addresses the concern: the production-BPMN engine-backed test was removed, leaving the one-line BPMN change to be verified through startup deployment and review.",https://github.com/piaddys/ddys-bpmn-engine/pull/362#discussion_r4976839249,bot
+ddys-bpmn-engine,362,363,bot_comment,7886875188,sonarqubecloud[bot],Bot,2026-12-20T12:41:14Z,,,,,"## [![Quality Gate Passed](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/checks/QualityGateBadge/qg-passed-20px.png 'Quality Gate Passed')](https://sonarcloud.io/dashboard?id=piaddys_ddys-bpmn-engine&pullRequest=362) **Quality Gate passed**  
+Issues  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 New issues](https://sonarcloud.io/project/issues?id=piaddys_ddys-bpmn-engine&pullRequest=362&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/accepted-16px.png '') [0 Accepted issues](https://sonarcloud.io/project/issues?id=piaddys_ddys-bpmn-engine&pullRequest=362&issueStatuses=ACCEPTED)
+
+Measures  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 Security Hotspots](https://sonarcloud.io/project/security_hotspots?id=piaddys_ddys-bpmn-engine&pullRequest=362&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Coverage on New Code](https://sonarcloud.io/component_measures?id=piaddys_ddys-bpmn-engine&pullRequest=362&metric=new_coverage&view=list)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Duplication on New Code](https://sonarcloud.io/component_measures?id=piaddys_ddys-bpmn-engine&pullRequest=362&metric=new_duplicated_lines_density&view=list)  
+  
+<!-- sqra-placement-anchor -->
+[See analysis details on SonarQube Cloud](https://sonarcloud.io/dashboard?id=piaddys_ddys-bpmn-engine&pullRequest=362)
+
+",https://github.com/piaddys/ddys-bpmn-engine/pull/362#issuecomment-7886875188,bot
+ddys-bpmn-engine,363,363,bot_comment,4976390891,sonarqubecloud[bot],Bot,2026-12-18T10:53:35Z,src/test/java/tr/gov/uhdgm/ddys/bpmn/process/RegistrationChangeRevisionAssigneeNameTest.java,,6409154493,,"<details>
+<summary>⚠️ <b>Quality:</b> Engine-backed test deploys production BPMN, violating repo convention</summary>
+
+This test deploys the production `processes/registration-change.bpmn` into an in-memory Camunda engine and asserts process wiring (what the `UT_RG_CH_Revision` create listener receives after `JS_SetOwnerRevision`). The repo [explicitly excludes BPMN flow tests](https://app.gitar.ai/dashboard/knowledge?fact=01a2880a-815a-7312-a343-6b3a1f78961d&organization=org_iSyc3FFD3Ia3WnIt): BPMN changes are verified by startup deployment and review, and engine-backed tests must use fixture BPMNs under `src/test/resources/stage/`; only `BpmnExpressionArchTest` may read production BPMN. Remove this test or move the behavior into a Java collaborator with a unit test or a fixture BPMN.
+
+
+<!-- gitar:closure --><kbd>Resolved</kbd><!-- /gitar:closure -->
+<sub><!-- gitar:footer-start -->Was this helpful? React with 👍 / 👎<!-- gitar:footer-end --></sub>
+
+</details>",https://github.com/piaddys/ddys-bpmn-engine/pull/363#discussion_r4976390891,bot
+ddys-bpmn-engine,363,363,inline_comment,4976833465,nazifsurucu,User,2026-12-18T11:36:49Z,src/test/java/tr/gov/uhdgm/ddys/bpmn/process/RegistrationChangeRevisionAssigneeNameTest.java,,6409746688,4976390891,"Haklısın; CLAUDE.md'deki 10.12 kararı (""BPMN flows have no tests"") BPMN akış/bağlama testini dışlıyor. `RegistrationChangeRevisionAssigneeNameTest` kaldırıldı: 3d0e346 (bu kol), ikiz #362'de 193cab6. PR artık yalnız `registration-change.bpmn` içindeki `JS_SetOwnerRevision` tek satır düzeltmesini taşıyor; doğrulama başlangıçtaki deployment ve review ile. `BpmnExpressionArchTest` + ArchUnit testleri iki kolda yeşil.",https://github.com/piaddys/ddys-bpmn-engine/pull/363#discussion_r4976833465,author_reply
+ddys-bpmn-engine,363,363,bot_comment,7839214045,sonarqubecloud[bot],Bot,2026-12-18T11:37:16Z,,,,,"<details>
+<summary><b>Code Review</b> <kbd>✅ Approved</kbd> <kbd>🟡 Medium risk</kbd> <kbd>1 closed / 1 findings</kbd></summary>
+
+Populating the revision task’s assignee name from ownerFullName could cause incorrect customer greetings if that value is stale or mismatched.
+
+Updates registration-change revision tasks to greet applicants by their full name and adds coverage for applicant and transferee scenarios. The resolved finding addressed an engine-backed test deploying production BPMN; no open issues remain.
+
+<details>
+<summary><kbd>✅ 1 closed</kbd></summary>
+
+<details>
+<summary>✅ <b>Quality:</b> Engine-backed test deploys production BPMN, violating repo convention</summary>
+
+> <kbd>📄 src/test/java/tr/gov/uhdgm/ddys/bpmn/process/RegistrationChangeRevisionAssigneeNameTest.java:38-52</kbd>
+> This test deploys the production `processes/registration-change.bpmn` into an in-memory Camunda engine and asserts process wiring (what the `UT_RG_CH_Revision` create listener receives after `JS_SetOwnerRevision`). The repo [explicitly excludes BPMN flow tests](https://app.gitar.ai/dashboard/knowledge?fact=01a2880a-815a-7312-a343-6b3a1f78961d&organization=org_iSyc3FFD3Ia3WnIt): BPMN changes are verified by startup deployment and review, and engine-backed tests must use fixture BPMNs under `src/test/resources/stage/`; only `BpmnExpressionArchTest` may read production BPMN. Remove this test or move the behavior into a Java collaborator with a unit test or a fixture BPMN.
+
+</details>
+
+</details>
+
+</details>
+
+<details>
+<summary><b>Verification</b> <kbd>Knowledge 🔎 1</kbd></summary>
+
+<details>
+<summary><b>Knowledge</b> <kbd>🔎 1 informed a finding</kbd></summary>
+
+<dl>
+<dd>
+
+🔎 Do not add BPMN flow tests; maintain Java guardrails <kbd>informed a finding, resolved</kbd> -> Engine-backed test deploys production BPMN, violating repo convention
+
+</dd>
+</dl>
+
+
+
+</details>
+
+</details>
+
+<sub>Introducing Sonar's Review Agent. <a href=""https://community.sonarsource.com/t/now-available-in-beta-agentic-code-reviews-on-github-pull-requests/192393"">Learn more here</a>.</sub>",https://github.com/piaddys/ddys-bpmn-engine/pull/363#issuecomment-7839214045,bot
+ddys-bpmn-engine,363,363,bot_comment,4976843252,sonarqubecloud[bot],Bot,2026-12-18T11:37:42Z,src/test/java/tr/gov/uhdgm/ddys/bpmn/process/RegistrationChangeRevisionAssigneeNameTest.java,,6409758725,4976390891,Kontrol ettim: mevcut ağaçta `RegistrationChangeRevisionAssigneeNameTest.java` bulunmuyor; 3d0e346'teki PR diff'i yalnız `registration-change.bpmn` içindeki `JS_SetOwnerRevision` değişikliğini içeriyor. Dolayısıyla bu PR'da üretim BPMN'ini engine'de çalıştıran test kalmamış. Belirttiğiniz `BpmnExpressionArchTest` ve ArchUnit testlerinin geçtiğini bu diff üzerinden doğrulayamıyorum.,https://github.com/piaddys/ddys-bpmn-engine/pull/363#discussion_r4976843252,bot
+ddys-bpmn-engine,363,363,bot_comment,7886936620,sonarqubecloud[bot],Bot,2026-12-20T12:45:33Z,,,,,"## [![Quality Gate Passed](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/checks/QualityGateBadge/qg-passed-20px.png 'Quality Gate Passed')](https://sonarcloud.io/dashboard?id=piaddys_ddys-bpmn-engine&pullRequest=363) **Quality Gate passed**  
+Issues  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 New issues](https://sonarcloud.io/project/issues?id=piaddys_ddys-bpmn-engine&pullRequest=363&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/accepted-16px.png '') [0 Accepted issues](https://sonarcloud.io/project/issues?id=piaddys_ddys-bpmn-engine&pullRequest=363&issueStatuses=ACCEPTED)
+
+Measures  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 Security Hotspots](https://sonarcloud.io/project/security_hotspots?id=piaddys_ddys-bpmn-engine&pullRequest=363&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Coverage on New Code](https://sonarcloud.io/component_measures?id=piaddys_ddys-bpmn-engine&pullRequest=363&metric=new_coverage&view=list)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Duplication on New Code](https://sonarcloud.io/component_measures?id=piaddys_ddys-bpmn-engine&pullRequest=363&metric=new_duplicated_lines_density&view=list)  
+  
+<!-- sqra-placement-anchor -->
+[See analysis details on SonarQube Cloud](https://sonarcloud.io/dashboard?id=piaddys_ddys-bpmn-engine&pullRequest=363)
+
+",https://github.com/piaddys/ddys-bpmn-engine/pull/363#issuecomment-7886936620,bot
+application-model,233,234,bot_comment,7938923025,sonarqubecloud[bot],Bot,2026-12-22T05:52:23Z,,,,,"## [![Quality Gate Passed](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/checks/QualityGateBadge/qg-passed-20px.png 'Quality Gate Passed')](https://sonarcloud.io/dashboard?id=piaddys_application-model&pullRequest=233) **Quality Gate passed**  
+Issues  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 New issues](https://sonarcloud.io/project/issues?id=piaddys_application-model&pullRequest=233&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/accepted-16px.png '') [0 Accepted issues](https://sonarcloud.io/project/issues?id=piaddys_application-model&pullRequest=233&issueStatuses=ACCEPTED)
+
+Measures  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 Security Hotspots](https://sonarcloud.io/project/security_hotspots?id=piaddys_application-model&pullRequest=233&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Coverage on New Code](https://sonarcloud.io/component_measures?id=piaddys_application-model&pullRequest=233&metric=new_coverage&view=list)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Duplication on New Code](https://sonarcloud.io/component_measures?id=piaddys_application-model&pullRequest=233&metric=new_duplicated_lines_density&view=list)  
+  
+<!-- sqra-placement-anchor -->
+[See analysis details on SonarQube Cloud](https://sonarcloud.io/dashboard?id=piaddys_application-model&pullRequest=233)
+
+",https://github.com/piaddys/application-model/pull/233#issuecomment-7938923025,bot
+application-model,234,234,bot_comment,7938933541,sonarqubecloud[bot],Bot,2026-12-22T05:52:51Z,,,,,"## [![Quality Gate Passed](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/checks/QualityGateBadge/qg-passed-20px.png 'Quality Gate Passed')](https://sonarcloud.io/dashboard?id=piaddys_application-model&pullRequest=234) **Quality Gate passed**  
+Issues  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 New issues](https://sonarcloud.io/project/issues?id=piaddys_application-model&pullRequest=234&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/accepted-16px.png '') [0 Accepted issues](https://sonarcloud.io/project/issues?id=piaddys_application-model&pullRequest=234&issueStatuses=ACCEPTED)
+
+Measures  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 Security Hotspots](https://sonarcloud.io/project/security_hotspots?id=piaddys_application-model&pullRequest=234&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Coverage on New Code](https://sonarcloud.io/component_measures?id=piaddys_application-model&pullRequest=234&metric=new_coverage&view=list)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Duplication on New Code](https://sonarcloud.io/component_measures?id=piaddys_application-model&pullRequest=234&metric=new_duplicated_lines_density&view=list)  
+  
+<!-- sqra-placement-anchor -->
+[See analysis details on SonarQube Cloud](https://sonarcloud.io/dashboard?id=piaddys_application-model&pullRequest=234)
+
+",https://github.com/piaddys/application-model/pull/234#issuecomment-7938933541,bot
+ddys-notification,115,115,bot_comment,4929923014,sonarqubecloud[bot],Bot,2026-12-15T13:11:51Z,src/main/java/tr/gov/uhdgm/ddys/notification/controller/NotificationController.java,83,6351714873,,"<details>
+<summary>💡 <b>Quality:</b> README, CLAUDE.md and Postman still describe the removed SKIPPED envelope</summary>
+
+After this PR, `POST /api/v1/notifications` returns a plain UUID with 200, or an empty 204 when creation is skipped. `BpmnConstants` and the `bpmn-common` dependency are also gone. The docs still describe the old contract:
+
+- **README.md:** the endpoint table lists `BpmnResponse<UUID>`. The 'Creating a notification' table shows `{""code"":""200"",...,""data"":...}` and `200 {""code"":""SKIPPED"",...}` rows that point to `BpmnConstants.SKIPPED_IN_APP_OFF_MESSAGE`, and it tells producers to 'check the code: on SKIPPED'.
+- **CLAUDE.md:** says create 'answers `code=SKIPPED` without `data`', that 'callers ... read `code=SKIPPED`', and lists `bpmn-common` as a POM dependency.
+- **docs/ddys-notification.postman_collection.json:** describes the response as `BpmnResponse<UUID>` with `code=""SKIPPED""`.
+
+The consumer teams this breaking change targets would read these docs, so they now point to the wrong response shape and to a class that no longer exists. Update these docs to say that a created notification returns 200 with the UUID body and a skipped one returns 204 with no body, and to say that the skip reason is only logged.
+
+
+<!-- gitar:closure --><kbd>Resolved</kbd><!-- /gitar:closure -->
+<sub><!-- gitar:footer-start -->Was this helpful? React with 👍 / 👎<!-- gitar:footer-end --></sub>
+
+</details>",https://github.com/piaddys/ddys-notification/pull/115#discussion_r4929923014,bot
+ddys-notification,115,115,bot_comment,4929923479,sonarqubecloud[bot],Bot,2026-12-15T13:11:53Z,src/main/java/tr/gov/uhdgm/ddys/notification/controller/NotificationController.java,83,6351715470,,"<details>
+<summary>⚠️ <b>Cross-Repo:</b> ddys-task-assignment still reads BpmnResponse&lt;UUID> from this endpoint</summary>
+
+**Fix here and in [`piaddys/ddys-task-assignment`](https://github.com/piaddys/ddys-task-assignment)**
+
+**Breaks in:** [`piaddys/ddys-task-assignment`](https://github.com/piaddys/ddys-task-assignment) - [`src/main/java/tr/gov/uhdgm/ddys/taskassignment/service/impl/NotificationServiceImpl.java`](https://github.com/piaddys/ddys-task-assignment/blob/HEAD/src/main/java/tr/gov/uhdgm/ddys/taskassignment/service/impl/NotificationServiceImpl.java) - `sendTaskAssignedNotification`
+
+`create` now returns a plain UUID with 200, or an empty body with 204 when the notification is skipped. On its default branch, piaddys/ddys-task-assignment still declares this endpoint as `BpmnResponse<UUID>` in its Feign client. `NotificationServiceImpl.sendTaskAssignedNotification` reads the envelope's `code`/`data` to decide whether to queue an email copy or a fallback email.
+
+If this PR deploys before piaddys/ddys-task-assignment#86 merges and deploys:
+- A bare UUID body does not deserialize into the envelope's `data`.
+- A 204 never carries `code=SKIPPED`, so the fallback-email path never triggers.
+
+The result is lost task notices or emails. The change is intentional and the description requires that merge order, but nothing in this PR enforces it.
+
+**Here:** Hold the merge and deploy until ddys-task-assignment[#86](https://github.com/piaddys/ddys-task-assignment/pull/86) is deployed, and say so in the release notes or changelog. Otherwise keep a transition window during which consumers accept both shapes.
+
+**There:** In NotificationServiceImpl.sendTaskAssignedNotification and its Feign client, change the return type to ResponseEntity&lt;UUID>. Treat 204 or a null body as skipped and send the fallback email, and use the body UUID for the email copy on 200 (this is ddys-task-assignment[#86](https://github.com/piaddys/ddys-task-assignment/pull/86)).
+
+In piaddys/ddys-task-assignment - `src/main/java/tr/gov/uhdgm/ddys/taskassignment/service/impl/NotificationServiceImpl.java`:
+
+````
+ResponseEntity<UUID> resp = notificationClient.create(request);
+if (resp.getStatusCode() == HttpStatus.NO_CONTENT || resp.getBody() == null) {
+  queueFallbackEmail(request);
+} else {
+  queueEmailCopy(resp.getBody());
+}
+````
+
+
+<!-- gitar:closure --><kbd>Acknowledged</kbd><!-- /gitar:closure -->
+<sub><!-- gitar:footer-start -->Was this helpful? React with 👍 / 👎<!-- gitar:footer-end --></sub>
+
+</details>",https://github.com/piaddys/ddys-notification/pull/115#discussion_r4929923479,bot
+ddys-notification,115,115,bot_comment,4929923943,sonarqubecloud[bot],Bot,2026-12-15T13:11:55Z,src/main/java/tr/gov/uhdgm/ddys/notification/controller/NotificationController.java,83,6351715988,,"<details>
+<summary>⚠️ <b>Cross-Repo:</b> ddys-application NotificationClient still expects BpmnResponse&lt;UUID></summary>
+
+**Fix here and in [`piaddys/ddys-application`](https://github.com/piaddys/ddys-application)**
+
+**Breaks in:** [`piaddys/ddys-application`](https://github.com/piaddys/ddys-application) - [`src/main/java/tr/gov/uhdgm/ddys/application/service/impl/ApplicationNotificationServiceImpl.java`](https://github.com/piaddys/ddys-application/blob/HEAD/src/main/java/tr/gov/uhdgm/ddys/application/service/impl/ApplicationNotificationServiceImpl.java) - `sendNotification`
+
+`create` now returns a plain UUID with 200, or an empty body with 204 when the notification is skipped. On its default branch, piaddys/ddys-application's `NotificationClient` still expects `BpmnResponse<UUID>`. Two callers depend on that envelope:
+- `ApplicationNotificationServiceImpl.sendNotification` checks for `SKIPPED` and passes `data` to the email-copy flow.
+- `CertificateNoticeServiceImpl.notify` consumes the same envelope.
+
+If this PR deploys before piaddys/ddys-application#656, the UUID body breaks deserialization. A 204 never activates the no-record email path, so application and certificate notices or their emails are lost.
+
+**Here:** Do not merge or deploy until ddys-application[#656](https://github.com/piaddys/ddys-application/pull/656) is deployed, and record the breaking response change in the changelog.
+
+**There:** Change NotificationClient.create to return ResponseEntity&lt;UUID>. In ApplicationNotificationServiceImpl.sendNotification and CertificateNoticeServiceImpl.notify, treat 204 or a null body as skipped and use the body as the notification id (this is ddys-application[#656](https://github.com/piaddys/ddys-application/pull/656)).
+
+In piaddys/ddys-application - `src/main/java/tr/gov/uhdgm/ddys/application/service/impl/ApplicationNotificationServiceImpl.java`:
+
+````
+ResponseEntity<UUID> resp = notificationClient.create(request);
+boolean skipped = resp.getStatusCode() == HttpStatus.NO_CONTENT || resp.getBody() == null;
+if (skipped) { sendEmailFromRequest(request); } else { sendEmailCopy(resp.getBody()); }
+````
+
+
+<!-- gitar:closure --><!-- /gitar:closure -->
+<sub><!-- gitar:footer-start --><!-- gitar:footer-end --></sub>
+
+</details>",https://github.com/piaddys/ddys-notification/pull/115#discussion_r4929923943,bot
+ddys-notification,115,115,inline_comment,4977267607,kerimalt-pia,User,2026-12-18T12:18:10Z,src/main/java/tr/gov/uhdgm/ddys/notification/controller/NotificationController.java,83,6410295058,4929923479,"Merge sırasıyla karşılanıyor: ddys-task-assignment #86 bu PR'dan önce deploy edilir. #86'da `NotificationServiceImpl` 204'ü atlandı, 200 gövdesini oluşturulan UUID olarak okuyor; eski zarfı da okumaya devam ediyor.",https://github.com/piaddys/ddys-notification/pull/115#discussion_r4977267607,author_reply
+ddys-notification,115,115,bot_comment,4977281266,sonarqubecloud[bot],Bot,2026-12-18T12:19:30Z,src/main/java/tr/gov/uhdgm/ddys/notification/controller/NotificationController.java,83,6410312326,4929923479,"Anladım; `ddys-task-assignment#86` bu PR'dan önce merge edilip deploy edilirse, söylediğiniz sıra uyumsuzluk riskini giderir. Ancak erişebildiğim `ddys-task-assignment` varsayılan dalında `NotificationServiceImpl` hâlâ `BpmnResponse<UUID>`/`code`/`data` kullanıyor ve `NotificationClient` da `BpmnResponse<UUID>` döndürüyor; #86'daki değişikliği veya deploy durumunu buradan doğrulayamıyorum. Önerilen tüketici değişikliği, finding'deki örnekteki gibi `ResponseEntity<UUID>` kullanıp 204/null yanıtı atlandı olarak ele almak.",https://github.com/piaddys/ddys-notification/pull/115#discussion_r4977281266,bot
+ddys-notification,115,115,inline_comment,4999038991,kerimalt-pia,User,2026-12-21T09:12:13Z,src/main/java/tr/gov/uhdgm/ddys/notification/controller/NotificationController.java,83,6437500673,4929923014,"Düzeltildi (d237e96): README, CLAUDE.md ve Postman koleksiyonu artık oluşturulan bildirim için `200` + UUID gövdesini, atlanan bildirim için gövdesiz `204`'ü anlatıyor; atlama nedeni yalnızca loglanıyor. `bpmn-common` bağımlılığı dokümanlardan çıkarıldı.",https://github.com/piaddys/ddys-notification/pull/115#discussion_r4999038991,author_reply
+ddys-notification,115,115,bot_comment,7907255905,sonarqubecloud[bot],Bot,2026-12-21T09:13:25Z,,,,,"<details>
+<summary><b>Code Review</b> <kbd>✅ Approved</kbd> <kbd>🔴 High risk</kbd> <kbd>3 closed / 3 findings</kbd></summary>
+
+Replacing the BPMN envelope with UUID/204 responses changes the endpoint contract and could break consumers that still parse the old shape.
+
+The endpoint now returns a plain UUID or `204` with no body, but the change is not ready to merge: ddys-application’s default `NotificationClient` still expects `BpmnResponse<UUID>`, which can break deserialization and skip notification email flows if deployed first. Do not merge or deploy until ddys-application #656 is deployed, and document the breaking response change in the changelog.
+
+<details>
+<summary><kbd>✅ 3 closed</kbd></summary>
+
+<details>
+<summary>✅ <b>Cross-Repo:</b> ddys-task-assignment still reads BpmnResponse&lt;UUID> from this endpoint</summary>
+
+> <kbd>📄 src/main/java/tr/gov/uhdgm/ddys/notification/controller/NotificationController.java:78-83</kbd>
+> **Fix here and in [`piaddys/ddys-task-assignment`](https://github.com/piaddys/ddys-task-assignment)**
+>
+> **Breaks in:** [`piaddys/ddys-task-assignment`](https://github.com/piaddys/ddys-task-assignment) - [`src/main/java/tr/gov/uhdgm/ddys/taskassignment/service/impl/NotificationServiceImpl.java`](https://github.com/piaddys/ddys-task-assignment/blob/HEAD/src/main/java/tr/gov/uhdgm/ddys/taskassignment/service/impl/NotificationServiceImpl.java) - `sendTaskAssignedNotification`
+>
+> `create` now returns a plain UUID with 200, or an empty body with 204 when the notification is skipped. On its default branch, piaddys/ddys-task-assignment still declares this endpoint as `BpmnResponse<UUID>` in its Feign client. `NotificationServiceImpl.sendTaskAssignedNotification` reads the envelope's `code`/`data` to decide whether to queue an email copy or a fallback email.
+>
+> If this PR deploys before piaddys/ddys-task-assignment#86 merges and deploys:
+> - A bare UUID body does not deserialize into the envelope's `data`.
+> - A 204 never carries `code=SKIPPED`, so the fallback-email path never triggers.
+>
+> The result is lost task notices or emails. The change is intentional and the description requires that merge order, but nothing in this PR enforces it.
+>
+> **Here:** Hold the merge and deploy until ddys-task-assignment[#86](https://github.com/piaddys/ddys-task-assignment/pull/86) is deployed, and say so in the release notes or changelog. Otherwise keep a transition window during which consumers accept both shapes.
+>
+> **There:** In NotificationServiceImpl.sendTaskAssignedNotification and its Feign client, change the return type to ResponseEntity&lt;UUID>. Treat 204 or a null body as skipped and send the fallback email, and use the body UUID for the email copy on 200 (this is ddys-task-assignment[#86](https://github.com/piaddys/ddys-task-assignment/pull/86)).
+>
+> In piaddys/ddys-task-assignment - `src/main/java/tr/gov/uhdgm/ddys/taskassignment/service/impl/NotificationServiceImpl.java`:
+>
+> ````
+> ResponseEntity<UUID> resp = notificationClient.create(request);
+> if (resp.getStatusCode() == HttpStatus.NO_CONTENT || resp.getBody() == null) {
+>   queueFallbackEmail(request);
+> } else {
+>   queueEmailCopy(resp.getBody());
+> }
+> ````
+
+</details>
+
+<details>
+<summary>✅ <b>Quality:</b> README, CLAUDE.md and Postman still describe the removed SKIPPED envelope</summary>
+
+> <kbd>📄 src/main/java/tr/gov/uhdgm/ddys/notification/controller/NotificationController.java:77-83</kbd>
+> After this PR, `POST /api/v1/notifications` returns a plain UUID with 200, or an empty 204 when creation is skipped. `BpmnConstants` and the `bpmn-common` dependency are also gone. The docs still describe the old contract:
+>
+> - **README.md:** the endpoint table lists `BpmnResponse<UUID>`. The 'Creating a notification' table shows `{""code"":""200"",...,""data"":...}` and `200 {""code"":""SKIPPED"",...}` rows that point to `BpmnConstants.SKIPPED_IN_APP_OFF_MESSAGE`, and it tells producers to 'check the code: on SKIPPED'.
+> - **CLAUDE.md:** says create 'answers `code=SKIPPED` without `data`', that 'callers ... read `code=SKIPPED`', and lists `bpmn-common` as a POM dependency.
+> - **docs/ddys-notification.postman_collection.json:** describes the response as `BpmnResponse<UUID>` with `code=""SKIPPED""`.
+>
+> The consumer teams this breaking change targets would read these docs, so they now point to the wrong response shape and to a class that no longer exists. Update these docs to say that a created notification returns 200 with the UUID body and a skipped one returns 204 with no body, and to say that the skip reason is only logged.
+
+</details>
+
+<details>
+<summary>Closed: <b>Cross-Repo:</b> ddys-application NotificationClient still expects BpmnResponse&lt;UUID></summary>
+
+> <kbd>📄 src/main/java/tr/gov/uhdgm/ddys/notification/controller/NotificationController.java:78-83</kbd>
+> **Fix here and in [`piaddys/ddys-application`](https://github.com/piaddys/ddys-application)**
+>
+> **Breaks in:** [`piaddys/ddys-application`](https://github.com/piaddys/ddys-application) - [`src/main/java/tr/gov/uhdgm/ddys/application/service/impl/ApplicationNotificationServiceImpl.java`](https://github.com/piaddys/ddys-application/blob/HEAD/src/main/java/tr/gov/uhdgm/ddys/application/service/impl/ApplicationNotificationServiceImpl.java) - `sendNotification`
+>
+> `create` now returns a plain UUID with 200, or an empty body with 204 when the notification is skipped. On its default branch, piaddys/ddys-application's `NotificationClient` still expects `BpmnResponse<UUID>`. Two callers depend on that envelope:
+> - `ApplicationNotificationServiceImpl.sendNotification` checks for `SKIPPED` and passes `data` to the email-copy flow.
+> - `CertificateNoticeServiceImpl.notify` consumes the same envelope.
+>
+> If this PR deploys before piaddys/ddys-application#656, the UUID body breaks deserialization. A 204 never activates the no-record email path, so application and certificate notices or their emails are lost.
+>
+> **Here:** Do not merge or deploy until ddys-application[#656](https://github.com/piaddys/ddys-application/pull/656) is deployed, and record the breaking response change in the changelog.
+>
+> **There:** Change NotificationClient.create to return ResponseEntity&lt;UUID>. In ApplicationNotificationServiceImpl.sendNotification and CertificateNoticeServiceImpl.notify, treat 204 or a null body as skipped and use the body as the notification id (this is ddys-application[#656](https://github.com/piaddys/ddys-application/pull/656)).
+>
+> In piaddys/ddys-application - `src/main/java/tr/gov/uhdgm/ddys/application/service/impl/ApplicationNotificationServiceImpl.java`:
+>
+> ````
+> ResponseEntity<UUID> resp = notificationClient.create(request);
+> boolean skipped = resp.getStatusCode() == HttpStatus.NO_CONTENT || resp.getBody() == null;
+> if (skipped) { sendEmailFromRequest(request); } else { sendEmailCopy(resp.getBody()); }
+> ````
+
+</details>
+
+</details>
+
+</details>
+
+<details>
+<summary><b>Verification</b> <kbd>Repos 4 inspected · PRs 1 inspected</kbd></summary>
+
+<details>
+<summary><b>Broader impact</b> <kbd>Repos 4 inspected</kbd> <kbd>PRs 1 inspected</kbd></summary>
+
+<details>
+<summary><b>Cross-repo</b> <kbd>4 repositories inspected</kbd> <kbd>0 open impacts</kbd></summary>
+
+<dl>
+<dd>
+
+[piaddys/ddys-task-assignment](https://github.com/piaddys/ddys-task-assignment) <kbd>Inspected</kbd>  
+[piaddys/ddys-application](https://github.com/piaddys/ddys-application) <kbd>Inspected</kbd>  
+[piaddys/ddys-keycloak-integrator](https://github.com/piaddys/ddys-keycloak-integrator) <kbd>Inspected</kbd>  
+[piaddys/ddys-bpmn-engine](https://github.com/piaddys/ddys-bpmn-engine) <kbd>Inspected</kbd>
+
+</dd>
+</dl>
+
+
+
+</details>
+
+<details>
+<summary><b>Cross-PR</b> <kbd>1 PR inspected</kbd> <kbd>0 open impacts</kbd></summary>
+
+<dl>
+<dd>
+
+PR 86: DDYS-11674 refactor: return plain ResponseEntity bodies instead of the BPMN envelope <kbd>Inspected</kbd>
+
+</dd>
+</dl>
+
+
+
+</details>
+
+</details>
+
+</details>
+
+<sub>Introducing Sonar's Review Agent. <a href=""https://community.sonarsource.com/t/now-available-in-beta-agentic-code-reviews-on-github-pull-requests/192393"">Learn more here</a>.</sub>",https://github.com/piaddys/ddys-notification/pull/115#issuecomment-7907255905,bot
+ddys-notification,115,115,bot_comment,4999055772,sonarqubecloud[bot],Bot,2026-12-21T09:13:58Z,src/main/java/tr/gov/uhdgm/ddys/notification/controller/NotificationController.java,83,6437522712,4929923014,"d237e96 diffini kontrol ettim: README, CLAUDE.md ve Postman koleksiyonu artık oluşturma yanıtı için `200` + UUID gövdesini; atlanan bildirim için gövdesiz `204 No Content` yanıtını ve atlama nedeninin yalnızca loglandığını açıklıyor. `bpmn-common` bağımlılığı da dokümantasyondan çıkarılmış. Bulgu kapalı.",https://github.com/piaddys/ddys-notification/pull/115#discussion_r4999055772,bot
+ddys-notification,115,115,bot_comment,7907667837,sonarqubecloud[bot],Bot,2026-12-21T09:29:30Z,,,,,"## [![Quality Gate Passed](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/checks/QualityGateBadge/qg-passed-20px.png 'Quality Gate Passed')](https://sonarcloud.io/dashboard?id=piaddys_ddys-notification&pullRequest=115) **Quality Gate passed**  
+Issues  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 New issues](https://sonarcloud.io/project/issues?id=piaddys_ddys-notification&pullRequest=115&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/accepted-16px.png '') [0 Accepted issues](https://sonarcloud.io/project/issues?id=piaddys_ddys-notification&pullRequest=115&issueStatuses=ACCEPTED)
+
+Measures  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 Security Hotspots](https://sonarcloud.io/project/security_hotspots?id=piaddys_ddys-notification&pullRequest=115&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [100.0% Coverage on New Code](https://sonarcloud.io/component_measures?id=piaddys_ddys-notification&pullRequest=115&metric=new_coverage&view=list)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Duplication on New Code](https://sonarcloud.io/component_measures?id=piaddys_ddys-notification&pullRequest=115&metric=new_duplicated_lines_density&view=list)  
+  
+<!-- sqra-placement-anchor -->
+[See analysis details on SonarQube Cloud](https://sonarcloud.io/dashboard?id=piaddys_ddys-notification&pullRequest=115)
+
+",https://github.com/piaddys/ddys-notification/pull/115#issuecomment-7907667837,bot
+ddys-report,136,136,bot_comment,7915452800,sonarqubecloud[bot],Bot,2026-12-21T14:28:41Z,,,,,"## [![Quality Gate Passed](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/checks/QualityGateBadge/qg-passed-20px.png 'Quality Gate Passed')](https://sonarcloud.io/dashboard?id=piaddys_ddys-report&pullRequest=136) **Quality Gate passed**  
+Issues  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 New issues](https://sonarcloud.io/project/issues?id=piaddys_ddys-report&pullRequest=136&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/accepted-16px.png '') [0 Accepted issues](https://sonarcloud.io/project/issues?id=piaddys_ddys-report&pullRequest=136&issueStatuses=ACCEPTED)
+
+Measures  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 Security Hotspots](https://sonarcloud.io/project/security_hotspots?id=piaddys_ddys-report&pullRequest=136&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Coverage on New Code](https://sonarcloud.io/component_measures?id=piaddys_ddys-report&pullRequest=136&metric=new_coverage&view=list)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Duplication on New Code](https://sonarcloud.io/component_measures?id=piaddys_ddys-report&pullRequest=136&metric=new_duplicated_lines_density&view=list)  
+  
+<!-- sqra-placement-anchor -->
+[See analysis details on SonarQube Cloud](https://sonarcloud.io/dashboard?id=piaddys_ddys-report&pullRequest=136)
+
+",https://github.com/piaddys/ddys-report/pull/136#issuecomment-7915452800,bot
+definition-model,163,164,bot_comment,7834453104,sonarqubecloud[bot],Bot,2026-12-18T08:08:12Z,,,,,"<details>
+<summary><b>Code Review</b> <kbd>✅ Approved</kbd> <kbd>🟡 Medium risk</kbd></summary>
+
+The changelog updates persisted manufacturer guidance text, which could mislead users if the displayed updateable fields differ from application behavior.
+
+Updates the manufacturer information text to clarify that the company title can also be changed. Approved; no issues were found.
+
+</details>
+
+<details>
+<summary><b>Verification</b> <kbd>Repos 4 inspected · PRs 3 inspected</kbd></summary>
+
+<details>
+<summary><b>Broader impact</b> <kbd>Repos 4 inspected</kbd> <kbd>PRs 3 inspected</kbd></summary>
+
+<details>
+<summary><b>Cross-repo</b> <kbd>4 repositories inspected</kbd> <kbd>0 open impacts</kbd></summary>
+
+<dl>
+<dd>
+
+[piaddys/ddys-definition](https://github.com/piaddys/ddys-definition) <kbd>Inspected</kbd>  
+[piaddys/ddys-portal](https://github.com/piaddys/ddys-portal) <kbd>Inspected</kbd>  
+[piaddys/ddys-application](https://github.com/piaddys/ddys-application) <kbd>Inspected</kbd>  
+[piaddys/ddys-payment](https://github.com/piaddys/ddys-payment) <kbd>Inspected</kbd>
+
+</dd>
+</dl>
+
+
+
+</details>
+
+<details>
+<summary><b>Cross-PR</b> <kbd>3 PRs inspected</kbd> <kbd>0 open impacts</kbd></summary>
+
+<dl>
+<dd>
+
+PR 160: DDYS-12023 fix: run the manufacturer title info text changelog (definition-model 1.0.99) <kbd>Inspected</kbd>  
+PR 814: DDYS-12023 fix: Tip onay imalatçı değişikliğinde firma unvanını düzenlenebilir yap <kbd>Inspected</kbd>  
+PR 815: DDYS-12023 fix: Tip onay imalatçı değişikliğinde firma unvanını düzenlenebilir yap <kbd>Inspected</kbd>
+
+</dd>
+</dl>
+
+
+
+</details>
+
+</details>
+
+</details>
+
+<sub>Introducing Sonar's Review Agent. <a href=""https://community.sonarsource.com/t/now-available-in-beta-agentic-code-reviews-on-github-pull-requests/192393"">Learn more here</a>.</sub>
+
+<!-- gitar-dashboard-repost:01a28805-27b0-7046-8df0-ae8a35b7df37:7833364173 -->",https://github.com/piaddys/definition-model/pull/163#issuecomment-7834453104,bot
+definition-model,163,164,bot_comment,7887600454,sonarqubecloud[bot],Bot,2026-12-20T13:31:27Z,,,,,"## [![Quality Gate Passed](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/checks/QualityGateBadge/qg-passed-20px.png 'Quality Gate Passed')](https://sonarcloud.io/dashboard?id=piaddys_definition-model&pullRequest=163) **Quality Gate passed**  
+Issues  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 New issues](https://sonarcloud.io/project/issues?id=piaddys_definition-model&pullRequest=163&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/accepted-16px.png '') [0 Accepted issues](https://sonarcloud.io/project/issues?id=piaddys_definition-model&pullRequest=163&issueStatuses=ACCEPTED)
+
+Measures  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 Security Hotspots](https://sonarcloud.io/project/security_hotspots?id=piaddys_definition-model&pullRequest=163&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Coverage on New Code](https://sonarcloud.io/component_measures?id=piaddys_definition-model&pullRequest=163&metric=new_coverage&view=list)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Duplication on New Code](https://sonarcloud.io/component_measures?id=piaddys_definition-model&pullRequest=163&metric=new_duplicated_lines_density&view=list)  
+  
+<!-- sqra-placement-anchor -->
+[See analysis details on SonarQube Cloud](https://sonarcloud.io/dashboard?id=piaddys_definition-model&pullRequest=163)
+
+",https://github.com/piaddys/definition-model/pull/163#issuecomment-7887600454,bot
+definition-model,164,164,bot_comment,4975206565,sonarqubecloud[bot],Bot,2026-12-18T08:59:52Z,CLAUDE.md,,6407586445,,"<details>
+<summary>💡 <b>Quality:</b> CLAUDE.md changelog inventory omits 1.0.99 added by this PR</summary>
+
+The PR adds definition-model-db-changelog-1.0.99.xml, yet the rewritten inventory states 'one hundred files … -1.0.100.xml', which is only accurate if #160/#161 (1.0.100) has already merged into develop. The PR description says the develop twin should read 99 files, but the text now says one hundred, and the sentence that explained 1.0.99 is dropped. Verify the count against the actual db-changelog directory on develop and align the wording (e.g. 99 files through -1.0.99.xml, or document -1.0.100 as held by DDYS-12072).
+
+
+<!-- gitar:closure --><kbd>Resolved</kbd><!-- /gitar:closure -->
+<sub><!-- gitar:footer-start -->Was this helpful? React with 👍 / 👎<!-- gitar:footer-end --></sub>
+
+</details>",https://github.com/piaddys/definition-model/pull/164#discussion_r4975206565,bot
+definition-model,164,164,inline_comment,4977291142,nazifsurucu,User,2026-12-18T12:20:32Z,CLAUDE.md,,6410324658,4975206565,"Haklısın, envanter satırı base'e bağlıydı. origin/develop (1.0.101, DDYS-11666) e9a4755 merge commit'iyle birleştirildi ve satır gerçek dizine göre yeniden yazıldı: ""one hundred and one files, `-1.0.0.xml` … `-1.0.101.xml` (gap at `-1.0.25.xml`)"". 1.0.99 artık hem envanterde hem kendi bölümünde; 1.0.101 paragrafındaki ""DDYS-12023 holds"" ifadesi de ""(DDYS-12023, above)"" oldu. Yalıtık m2 ile derleme 408 test yeşil. Test ikizi #163'te satır test base'ine göre (93 dosya) yazılı; fark yalnız base'den geliyor.",https://github.com/piaddys/definition-model/pull/164#discussion_r4977291142,author_reply
+definition-model,164,164,bot_comment,4977303023,sonarqubecloud[bot],Bot,2026-12-18T12:21:43Z,CLAUDE.md,,6410339478,4975206565,"Checked the current checkout: `CLAUDE.md:187-189` now says 101 files through `-1.0.101.xml`, with the `-1.0.25.xml` gap. The changelog directory contains 101 files, including `-1.0.99.xml`; its explanatory entry is present, and the `1.0.101` entry references `1.0.99` above. The inventory issue is addressed.",https://github.com/piaddys/definition-model/pull/164#discussion_r4977303023,bot
+definition-model,164,164,bot_comment,7893433433,sonarqubecloud[bot],Bot,2026-12-20T19:52:44Z,,,,,"<details>
+<summary><b>Code Review</b> <kbd>✅ Approved</kbd> <kbd>🟢 Low risk</kbd> <kbd>1 closed / 1 findings</kbd></summary>
+
+The guarded changelog only changes displayed manufacturer guidance, with documentation and tests adding no broader operational behavior.
+
+Adds changelog 1.0.99 to update the manufacturer information text to include the company title, with tests and documentation. The resolved changelog inventory omission is addressed, and no open issues remain.
+
+<details>
+<summary><kbd>✅ 1 closed</kbd></summary>
+
+<details>
+<summary>✅ <b>Quality:</b> CLAUDE.md changelog inventory omits 1.0.99 added by this PR</summary>
+
+> <kbd>📄 CLAUDE.md:187-189</kbd>
+> The PR adds definition-model-db-changelog-1.0.99.xml, yet the rewritten inventory states 'one hundred files … -1.0.100.xml', which is only accurate if #160/#161 (1.0.100) has already merged into develop. The PR description says the develop twin should read 99 files, but the text now says one hundred, and the sentence that explained 1.0.99 is dropped. Verify the count against the actual db-changelog directory on develop and align the wording (e.g. 99 files through -1.0.99.xml, or document -1.0.100 as held by DDYS-12072).
+
+</details>
+
+</details>
+
+</details>
+
+<sub>Introducing Sonar's Review Agent. <a href=""https://community.sonarsource.com/t/now-available-in-beta-agentic-code-reviews-on-github-pull-requests/192393"">Learn more here</a>.</sub>",https://github.com/piaddys/definition-model/pull/164#issuecomment-7893433433,bot
+definition-model,164,164,bot_comment,7893511869,sonarqubecloud[bot],Bot,2026-12-20T19:58:02Z,,,,,"## [![Quality Gate Passed](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/checks/QualityGateBadge/qg-passed-20px.png 'Quality Gate Passed')](https://sonarcloud.io/dashboard?id=piaddys_definition-model&pullRequest=164) **Quality Gate passed**  
+Issues  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 New issues](https://sonarcloud.io/project/issues?id=piaddys_definition-model&pullRequest=164&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/accepted-16px.png '') [0 Accepted issues](https://sonarcloud.io/project/issues?id=piaddys_definition-model&pullRequest=164&issueStatuses=ACCEPTED)
+
+Measures  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 Security Hotspots](https://sonarcloud.io/project/security_hotspots?id=piaddys_definition-model&pullRequest=164&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Coverage on New Code](https://sonarcloud.io/component_measures?id=piaddys_definition-model&pullRequest=164&metric=new_coverage&view=list)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Duplication on New Code](https://sonarcloud.io/component_measures?id=piaddys_definition-model&pullRequest=164&metric=new_duplicated_lines_density&view=list)  
+  
+<!-- sqra-placement-anchor -->
+[See analysis details on SonarQube Cloud](https://sonarcloud.io/dashboard?id=piaddys_definition-model&pullRequest=164)
+
+",https://github.com/piaddys/definition-model/pull/164#issuecomment-7893511869,bot
+definition-model,167,167,bot_comment,7911084777,sonarqubecloud[bot],Bot,2026-12-21T11:51:16Z,,,,,"<details>
+<summary><b>Code Review</b> <kbd>✅ Approved</kbd> <kbd>🟢 Low risk</kbd> <kbd>1 closed / 1 findings</kbd></summary>
+
+The migration changes only bilingual help text, leaving executable behavior and interfaces unchanged, so its impact is limited to user-facing explanation.
+
+This change updates the ECM evidence decision help text, but the `ddys-definition` master changelog does not include `1.0.104`, so Liquibase will not apply it and the old help text will remain. Add the companion include and dependency update in `ddys-definition`, and merge and release them together.
+
+<details>
+<summary><kbd>✅ 1 closed</kbd></summary>
+
+<details>
+<summary>Closed: <b>Cross-Repo:</b> ddys-definition doesn't include 1.0.104 yet, so the help tip fix never runs</summary>
+
+> <kbd>📄 src/main/resources/db-changelog/definition-model-db-changelog-1.0.104.xml:24</kbd>
+> **Fix here and in [`piaddys/ddys-definition`](https://github.com/piaddys/ddys-definition)**
+>
+> **Breaks in:** [`piaddys/ddys-definition`](https://github.com/piaddys/ddys-definition) - [`src/main/resources/db/changelog/db.changelog-master.xml`](https://github.com/piaddys/ddys-definition/blob/HEAD/src/main/resources/db/changelog/db.changelog-master.xml) - `db.changelog-master`
+>
+> **Affected repository:** piaddys/ddys-definition. That service runs this repo's changelogs from its own master changelog, and each file is listed there by name. On its default branch, `src/main/resources/db/changelog/db.changelog-master.xml` lists model changelogs only up to `-1.0.103.xml`.
+>
+> **What breaks:** Liquibase in ddys-definition never runs the `update-help-tip-ecm-evidence-decision` changeSet. `HelpReadServiceImpl.tipSet` keeps returning the old 1.0.40 `kanit-degerlendirmesi` text (""Evrak üzerinden yeterli"" / ""Saha doğrulaması gerekli""). The portal's evidence review screen would still show the wrong help after this PR merges and ships, and the manual test plan in the description would fail.
+>
+> The file's own header says the master changelog has to include it, and the team's convention says [the owning service includes](https://app.gitar.ai/dashboard/knowledge?fact=01a2840b-b64a-736f-b180-f25d6993fbd5&organization=org_iSyc3FFD3Ia3WnIt) each new file. Neither the convention nor this PR includes that step, so a companion ddys-definition change is needed and should be released together with this jar version.
+>
+> **Here:** Link the companion ddys-definition PR from this PR, or note it in the description, so both are merged and released together. Nothing in this repository's changelog needs to change.
+>
+> **There:** In piaddys/ddys-definition `src/main/resources/db/changelog/db.changelog-master.xml`, add an include for `definition-model-db-changelog-1.0.104.xml` right after the 1.0.103 entry, and bump the definition-model dependency to the version that ships it.
+>
+> In piaddys/ddys-definition - `src/main/resources/db/changelog/db.changelog-master.xml`:
+>
+> ````
+> <include file=""classpath*:db-changelog/definition-model-db-changelog-1.0.104.xml""/>
+> ````
+
+</details>
+
+</details>
+
+</details>
+
+<details>
+<summary><b>Verification</b> <kbd>Knowledge ✅ 1 · 🔎 1</kbd> <kbd>Repos 4 inspected · PRs 1 inspected</kbd></summary>
+
+<details>
+<summary><b>Knowledge</b> <kbd>✅ 1 expectation met</kbd> <kbd>🔎 1 informed a finding</kbd></summary>
+
+<dl>
+<dd>
+
+<img src=""https://app.gitar.ai/comment-icons/knowledge-confirmed.svg"" alt=""Expectation met"" width=""16"" height=""16"" align=""texttop""> Branch-specific changelog inventory <kbd>expectation met</kbd>  
+🔎 Treat Liquibase changelog filenames and applied changesets as immutable contracts <kbd>informed a finding, won't fix</kbd> -> ddys-definition doesn't include 1.0.104 yet, so the help tip fix never runs
+
+</dd>
+</dl>
+
+
+
+</details>
+
+<details>
+<summary><b>Broader impact</b> <kbd>Repos 4 inspected</kbd> <kbd>PRs 1 inspected</kbd></summary>
+
+<details>
+<summary><b>Cross-repo</b> <kbd>4 repositories inspected</kbd> <kbd>0 open impacts</kbd></summary>
+
+<dl>
+<dd>
+
+[piaddys/ddys-definition](https://github.com/piaddys/ddys-definition) <kbd>Inspected</kbd>  
+[piaddys/ddys-portal](https://github.com/piaddys/ddys-portal) <kbd>Inspected</kbd>  
+[piaddys/ddys-payment](https://github.com/piaddys/ddys-payment) <kbd>Inspected</kbd>  
+[piaddys/ddys-aggregator](https://github.com/piaddys/ddys-aggregator) <kbd>Inspected</kbd>
+
+</dd>
+</dl>
+
+
+
+</details>
+
+<details>
+<summary><b>Cross-PR</b> <kbd>1 PR inspected</kbd> <kbd>0 open impacts</kbd></summary>
+
+<dl>
+<dd>
+
+PR 164: DDYS-12019 chore: ECM kanıt yardım metni changelog'u include edildi <kbd>Inspected</kbd>
+
+</dd>
+</dl>
+
+
+
+</details>
+
+</details>
+
+</details>
+
+<sub>Introducing Sonar's Review Agent. <a href=""https://community.sonarsource.com/t/now-available-in-beta-agentic-code-reviews-on-github-pull-requests/192393"">Learn more here</a>.</sub>",https://github.com/piaddys/definition-model/pull/167#issuecomment-7911084777,bot
+definition-model,167,167,bot_comment,5000718976,sonarqubecloud[bot],Bot,2026-12-21T11:51:17Z,src/main/resources/db-changelog/definition-model-db-changelog-1.0.104.xml,24,6439619794,,"<details>
+<summary>⚠️ <b>Cross-Repo:</b> ddys-definition doesn't include 1.0.104 yet, so the help tip fix never runs</summary>
+
+**Fix here and in [`piaddys/ddys-definition`](https://github.com/piaddys/ddys-definition)**
+
+**Breaks in:** [`piaddys/ddys-definition`](https://github.com/piaddys/ddys-definition) - [`src/main/resources/db/changelog/db.changelog-master.xml`](https://github.com/piaddys/ddys-definition/blob/HEAD/src/main/resources/db/changelog/db.changelog-master.xml) - `db.changelog-master`
+
+**Affected repository:** piaddys/ddys-definition. That service runs this repo's changelogs from its own master changelog, and each file is listed there by name. On its default branch, `src/main/resources/db/changelog/db.changelog-master.xml` lists model changelogs only up to `-1.0.103.xml`.
+
+**What breaks:** Liquibase in ddys-definition never runs the `update-help-tip-ecm-evidence-decision` changeSet. `HelpReadServiceImpl.tipSet` keeps returning the old 1.0.40 `kanit-degerlendirmesi` text (""Evrak üzerinden yeterli"" / ""Saha doğrulaması gerekli""). The portal's evidence review screen would still show the wrong help after this PR merges and ships, and the manual test plan in the description would fail.
+
+The file's own header says the master changelog has to include it, and the team's convention says [the owning service includes](https://app.gitar.ai/dashboard/knowledge?fact=01a2840b-b64a-736f-b180-f25d6993fbd5&organization=org_iSyc3FFD3Ia3WnIt) each new file. Neither the convention nor this PR includes that step, so a companion ddys-definition change is needed and should be released together with this jar version.
+
+**Here:** Link the companion ddys-definition PR from this PR, or note it in the description, so both are merged and released together. Nothing in this repository's changelog needs to change.
+
+**There:** In piaddys/ddys-definition `src/main/resources/db/changelog/db.changelog-master.xml`, add an include for `definition-model-db-changelog-1.0.104.xml` right after the 1.0.103 entry, and bump the definition-model dependency to the version that ships it.
+
+In piaddys/ddys-definition - `src/main/resources/db/changelog/db.changelog-master.xml`:
+
+````
+<include file=""classpath*:db-changelog/definition-model-db-changelog-1.0.104.xml""/>
+````
+
+
+<!-- gitar:closure --><!-- /gitar:closure -->
+<sub><!-- gitar:footer-start --><!-- gitar:footer-end --></sub>
+
+</details>",https://github.com/piaddys/definition-model/pull/167#discussion_r5000718976,bot
+definition-model,167,167,bot_comment,7911347403,sonarqubecloud[bot],Bot,2026-12-21T12:02:37Z,,,,,"## [![Quality Gate Passed](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/checks/QualityGateBadge/qg-passed-20px.png 'Quality Gate Passed')](https://sonarcloud.io/dashboard?id=piaddys_definition-model&pullRequest=167) **Quality Gate passed**  
+Issues  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 New issues](https://sonarcloud.io/project/issues?id=piaddys_definition-model&pullRequest=167&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/accepted-16px.png '') [0 Accepted issues](https://sonarcloud.io/project/issues?id=piaddys_definition-model&pullRequest=167&issueStatuses=ACCEPTED)
+
+Measures  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 Security Hotspots](https://sonarcloud.io/project/security_hotspots?id=piaddys_definition-model&pullRequest=167&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Coverage on New Code](https://sonarcloud.io/component_measures?id=piaddys_definition-model&pullRequest=167&metric=new_coverage&view=list)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Duplication on New Code](https://sonarcloud.io/component_measures?id=piaddys_definition-model&pullRequest=167&metric=new_duplicated_lines_density&view=list)  
+  
+<!-- sqra-placement-anchor -->
+[See analysis details on SonarQube Cloud](https://sonarcloud.io/dashboard?id=piaddys_definition-model&pullRequest=167)
+
+",https://github.com/piaddys/definition-model/pull/167#issuecomment-7911347403,bot
+ddys-definition,160,161,bot_comment,7840191651,sonarqubecloud[bot],Bot,2026-12-18T12:21:04Z,,,,,"<details>
+<summary><b>Code Review</b> <kbd>✅ Approved</kbd> <kbd>🟢 Low risk</kbd></summary>
+
+The migration updates localized manufacturer information text and matching test expectations, with no meaningful authorization, data-integrity, or interface impact.
+
+Adds changelog 1.0.99 to the master changelog and updates the related text expectations and README migration list. Approved; no open issues were found.
+
+</details>
+
+<sub>Introducing Sonar's Review Agent. <a href=""https://community.sonarsource.com/t/now-available-in-beta-agentic-code-reviews-on-github-pull-requests/192393"">Learn more here</a>.</sub>
+
+<!-- gitar-dashboard-repost:01a28805-1c43-7173-bef4-1bdbd57612b5:7833363179 -->",https://github.com/piaddys/ddys-definition/pull/160#issuecomment-7840191651,bot
+ddys-definition,160,161,bot_comment,7908011852,sonarqubecloud[bot],Bot,2026-12-21T09:43:33Z,,,,,"## [![Quality Gate Passed](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/checks/QualityGateBadge/qg-passed-20px.png 'Quality Gate Passed')](https://sonarcloud.io/dashboard?id=piaddys_ddys-definition&pullRequest=160) **Quality Gate passed**  
+Issues  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 New issues](https://sonarcloud.io/project/issues?id=piaddys_ddys-definition&pullRequest=160&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/accepted-16px.png '') [0 Accepted issues](https://sonarcloud.io/project/issues?id=piaddys_ddys-definition&pullRequest=160&issueStatuses=ACCEPTED)
+
+Measures  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 Security Hotspots](https://sonarcloud.io/project/security_hotspots?id=piaddys_ddys-definition&pullRequest=160&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Coverage on New Code](https://sonarcloud.io/component_measures?id=piaddys_ddys-definition&pullRequest=160&metric=new_coverage&view=list)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Duplication on New Code](https://sonarcloud.io/component_measures?id=piaddys_ddys-definition&pullRequest=160&metric=new_duplicated_lines_density&view=list)  
+  
+<!-- sqra-placement-anchor -->
+[See analysis details on SonarQube Cloud](https://sonarcloud.io/dashboard?id=piaddys_ddys-definition&pullRequest=160)
+
+",https://github.com/piaddys/ddys-definition/pull/160#issuecomment-7908011852,bot
+ddys-definition,161,161,bot_comment,7840190162,sonarqubecloud[bot],Bot,2026-12-18T12:21:00Z,,,,,"<details>
+<summary><b>Code Review</b> <kbd>✅ Approved</kbd> <kbd>🟡 Medium risk</kbd></summary>
+
+The included 1.0.99 migration’s implementation is not shown, leaving uncertainty about its effects on stored manufacturer text.
+
+Adds and includes the manufacturer title text changelog 1.0.99, updates the integration test expectation and README, and incorporates the latest `develop` changes. Approved; no issues were found.
+
+</details>
+
+<sub>Introducing Sonar's Review Agent. <a href=""https://community.sonarsource.com/t/now-available-in-beta-agentic-code-reviews-on-github-pull-requests/192393"">Learn more here</a>.</sub>
+
+<!-- gitar-dashboard-repost:01a2882f-1b79-7619-ad53-dc7518d27dcd:7834385485 -->",https://github.com/piaddys/ddys-definition/pull/161#issuecomment-7840190162,bot
+ddys-definition,161,161,bot_comment,7907500329,sonarqubecloud[bot],Bot,2026-12-21T09:22:43Z,,,,,"## [![Quality Gate Passed](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/checks/QualityGateBadge/qg-passed-20px.png 'Quality Gate Passed')](https://sonarcloud.io/dashboard?id=piaddys_ddys-definition&pullRequest=161) **Quality Gate passed**  
+Issues  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 New issues](https://sonarcloud.io/project/issues?id=piaddys_ddys-definition&pullRequest=161&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/accepted-16px.png '') [0 Accepted issues](https://sonarcloud.io/project/issues?id=piaddys_ddys-definition&pullRequest=161&issueStatuses=ACCEPTED)
+
+Measures  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 Security Hotspots](https://sonarcloud.io/project/security_hotspots?id=piaddys_ddys-definition&pullRequest=161&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Coverage on New Code](https://sonarcloud.io/component_measures?id=piaddys_ddys-definition&pullRequest=161&metric=new_coverage&view=list)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Duplication on New Code](https://sonarcloud.io/component_measures?id=piaddys_ddys-definition&pullRequest=161&metric=new_duplicated_lines_density&view=list)  
+  
+<!-- sqra-placement-anchor -->
+[See analysis details on SonarQube Cloud](https://sonarcloud.io/dashboard?id=piaddys_ddys-definition&pullRequest=161)
+
+",https://github.com/piaddys/ddys-definition/pull/161#issuecomment-7907500329,bot
+ddys-definition,164,164,bot_comment,7911087557,sonarqubecloud[bot],Bot,2026-12-21T11:51:23Z,,,,,"<details>
+<summary><b>Code Review</b> <kbd>✅ Approved</kbd> <kbd>🟢 Low risk</kbd> <kbd>1 closed / 1 findings</kbd></summary>
+
+Including the changelog updates only display-help text, so impact is limited to localized explanatory content without changing application behavior.
+
+Adds the definition-model 1.0.104 changelog include for the ECM evidence help text. Changes are requested because startup will fail if this service resolves a definition-model artifact that does not yet contain the included changelog; publish and resolve the updated artifact before deploying this change.
+
+<details>
+<summary><kbd>✅ 1 closed</kbd></summary>
+
+<details>
+<summary>Closed: <b>Cross-PR:</b> Startup fails if deployed before the 1.0.104 artifact is published</summary>
+
+> <kbd>📄 src/main/resources/db/changelog/db.changelog-master.xml:110</kbd>
+> **Breaks when** this PR is merged and built or deployed while the resolved `definition-model` artifact (`${definition-model.version}`, inherited from `ddys-api-parent`) does not yet contain the 1.0.104 changelog from piaddys/definition-model#167. Liquibase runs at startup, so that is when it breaks.
+>
+> **How**
+>
+> 1. `db.changelog-master.xml:110` adds an include for `classpath*:db-changelog/definition-model-db-changelog-1.0.104.xml`.
+> 2. That file exists only in piaddys/definition-model#167 (`src/main/resources/db-changelog/definition-model-db-changelog-1.0.104.xml`).
+> 3. This PR does not bump `definition-model.version` in `pom.xml`. The version comes from the parent POM, so nothing here pins a build that contains the file.
+> 4. If the include cannot be found, Liquibase stops parsing the master changelog. Startup then fails before any migration runs.
+>
+> **Fix**
+>
+> - **This PR:** Merge only after the definition-model artifact containing 1.0.104 is published to the repository this service resolves from. Rebuild against it, or bump the pinned version if it is not a snapshot.
+> - **piaddys/definition-model#167:** Merge and publish the artifact before this include goes live.
+>
+> _Compared `c52079b` with piaddys/definition-model#167 at `ed179e3`_
+
+</details>
+
+</details>
+
+</details>
+
+<details>
+<summary><b>Verification</b> <kbd>Knowledge ✅ 1</kbd> <kbd>Repos 1 inspected · PRs 1 inspected</kbd></summary>
+
+<details>
+<summary><b>Knowledge</b> <kbd>✅ 1 expectation met</kbd></summary>
+
+<dl>
+<dd>
+
+<img src=""https://app.gitar.ai/comment-icons/knowledge-confirmed.svg"" alt=""Expectation met"" width=""16"" height=""16"" align=""texttop""> Schema changes require a definition-model changelog and local include <kbd>expectation met</kbd>
+
+</dd>
+</dl>
+
+
+
+</details>
+
+<details>
+<summary><b>Broader impact</b> <kbd>Repos 1 inspected</kbd> <kbd>PRs 1 inspected</kbd></summary>
+
+<details>
+<summary><b>Cross-repo</b> <kbd>1 repository inspected</kbd> <kbd>0 open impacts</kbd></summary>
+
+<dl>
+<dd>
+
+[piaddys/ddys-portal](https://github.com/piaddys/ddys-portal) <kbd>Inspected</kbd>
+
+</dd>
+</dl>
+
+
+
+</details>
+
+<details>
+<summary><b>Cross-PR</b> <kbd>1 PR inspected</kbd> <kbd>0 open impacts</kbd></summary>
+
+<dl>
+<dd>
+
+PR 167: DDYS-12019 fix: ECM kanıt değerlendirmesi yardım metni ekranla uyumlandı <kbd>Inspected</kbd>
+
+</dd>
+</dl>
+
+
+
+</details>
+
+</details>
+
+</details>
+
+<sub>Introducing Sonar's Review Agent. <a href=""https://community.sonarsource.com/t/now-available-in-beta-agentic-code-reviews-on-github-pull-requests/192393"">Learn more here</a>.</sub>",https://github.com/piaddys/ddys-definition/pull/164#issuecomment-7911087557,bot
+ddys-definition,164,164,bot_comment,5000720188,sonarqubecloud[bot],Bot,2026-12-21T11:51:24Z,src/main/resources/db/changelog/db.changelog-master.xml,110,6439621299,,"<details>
+<summary>ℹ️ <b>Cross-PR:</b> Startup fails if deployed before the 1.0.104 artifact is published · <a href=""https://github.com/piaddys/definition-model/pull/167"">piaddys/definition-model #167</a></summary>
+
+**Breaks when** this PR is merged and built or deployed while the resolved `definition-model` artifact (`${definition-model.version}`, inherited from `ddys-api-parent`) does not yet contain the 1.0.104 changelog from [piaddys/definition-model#167](<https://github.com/piaddys/definition-model/pull/167>). Liquibase runs at startup, so that is when it breaks.
+
+**How**
+
+1. `db.changelog-master.xml:110` adds an include for `classpath*:db-changelog/definition-model-db-changelog-1.0.104.xml`.
+2. That file exists only in [piaddys/definition-model#167](<https://github.com/piaddys/definition-model/pull/167>) (`src/main/resources/db-changelog/definition-model-db-changelog-1.0.104.xml`).
+3. This PR does not bump `definition-model.version` in `pom.xml`. The version comes from the parent POM, so nothing here pins a build that contains the file.
+4. If the include cannot be found, Liquibase stops parsing the master changelog. Startup then fails before any migration runs.
+
+**Fix**
+
+- **This PR:** Merge only after the definition-model artifact containing 1.0.104 is published to the repository this service resolves from. Rebuild against it, or bump the pinned version if it is not a snapshot.
+- **[piaddys/definition-model#167](<https://github.com/piaddys/definition-model/pull/167>):** Merge and publish the artifact before this include goes live.
+
+_Compared `c52079b` with [piaddys/definition-model#167](<https://github.com/piaddys/definition-model/pull/167>) at `ed179e3`_
+
+
+<!-- gitar:closure --><!-- /gitar:closure -->
+<sub><!-- gitar:footer-start --><!-- gitar:footer-end --></sub>
+
+</details>",https://github.com/piaddys/ddys-definition/pull/164#discussion_r5000720188,bot
+ddys-definition,164,164,bot_comment,7912883179,sonarqubecloud[bot],Bot,2026-12-21T13:03:16Z,,,,,"## [![Quality Gate Passed](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/checks/QualityGateBadge/qg-passed-20px.png 'Quality Gate Passed')](https://sonarcloud.io/dashboard?id=piaddys_ddys-definition&pullRequest=164) **Quality Gate passed**  
+Issues  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 New issues](https://sonarcloud.io/project/issues?id=piaddys_ddys-definition&pullRequest=164&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/accepted-16px.png '') [0 Accepted issues](https://sonarcloud.io/project/issues?id=piaddys_ddys-definition&pullRequest=164&issueStatuses=ACCEPTED)
+
+Measures  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 Security Hotspots](https://sonarcloud.io/project/security_hotspots?id=piaddys_ddys-definition&pullRequest=164&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Coverage on New Code](https://sonarcloud.io/component_measures?id=piaddys_ddys-definition&pullRequest=164&metric=new_coverage&view=list)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Duplication on New Code](https://sonarcloud.io/component_measures?id=piaddys_ddys-definition&pullRequest=164&metric=new_duplicated_lines_density&view=list)  
+  
+<!-- sqra-placement-anchor -->
+[See analysis details on SonarQube Cloud](https://sonarcloud.io/dashboard?id=piaddys_ddys-definition&pullRequest=164)
+
+",https://github.com/piaddys/ddys-definition/pull/164#issuecomment-7912883179,bot
+ddys-task-assignment,86,86,bot_comment,4928344885,sonarqubecloud[bot],Bot,2026-12-15T11:06:06Z,src/main/java/tr/gov/uhdgm/ddys/taskassignment/controller/TaskAssignmentLifecycleController.java,56,6349668162,,"<details>
+<summary>💡 <b>Quality:</b> Endpoint docs, README and Postman still describe the BpmnResponse envelope</summary>
+
+This PR takes the `{code, message, data}` envelope off the internal endpoints. The docs still describe the old shape in several places:
+- `docs/task-assignment-endpoints.md` keeps a `BpmnResponse<T>` envelope section stating that `/api/internal/v1/...` endpoints use it.
+- The same file lists `Response: BpmnResponse<TaskAssignmentEventResponse>` and `BpmnResponse<LastAssigneeResponse>`, with example JSON wrapped in `code`/`message`/`data`.
+- `README.md` says the internal endpoint returns `BpmnResponse<TaskAssignmentEventResponse>`.
+- `docs/task-assignment.postman_collection.json` refers to `data.lastAssignee` and `BpmnResponse<...>`.
+
+Anyone integrating against these docs will expect the old wrapped payload. Update them to show the plain bodies.
+
+
+<!-- gitar:closure --><kbd>Resolved</kbd><!-- /gitar:closure -->
+<sub><!-- gitar:footer-start -->Was this helpful? React with 👍 / 👎<!-- gitar:footer-end --></sub>
+
+</details>",https://github.com/piaddys/ddys-task-assignment/pull/86#discussion_r4928344885,bot
+ddys-task-assignment,86,86,bot_comment,4928345103,sonarqubecloud[bot],Bot,2026-12-15T11:06:07Z,src/main/java/tr/gov/uhdgm/ddys/taskassignment/controller/TaskAssignmentLifecycleController.java,,6349668394,,"<details>
+<summary>💡 <b>Quality:</b> last-assignee ApiResponse says empty body, but an object is returned</summary>
+
+The new `@ApiResponse` text on `findLastAssignee` says ""empty body when none"". When there is no matching history, `TaskAssignmentHistoryService#findLastAssignee` returns an instance whose fields are all null. The test `findLastAssignee_given_noHistory_then_return200WithEmptyAssignee` asserts exactly that. So the actual body is `{""lastAssignee"":null,""lastAssigneeName"":null}`, not an empty body. Reword the OpenAPI description so clients don't treat a missing body as the no-history case.
+
+
+**Describe the actual no-history body:**
+````
+@ApiResponse(responseCode = ""200"", description = ""Last assignee resolved (null fields when none)"")
+````
+
+
+<!-- gitar:closure --><kbd>Resolved</kbd><!-- /gitar:closure -->
+<sub><!-- gitar:footer-start -->Was this helpful? React with 👍 / 👎<!-- gitar:footer-end --></sub>
+
+</details>",https://github.com/piaddys/ddys-task-assignment/pull/86#discussion_r4928345103,bot
+ddys-task-assignment,86,86,bot_comment,4928345287,sonarqubecloud[bot],Bot,2026-12-15T11:06:08Z,src/main/java/tr/gov/uhdgm/ddys/taskassignment/controller/TaskAssignmentLifecycleController.java,57,6349668635,,"<details>
+<summary>⚠️ <b>Cross-Repo:</b> bpmn-engine still reads data.lastAssignee from last-assignee endpoint</summary>
+
+**Fix here and in [`piaddys/ddys-bpmn-engine`](https://github.com/piaddys/ddys-bpmn-engine)**
+
+**Breaks in:** [`piaddys/ddys-bpmn-engine`](https://github.com/piaddys/ddys-bpmn-engine) - [`src/main/resources/processes/dati-declaration.bpmn`](https://github.com/piaddys/ddys-bpmn-engine/blob/HEAD/src/main/resources/processes/dati-declaration.bpmn) - `ST_FetchLastSupervisor`
+
+`findLastAssignee` now returns `LastAssigneeResponse` at the JSON root instead of under `data`. On the default branch of **piaddys/ddys-bpmn-engine**, the `ST_FetchLastSupervisor` service task in `src/main/resources/processes/dati-declaration.bpmn` still extracts `data.lastAssignee` and `data.lastAssigneeName` through `ResponseFieldExtractor`. After this PR deploys, both values come back empty. The next user task then cannot restore the prior supervisor and falls back to its candidate groups. Nothing fails visibly when this happens.
+
+The PR description says to merge only after ddys-bpmn-engine [#356](https://github.com/piaddys/ddys-bpmn-engine/pull/356), so the break is intended. It still depends on #356 actually changing these extraction paths, and on #356 being deployed before this service.
+
+**Here:** Hold this PR until piaddys/ddys-bpmn-engine#356 is merged and deployed, and confirm that #356 covers `ST_FetchLastSupervisor` in dati-declaration.bpmn. If that ordering can't be guaranteed, keep the envelope on this endpoint for one release.
+
+**There:** In `dati-declaration.bpmn` `ST_FetchLastSupervisor` (and any other process reading this endpoint), extract `lastAssignee` and `lastAssigneeName` from the root rather than from `data.*`. Ship that in #356.
+
+
+<!-- gitar:closure --><kbd>Acknowledged</kbd><!-- /gitar:closure -->
+<sub><!-- gitar:footer-start -->Was this helpful? React with 👍 / 👎<!-- gitar:footer-end --></sub>
+
+</details>",https://github.com/piaddys/ddys-task-assignment/pull/86#discussion_r4928345287,bot
+ddys-task-assignment,86,86,bot_comment,4928345502,sonarqubecloud[bot],Bot,2026-12-15T11:06:09Z,src/main/java/tr/gov/uhdgm/ddys/taskassignment/controller/AdHocTaskController.java,56,6349668891,,"<details>
+<summary>⚠️ <b>Cross-Repo:</b> ddys-application TaskAssignmentClient still unwraps BpmnResponse.data</summary>
+
+**Fix here and in [`piaddys/ddys-application`](https://github.com/piaddys/ddys-application)**
+
+**Breaks in:** [`piaddys/ddys-application`](https://github.com/piaddys/ddys-application) - [`src/main/java/tr/gov/uhdgm/ddys/application/client/TaskAssignmentClient.java`](https://github.com/piaddys/ddys-application/blob/HEAD/src/main/java/tr/gov/uhdgm/ddys/application/client/TaskAssignmentClient.java) - `createAdHocTasks`
+
+The ad-hoc create/close endpoints, plus the release and SLA-stamp endpoints, now return plain bodies. On the default branch of **piaddys/ddys-application**, `TaskAssignmentClient` (`createAdHocTasks` and the close, release and SLA-stamp methods) still declares `BpmnResponse<...>` return types. `TaskAssignmentServiceImpl.unwrap` still reads `.data`. Once this deploys, the plain batch body never fills `data`. Participant-task operations then report empty or zero results even though the assignments were created or closed.
+
+The PR description says to merge only after ddys-application [#656](https://github.com/piaddys/ddys-application/pull/656), so the change is intended. That PR must update every one of these client methods, and it must be deployed first.
+
+**Here:** Hold this PR until piaddys/ddys-application#656 is merged and deployed. Confirm that #656 changes the ad-hoc, release and SLA-stamp client methods, not just some of them.
+
+**There:** In `TaskAssignmentClient`, change `createAdHocTasks`, the close method, release and SLA-stamp to return the plain DTOs (e.g. `AdHocTaskBatchResponse`, `Boolean`). Drop the `.data` read in `TaskAssignmentServiceImpl.unwrap`.
+
+In piaddys/ddys-application - `src/main/java/tr/gov/uhdgm/ddys/application/client/TaskAssignmentClient.java`:
+
+````
+@PostMapping(""/api/internal/v1/task-assignments/ad-hoc"")
+AdHocTaskBatchResponse createAdHocTasks(@RequestBody AdHocTaskCreateRequest request);
+````
+
+
+<!-- gitar:closure --><kbd>Acknowledged</kbd><!-- /gitar:closure -->
+<sub><!-- gitar:footer-start -->Was this helpful? React with 👍 / 👎<!-- gitar:footer-end --></sub>
+
+</details>",https://github.com/piaddys/ddys-task-assignment/pull/86#discussion_r4928345502,bot
+ddys-task-assignment,86,86,inline_comment,4977269933,kerimalt-pia,User,2026-12-18T12:18:23Z,src/main/java/tr/gov/uhdgm/ddys/taskassignment/controller/TaskAssignmentLifecycleController.java,57,6410297807,4928345287,"Merge sırasıyla karşılanıyor: ddys-bpmn-engine #356 bu PR'dan önce deploy edilir. #356'daki `ResponseFieldExtractor`, yanıtta `data` alanı yoksa `data.x` yolunu kökten okuyor; bu, tüm BPMN görevlerini ve eski tanımla çalışan instance'ları da kapsar (değişiklik engine tarafında). BPMN'lerdeki `data.` öneklerinin temizliği sonraki adımda yapılacak.",https://github.com/piaddys/ddys-task-assignment/pull/86#discussion_r4977269933,author_reply
+ddys-task-assignment,86,86,inline_comment,4977270214,kerimalt-pia,User,2026-12-18T12:18:25Z,src/main/java/tr/gov/uhdgm/ddys/taskassignment/controller/AdHocTaskController.java,56,6410298120,4928345502,Merge sırasıyla karşılanıyor: ddys-application #656 bu PR'dan önce deploy edilir. #656'da bu servisin Feign client'ı `BpmnEnvelopeCompatFeignConfig` ile hem zarflı hem düz yanıtı okuyor ve `getData()` çağrıları kaldırıldı.,https://github.com/piaddys/ddys-task-assignment/pull/86#discussion_r4977270214,author_reply
+ddys-task-assignment,86,86,bot_comment,4977287100,sonarqubecloud[bot],Bot,2026-12-18T12:20:06Z,src/main/java/tr/gov/uhdgm/ddys/taskassignment/controller/TaskAssignmentLifecycleController.java,57,6410319565,4928345287,Kontrol ettim: `ddys-bpmn-engine` ana dalındaki kaynakta `dati-declaration.bpmn:127` hâlâ `data.lastAssignee` ve `data.lastAssigneeName` kullanıyor. `ResponseFieldExtractor.java:74-76` ise belirtilen yolu yalnızca doğrudan anahtar veya mevcut iç içe alan olarak okuyor; `data` yoksa kökten `lastAssignee` alanına geri dönüş görünmüyor. Bu nedenle #356’daki uyumluluk değişikliğini veya deploy sırasını mevcut ana dal kodundan doğrulayamıyorum; finding mevcut kaynakta hâlâ geçerli.,https://github.com/piaddys/ddys-task-assignment/pull/86#discussion_r4977287100,bot
+ddys-task-assignment,86,86,bot_comment,4977287107,sonarqubecloud[bot],Bot,2026-12-18T12:20:06Z,src/main/java/tr/gov/uhdgm/ddys/taskassignment/controller/AdHocTaskController.java,56,6410319570,4928345502,"Kontrol ettim: `ddys-application` ana dalındaki `TaskAssignmentClient.java:96,106,128` ad-hoc oluşturma/kapatma ve release metotlarında hâlâ `BpmnResponse` döndürüyor; SLA-stamp metodu da aynı şekilde sarılı yanıt tanımlıyor. `TaskAssignmentServiceImpl` içindeki `unwrap` hâlâ `response.getData()` çağırıyor. İddia edilen `BpmnEnvelopeCompatFeignConfig` ve DTO’lara doğrudan geçiş bu ana dal kaynaklarında görünmüyor; bu yüzden #656’daki değişikliklerin merge ve deploy sırasını doğrulayamıyorum. Finding mevcut kaynakta hâlâ geçerli.",https://github.com/piaddys/ddys-task-assignment/pull/86#discussion_r4977287107,bot
+ddys-task-assignment,86,86,bot_comment,7907203890,sonarqubecloud[bot],Bot,2026-12-21T09:11:16Z,,,,,"<details>
+<summary><b>Code Review</b> <kbd>✅ Approved</kbd> <kbd>🔴 High risk</kbd> <kbd>4 closed / 4 findings</kbd></summary>
+
+Removing the envelope from seven internal endpoint responses is a breaking contract change that could disrupt consumers deployed before compatible clients.
+
+Removes the `BpmnResponse` envelope from task-assignment endpoints and updates notification response handling to accept both formats. The previously identified client and documentation mismatches have been resolved; no open issues remain.
+
+<details>
+<summary><kbd>✅ 4 closed</kbd></summary>
+
+<details>
+<summary>✅ <b>Cross-Repo:</b> bpmn-engine still reads data.lastAssignee from last-assignee endpoint</summary>
+
+> <kbd>📄 src/main/java/tr/gov/uhdgm/ddys/taskassignment/controller/TaskAssignmentLifecycleController.java:52-57</kbd>
+> **Fix here and in [`piaddys/ddys-bpmn-engine`](https://github.com/piaddys/ddys-bpmn-engine)**
+>
+> **Breaks in:** [`piaddys/ddys-bpmn-engine`](https://github.com/piaddys/ddys-bpmn-engine) - [`src/main/resources/processes/dati-declaration.bpmn`](https://github.com/piaddys/ddys-bpmn-engine/blob/HEAD/src/main/resources/processes/dati-declaration.bpmn) - `ST_FetchLastSupervisor`
+>
+> `findLastAssignee` now returns `LastAssigneeResponse` at the JSON root instead of under `data`. On the default branch of **piaddys/ddys-bpmn-engine**, the `ST_FetchLastSupervisor` service task in `src/main/resources/processes/dati-declaration.bpmn` still extracts `data.lastAssignee` and `data.lastAssigneeName` through `ResponseFieldExtractor`. After this PR deploys, both values come back empty. The next user task then cannot restore the prior supervisor and falls back to its candidate groups. Nothing fails visibly when this happens.
+>
+> The PR description says to merge only after ddys-bpmn-engine [#356](https://github.com/piaddys/ddys-bpmn-engine/pull/356), so the break is intended. It still depends on #356 actually changing these extraction paths, and on #356 being deployed before this service.
+>
+> **Here:** Hold this PR until piaddys/ddys-bpmn-engine#356 is merged and deployed, and confirm that #356 covers `ST_FetchLastSupervisor` in dati-declaration.bpmn. If that ordering can't be guaranteed, keep the envelope on this endpoint for one release.
+>
+> **There:** In `dati-declaration.bpmn` `ST_FetchLastSupervisor` (and any other process reading this endpoint), extract `lastAssignee` and `lastAssigneeName` from the root rather than from `data.*`. Ship that in #356.
+
+</details>
+
+<details>
+<summary>✅ <b>Cross-Repo:</b> ddys-application TaskAssignmentClient still unwraps BpmnResponse.data</summary>
+
+> <kbd>📄 src/main/java/tr/gov/uhdgm/ddys/taskassignment/controller/AdHocTaskController.java:54-56</kbd> <kbd>📄 src/main/java/tr/gov/uhdgm/ddys/taskassignment/controller/AdHocTaskController.java:69-71</kbd> <kbd>📄 src/main/java/tr/gov/uhdgm/ddys/taskassignment/controller/AdHocTaskController.java:85-87</kbd>
+> **Fix here and in [`piaddys/ddys-application`](https://github.com/piaddys/ddys-application)**
+>
+> **Breaks in:** [`piaddys/ddys-application`](https://github.com/piaddys/ddys-application) - [`src/main/java/tr/gov/uhdgm/ddys/application/client/TaskAssignmentClient.java`](https://github.com/piaddys/ddys-application/blob/HEAD/src/main/java/tr/gov/uhdgm/ddys/application/client/TaskAssignmentClient.java) - `createAdHocTasks`
+>
+> The ad-hoc create/close endpoints, plus the release and SLA-stamp endpoints, now return plain bodies. On the default branch of **piaddys/ddys-application**, `TaskAssignmentClient` (`createAdHocTasks` and the close, release and SLA-stamp methods) still declares `BpmnResponse<...>` return types. `TaskAssignmentServiceImpl.unwrap` still reads `.data`. Once this deploys, the plain batch body never fills `data`. Participant-task operations then report empty or zero results even though the assignments were created or closed.
+>
+> The PR description says to merge only after ddys-application [#656](https://github.com/piaddys/ddys-application/pull/656), so the change is intended. That PR must update every one of these client methods, and it must be deployed first.
+>
+> **Here:** Hold this PR until piaddys/ddys-application#656 is merged and deployed. Confirm that #656 changes the ad-hoc, release and SLA-stamp client methods, not just some of them.
+>
+> **There:** In `TaskAssignmentClient`, change `createAdHocTasks`, the close method, release and SLA-stamp to return the plain DTOs (e.g. `AdHocTaskBatchResponse`, `Boolean`). Drop the `.data` read in `TaskAssignmentServiceImpl.unwrap`.
+>
+> In piaddys/ddys-application - `src/main/java/tr/gov/uhdgm/ddys/application/client/TaskAssignmentClient.java`:
+>
+> ````
+> @PostMapping(""/api/internal/v1/task-assignments/ad-hoc"")
+> AdHocTaskBatchResponse createAdHocTasks(@RequestBody AdHocTaskCreateRequest request);
+> ````
+
+</details>
+
+<details>
+<summary>✅ <b>Quality:</b> Endpoint docs, README and Postman still describe the BpmnResponse envelope</summary>
+
+> <kbd>📄 src/main/java/tr/gov/uhdgm/ddys/taskassignment/controller/TaskAssignmentLifecycleController.java:42-56</kbd>
+> This PR takes the `{code, message, data}` envelope off the internal endpoints. The docs still describe the old shape in several places:
+> - `docs/task-assignment-endpoints.md` keeps a `BpmnResponse<T>` envelope section stating that `/api/internal/v1/...` endpoints use it.
+> - The same file lists `Response: BpmnResponse<TaskAssignmentEventResponse>` and `BpmnResponse<LastAssigneeResponse>`, with example JSON wrapped in `code`/`message`/`data`.
+> - `README.md` says the internal endpoint returns `BpmnResponse<TaskAssignmentEventResponse>`.
+> - `docs/task-assignment.postman_collection.json` refers to `data.lastAssignee` and `BpmnResponse<...>`.
+>
+> Anyone integrating against these docs will expect the old wrapped payload. Update them to show the plain bodies.
+
+</details>
+
+<details>
+<summary>✅ <b>Quality:</b> last-assignee ApiResponse says empty body, but an object is returned</summary>
+
+> <kbd>📄 src/main/java/tr/gov/uhdgm/ddys/taskassignment/controller/TaskAssignmentLifecycleController.java:50</kbd>
+> The new `@ApiResponse` text on `findLastAssignee` says ""empty body when none"". When there is no matching history, `TaskAssignmentHistoryService#findLastAssignee` returns an instance whose fields are all null. The test `findLastAssignee_given_noHistory_then_return200WithEmptyAssignee` asserts exactly that. So the actual body is `{""lastAssignee"":null,""lastAssigneeName"":null}`, not an empty body. Reword the OpenAPI description so clients don't treat a missing body as the no-history case.
+
+</details>
+
+</details>
+
+</details>
+
+<details>
+<summary><b>Verification</b> <kbd>Repos 2 inspected · PRs 1 inspected</kbd></summary>
+
+<details>
+<summary><b>Broader impact</b> <kbd>Repos 2 inspected</kbd> <kbd>PRs 1 inspected</kbd></summary>
+
+<details>
+<summary><b>Cross-repo</b> <kbd>2 repositories inspected</kbd> <kbd>0 open impacts</kbd></summary>
+
+<dl>
+<dd>
+
+[piaddys/ddys-bpmn-engine](https://github.com/piaddys/ddys-bpmn-engine) <kbd>Inspected</kbd>  
+[piaddys/ddys-application](https://github.com/piaddys/ddys-application) <kbd>Inspected</kbd>
+
+</dd>
+</dl>
+
+
+
+</details>
+
+<details>
+<summary><b>Cross-PR</b> <kbd>1 PR inspected</kbd> <kbd>0 open impacts</kbd></summary>
+
+<dl>
+<dd>
+
+PR 656: DDYS-11674 refactor: return plain ResponseEntity bodies instead of the BPMN envelope <kbd>Inspected</kbd>
+
+</dd>
+</dl>
+
+
+
+</details>
+
+</details>
+
+</details>
+
+<sub>Introducing Sonar's Review Agent. <a href=""https://community.sonarsource.com/t/now-available-in-beta-agentic-code-reviews-on-github-pull-requests/192393"">Learn more here</a>.</sub>",https://github.com/piaddys/ddys-task-assignment/pull/86#issuecomment-7907203890,bot
+ddys-task-assignment,86,86,inline_comment,4999041252,kerimalt-pia,User,2026-12-21T09:12:26Z,src/main/java/tr/gov/uhdgm/ddys/taskassignment/controller/TaskAssignmentLifecycleController.java,56,6437503513,4928344885,"Düzeltildi (9419761): `docs/task-assignment-endpoints.md`, README ve Postman koleksiyonu artık zarfsız gövdeleri gösteriyor; zarf bölümü kaldırıldı.",https://github.com/piaddys/ddys-task-assignment/pull/86#discussion_r4999041252,author_reply
+ddys-task-assignment,86,86,inline_comment,4999041566,kerimalt-pia,User,2026-12-21T09:12:28Z,src/main/java/tr/gov/uhdgm/ddys/taskassignment/controller/TaskAssignmentLifecycleController.java,,6437503919,4928345103,"Düzeltildi (9419761): açıklama ""Last assignee resolved (null fields when none)"" olarak değiştirildi.",https://github.com/piaddys/ddys-task-assignment/pull/86#discussion_r4999041566,author_reply
+ddys-task-assignment,86,86,bot_comment,4999052999,sonarqubecloud[bot],Bot,2026-12-21T09:13:40Z,src/main/java/tr/gov/uhdgm/ddys/taskassignment/controller/TaskAssignmentLifecycleController.java,,6437518637,4928345103,"Bu bulgu çözülmüş olarak kayıtlı. Belirttiğiniz üzere `findLastAssignee` açıklaması, eşleşme yokken gövdede null alanlar döndüğünü belirtiyor.",https://github.com/piaddys/ddys-task-assignment/pull/86#discussion_r4999052999,bot
+ddys-task-assignment,86,86,bot_comment,4999053002,sonarqubecloud[bot],Bot,2026-12-21T09:13:40Z,src/main/java/tr/gov/uhdgm/ddys/taskassignment/controller/TaskAssignmentLifecycleController.java,56,6437518647,4928344885,"Bu bulgu çözülmüş olarak kayıtlı. Belirttiğiniz üzere README, endpoint dokümantasyonu ve Postman koleksiyonu artık zarfsız yanıt gövdelerini gösteriyor.",https://github.com/piaddys/ddys-task-assignment/pull/86#discussion_r4999053002,bot
+ddys-task-assignment,86,86,bot_comment,7907631730,sonarqubecloud[bot],Bot,2026-12-21T09:28:03Z,,,,,"## [![Quality Gate Passed](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/checks/QualityGateBadge/qg-passed-20px.png 'Quality Gate Passed')](https://sonarcloud.io/dashboard?id=piaddys_ddys-task-assignment&pullRequest=86) **Quality Gate passed**  
+Issues  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 New issues](https://sonarcloud.io/project/issues?id=piaddys_ddys-task-assignment&pullRequest=86&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/accepted-16px.png '') [0 Accepted issues](https://sonarcloud.io/project/issues?id=piaddys_ddys-task-assignment&pullRequest=86&issueStatuses=ACCEPTED)
+
+Measures  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 Security Hotspots](https://sonarcloud.io/project/security_hotspots?id=piaddys_ddys-task-assignment&pullRequest=86&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [94.5% Coverage on New Code](https://sonarcloud.io/component_measures?id=piaddys_ddys-task-assignment&pullRequest=86&metric=new_coverage&view=list)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Duplication on New Code](https://sonarcloud.io/component_measures?id=piaddys_ddys-task-assignment&pullRequest=86&metric=new_duplicated_lines_density&view=list)  
+  
+<!-- sqra-placement-anchor -->
+[See analysis details on SonarQube Cloud](https://sonarcloud.io/dashboard?id=piaddys_ddys-task-assignment&pullRequest=86)
+
+",https://github.com/piaddys/ddys-task-assignment/pull/86#issuecomment-7907631730,bot

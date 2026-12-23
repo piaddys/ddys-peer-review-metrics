@@ -1,0 +1,1310 @@
+repo,number,counted_on,kind,id,user,user_type,created_at,path,line,pull_request_review_id,in_reply_to_id,body,url,excluded_reason
+ddys-portal,725,726,bot_comment,6911772054,sonarqubecloud[bot],Bot,2026-11-16T08:50:36Z,,,,,"## [![Quality Gate Passed](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/checks/QualityGateBadge/qg-passed-20px.png 'Quality Gate Passed')](https://sonarcloud.io/dashboard?id=piaddys_ddys-portal&pullRequest=725) **Quality Gate passed**  
+Issues  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 New issues](https://sonarcloud.io/project/issues?id=piaddys_ddys-portal&pullRequest=725&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/accepted-16px.png '') [0 Accepted issues](https://sonarcloud.io/project/issues?id=piaddys_ddys-portal&pullRequest=725&issueStatuses=ACCEPTED)
+
+Measures  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 Security Hotspots](https://sonarcloud.io/project/security_hotspots?id=piaddys_ddys-portal&pullRequest=725&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [100.0% Coverage on New Code](https://sonarcloud.io/component_measures?id=piaddys_ddys-portal&pullRequest=725&metric=new_coverage&view=list)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Duplication on New Code](https://sonarcloud.io/component_measures?id=piaddys_ddys-portal&pullRequest=725&metric=new_duplicated_lines_density&view=list)  
+  
+<!-- sqra-placement-anchor -->
+[See analysis details on SonarQube Cloud](https://sonarcloud.io/dashboard?id=piaddys_ddys-portal&pullRequest=725)
+
+",https://github.com/piaddys/ddys-portal/pull/725#issuecomment-6911772054,bot
+ddys-portal,726,726,bot_comment,6911722224,sonarqubecloud[bot],Bot,2026-11-16T08:48:07Z,,,,,"## [![Quality Gate Passed](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/checks/QualityGateBadge/qg-passed-20px.png 'Quality Gate Passed')](https://sonarcloud.io/dashboard?id=piaddys_ddys-portal&pullRequest=726) **Quality Gate passed**  
+Issues  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 New issues](https://sonarcloud.io/project/issues?id=piaddys_ddys-portal&pullRequest=726&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/accepted-16px.png '') [0 Accepted issues](https://sonarcloud.io/project/issues?id=piaddys_ddys-portal&pullRequest=726&issueStatuses=ACCEPTED)
+
+Measures  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 Security Hotspots](https://sonarcloud.io/project/security_hotspots?id=piaddys_ddys-portal&pullRequest=726&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [100.0% Coverage on New Code](https://sonarcloud.io/component_measures?id=piaddys_ddys-portal&pullRequest=726&metric=new_coverage&view=list)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Duplication on New Code](https://sonarcloud.io/component_measures?id=piaddys_ddys-portal&pullRequest=726&metric=new_duplicated_lines_density&view=list)  
+  
+<!-- sqra-placement-anchor -->
+[See analysis details on SonarQube Cloud](https://sonarcloud.io/dashboard?id=piaddys_ddys-portal&pullRequest=726)
+
+",https://github.com/piaddys/ddys-portal/pull/726#issuecomment-6911722224,bot
+ddys-portal,727,728,bot_comment,6922310038,sonarqubecloud[bot],Bot,2026-11-16T16:27:18Z,,,,,"## [![Quality Gate Passed](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/checks/QualityGateBadge/qg-passed-20px.png 'Quality Gate Passed')](https://sonarcloud.io/dashboard?id=piaddys_ddys-portal&pullRequest=727) **Quality Gate passed**  
+Issues  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 New issues](https://sonarcloud.io/project/issues?id=piaddys_ddys-portal&pullRequest=727&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/accepted-16px.png '') [0 Accepted issues](https://sonarcloud.io/project/issues?id=piaddys_ddys-portal&pullRequest=727&issueStatuses=ACCEPTED)
+
+Measures  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 Security Hotspots](https://sonarcloud.io/project/security_hotspots?id=piaddys_ddys-portal&pullRequest=727&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [100.0% Coverage on New Code](https://sonarcloud.io/component_measures?id=piaddys_ddys-portal&pullRequest=727&metric=new_coverage&view=list)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Duplication on New Code](https://sonarcloud.io/component_measures?id=piaddys_ddys-portal&pullRequest=727&metric=new_duplicated_lines_density&view=list)  
+  
+<!-- sqra-placement-anchor -->
+[See analysis details on SonarQube Cloud](https://sonarcloud.io/dashboard?id=piaddys_ddys-portal&pullRequest=727)
+
+",https://github.com/piaddys/ddys-portal/pull/727#issuecomment-6922310038,bot
+ddys-portal,728,728,bot_comment,6921889976,sonarqubecloud[bot],Bot,2026-11-16T16:10:57Z,,,,,"## [![Quality Gate Passed](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/checks/QualityGateBadge/qg-passed-20px.png 'Quality Gate Passed')](https://sonarcloud.io/dashboard?id=piaddys_ddys-portal&pullRequest=728) **Quality Gate passed**  
+Issues  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 New issues](https://sonarcloud.io/project/issues?id=piaddys_ddys-portal&pullRequest=728&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/accepted-16px.png '') [0 Accepted issues](https://sonarcloud.io/project/issues?id=piaddys_ddys-portal&pullRequest=728&issueStatuses=ACCEPTED)
+
+Measures  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 Security Hotspots](https://sonarcloud.io/project/security_hotspots?id=piaddys_ddys-portal&pullRequest=728&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [100.0% Coverage on New Code](https://sonarcloud.io/component_measures?id=piaddys_ddys-portal&pullRequest=728&metric=new_coverage&view=list)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Duplication on New Code](https://sonarcloud.io/component_measures?id=piaddys_ddys-portal&pullRequest=728&metric=new_duplicated_lines_density&view=list)  
+  
+<!-- sqra-placement-anchor -->
+[See analysis details on SonarQube Cloud](https://sonarcloud.io/dashboard?id=piaddys_ddys-portal&pullRequest=728)
+
+",https://github.com/piaddys/ddys-portal/pull/728#issuecomment-6921889976,bot
+ddys-portal,729,729,bot_comment,6946699651,sonarqubecloud[bot],Bot,2026-11-17T11:25:57Z,,,,,"## [![Quality Gate Passed](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/checks/QualityGateBadge/qg-passed-20px.png 'Quality Gate Passed')](https://sonarcloud.io/dashboard?id=piaddys_ddys-portal&pullRequest=729) **Quality Gate passed**  
+Issues  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 New issues](https://sonarcloud.io/project/issues?id=piaddys_ddys-portal&pullRequest=729&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/accepted-16px.png '') [0 Accepted issues](https://sonarcloud.io/project/issues?id=piaddys_ddys-portal&pullRequest=729&issueStatuses=ACCEPTED)
+
+Measures  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 Security Hotspots](https://sonarcloud.io/project/security_hotspots?id=piaddys_ddys-portal&pullRequest=729&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Coverage on New Code](https://sonarcloud.io/component_measures?id=piaddys_ddys-portal&pullRequest=729&metric=new_coverage&view=list)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Duplication on New Code](https://sonarcloud.io/component_measures?id=piaddys_ddys-portal&pullRequest=729&metric=new_duplicated_lines_density&view=list)  
+  
+<!-- sqra-placement-anchor -->
+[See analysis details on SonarQube Cloud](https://sonarcloud.io/dashboard?id=piaddys_ddys-portal&pullRequest=729)
+
+",https://github.com/piaddys/ddys-portal/pull/729#issuecomment-6946699651,bot
+ddys-portal,731,732,bot_comment,6974888583,sonarqubecloud[bot],Bot,2026-11-18T09:47:06Z,,,,,"## [![Quality Gate Passed](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/checks/QualityGateBadge/qg-passed-20px.png 'Quality Gate Passed')](https://sonarcloud.io/dashboard?id=piaddys_ddys-portal&pullRequest=731) **Quality Gate passed**  
+Issues  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 New issues](https://sonarcloud.io/project/issues?id=piaddys_ddys-portal&pullRequest=731&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/accepted-16px.png '') [0 Accepted issues](https://sonarcloud.io/project/issues?id=piaddys_ddys-portal&pullRequest=731&issueStatuses=ACCEPTED)
+
+Measures  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 Security Hotspots](https://sonarcloud.io/project/security_hotspots?id=piaddys_ddys-portal&pullRequest=731&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [100.0% Coverage on New Code](https://sonarcloud.io/component_measures?id=piaddys_ddys-portal&pullRequest=731&metric=new_coverage&view=list)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Duplication on New Code](https://sonarcloud.io/component_measures?id=piaddys_ddys-portal&pullRequest=731&metric=new_duplicated_lines_density&view=list)  
+  
+<!-- sqra-placement-anchor -->
+[See analysis details on SonarQube Cloud](https://sonarcloud.io/dashboard?id=piaddys_ddys-portal&pullRequest=731)
+
+",https://github.com/piaddys/ddys-portal/pull/731#issuecomment-6974888583,bot
+ddys-portal,732,732,bot_comment,6974436727,sonarqubecloud[bot],Bot,2026-11-18T09:26:47Z,,,,,"## [![Quality Gate Passed](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/checks/QualityGateBadge/qg-passed-20px.png 'Quality Gate Passed')](https://sonarcloud.io/dashboard?id=piaddys_ddys-portal&pullRequest=732) **Quality Gate passed**  
+Issues  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 New issues](https://sonarcloud.io/project/issues?id=piaddys_ddys-portal&pullRequest=732&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/accepted-16px.png '') [0 Accepted issues](https://sonarcloud.io/project/issues?id=piaddys_ddys-portal&pullRequest=732&issueStatuses=ACCEPTED)
+
+Measures  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 Security Hotspots](https://sonarcloud.io/project/security_hotspots?id=piaddys_ddys-portal&pullRequest=732&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [100.0% Coverage on New Code](https://sonarcloud.io/component_measures?id=piaddys_ddys-portal&pullRequest=732&metric=new_coverage&view=list)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Duplication on New Code](https://sonarcloud.io/component_measures?id=piaddys_ddys-portal&pullRequest=732&metric=new_duplicated_lines_density&view=list)  
+  
+<!-- sqra-placement-anchor -->
+[See analysis details on SonarQube Cloud](https://sonarcloud.io/dashboard?id=piaddys_ddys-portal&pullRequest=732)
+
+",https://github.com/piaddys/ddys-portal/pull/732#issuecomment-6974436727,bot
+ddys-portal,734,734,bot_comment,6976325412,sonarqubecloud[bot],Bot,2026-11-18T10:49:45Z,,,,,"## [![Quality Gate Passed](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/checks/QualityGateBadge/qg-passed-20px.png 'Quality Gate Passed')](https://sonarcloud.io/dashboard?id=piaddys_ddys-portal&pullRequest=734) **Quality Gate passed**  
+Issues  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 New issues](https://sonarcloud.io/project/issues?id=piaddys_ddys-portal&pullRequest=734&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/accepted-16px.png '') [0 Accepted issues](https://sonarcloud.io/project/issues?id=piaddys_ddys-portal&pullRequest=734&issueStatuses=ACCEPTED)
+
+Measures  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 Security Hotspots](https://sonarcloud.io/project/security_hotspots?id=piaddys_ddys-portal&pullRequest=734&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Coverage on New Code](https://sonarcloud.io/component_measures?id=piaddys_ddys-portal&pullRequest=734&metric=new_coverage&view=list)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Duplication on New Code](https://sonarcloud.io/component_measures?id=piaddys_ddys-portal&pullRequest=734&metric=new_duplicated_lines_density&view=list)  
+  
+<!-- sqra-placement-anchor -->
+[See analysis details on SonarQube Cloud](https://sonarcloud.io/dashboard?id=piaddys_ddys-portal&pullRequest=734)
+
+",https://github.com/piaddys/ddys-portal/pull/734#issuecomment-6976325412,bot
+ddys-portal,735,735,changes_requested,5970752854,omerfbolat,User,2026-11-19T07:09:43Z,,,5970752854,,"### 1. 5 dosya kontrolü, sınırdan önce açılmış kayıtlarda firmanın formunu tamamen kilitliyor
+
+`src/features/safety-personnel/schema.ts:345-355`
+
+```ts
+const correctiveActionItemShape = {
+  ...correctiveActionItemBaseShape,
+  evidence: z
+    .array(evidenceSchema)
+    .refine(
+      (files) => countedEvidence(files) <= EKP_MAX_EVIDENCE_PER_NONCONFORMITY,
+      EKP_EVIDENCE_LIMIT_EXCEEDED,
+    ),
+};
+
+const correctiveActionItemDraftSchema = z.object(correctiveActionItemShape);
+```
+
+Sınır önceden 20'ydi, bu yüzden bir kalemde 6–20 kanıtı olan EKP kayıtları var olabilir. Bu kontrol her kalemde çalışıyor (kapatılmış kalemler dahil), hem taslakta hem gönderimde. Böyle tek bir kalem bütün formu durduruyor: firma ""Taslak Kaydet""e ya da ""Gönder""e bastığında ""En fazla 5 kanıt dosyası eklenebilir."" hatasını görüyor ve istek hiç gönderilmiyor. Hatayı düzeltmenin de yolu yok: gönderilmiş dosyalar `itemLocked` ile silinemiyor, kapatılmış kalem zaten salt okunur. Süreç bu adımda takılı kalıyor.
+
+Denetçi tarafında bu durumu zaten ele almışsınız (`schema.test.ts:544` → `'lets the inspector save a review of a record filed before the EKP limit'`). Backend'deki `EkpInspectionEvidenceLimitRule` da sınırın üstündeki eski kaydın olduğu gibi kalmasına izin veriyor, yalnızca büyümesini reddediyor. Firma tarafında artışı arayüz zaten engelliyor (`maxFiles=5`, 5'te dropzone kayboluyor ve sınır mesajı çıkıyor). Şemadaki kontrolü kaldıralım:
+
+`src/features/safety-personnel/schema.ts:345-358`
+
+```ts
+const correctiveActionItemDraftSchema = z.object(correctiveActionItemBaseShape);
+
+const correctiveActionItemSubmitSchema = z
+  .object(correctiveActionItemBaseShape)
+  .superRefine((item, ctx) => {
+```
+
+`src/features/safety-personnel/schema.ts:391-394`
+
+```ts
+export const ekpEvidenceReviewDraftSchema = ekpCorrectiveActionDraftSchema;
+```
+
+`schema.ts:28`, `:36`, `:51`: `EKP_EVIDENCE_LIMIT_EXCEEDED`, `EKP_MAX_EVIDENCE_PER_NONCONFORMITY` ve `countedEvidence` import'ları silinecek.
+
+`EkpCorrectiveActionItemCard.tsx:164-170`
+
+```tsx
+{fieldState.error ? (
+  <FieldErrorText className=""mb-4"">
+    {fieldState.error.message === EKP_EVIDENCE_LIMIT_EXCEEDED
+      ? evidenceLimitText
+      : t('error.evidenceRequired')}
+  </FieldErrorText>
+) : null}
+```
+
+```tsx
+{fieldState.error ? (
+  <FieldErrorText className=""mb-4"">{t('error.evidenceRequired')}</FieldErrorText>
+) : null}
+```
+
+`EkpCorrectiveActionItemCard.tsx:24`: `EKP_EVIDENCE_LIMIT_EXCEEDED` import'u silinecek. `evidenceLimitText` ise kalıyor, `limitReachedMessage`'a verilmeye devam ediyor.
+
+Artık kullanılmayanlar silinecek:
+- `constants.ts:170`: `EKP_EVIDENCE_LIMIT_EXCEEDED`
+- `lib/corrective-evidence.ts:8-10`: `countedEvidence`
+- `lib/corrective-evidence.test.ts:32-42`: `describe('countedEvidence')`
+
+**Testler**
+
+`schema.test.ts:531-542`: `'refuses evidence above the EKP limit on submit and on a draft save'` testi beklentisi tersine dönmüş haliyle değişecek:
+
+```ts
+it('lets a record filed before the EKP limit be saved and submitted as it is', () => {
+  const values = {
+    effectiveDeadline: '2026-10-24',
+    items: [
+      item({ evidence: evidenceFiles(EKP_MAX_EVIDENCE_PER_NONCONFORMITY + 1) }),
+      item({
+        code: 'UY-2026-02',
+        status: 'CLOSED',
+        evidence: evidenceFiles(EKP_MAX_EVIDENCE_PER_NONCONFORMITY + 1),
+      }),
+    ],
+  };
+  expect(ekpCorrectiveActionDraftSchema.safeParse(values).success).toBe(true);
+  expect(ekpCorrectiveActionSubmitSchema.safeParse(values).success).toBe(true);
+});
+```
+
+- `schema.test.ts:552-565`: `'does not count an infected file that is about to be replaced'` artık bir şey doğrulamıyor; silinsin. `EKP_EVIDENCE_LIMIT_EXCEEDED` ve `SCAN_STATUS` import'ları da boşa kalıyor.
+- `EkpCorrectiveActionItemCard.test.tsx:301-336`: `'names the EKP evidence limit when the form refuses too many files'` silinsin. Arayüzdeki sınır davranışını `:231` ve `:245`'teki testler zaten karşılıyor.",https://github.com/piaddys/ddys-portal/pull/735#pullrequestreview-5970752854,
+ddys-portal,735,735,bot_comment,7003792677,sonarqubecloud[bot],Bot,2026-11-19T08:24:37Z,,,,,"## [![Quality Gate Passed](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/checks/QualityGateBadge/qg-passed-20px.png 'Quality Gate Passed')](https://sonarcloud.io/dashboard?id=piaddys_ddys-portal&pullRequest=735) **Quality Gate passed**  
+Issues  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 New issues](https://sonarcloud.io/project/issues?id=piaddys_ddys-portal&pullRequest=735&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/accepted-16px.png '') [0 Accepted issues](https://sonarcloud.io/project/issues?id=piaddys_ddys-portal&pullRequest=735&issueStatuses=ACCEPTED)
+
+Measures  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 Security Hotspots](https://sonarcloud.io/project/security_hotspots?id=piaddys_ddys-portal&pullRequest=735&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [96.2% Coverage on New Code](https://sonarcloud.io/component_measures?id=piaddys_ddys-portal&pullRequest=735&metric=new_coverage&view=list)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Duplication on New Code](https://sonarcloud.io/component_measures?id=piaddys_ddys-portal&pullRequest=735&metric=new_duplicated_lines_density&view=list)  
+  
+<!-- sqra-placement-anchor -->
+[See analysis details on SonarQube Cloud](https://sonarcloud.io/dashboard?id=piaddys_ddys-portal&pullRequest=735)
+
+",https://github.com/piaddys/ddys-portal/pull/735#issuecomment-7003792677,bot
+ddys-portal,736,737,bot_comment,6983690138,sonarqubecloud[bot],Bot,2026-11-18T15:51:19Z,,,,,"## [![Quality Gate Passed](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/checks/QualityGateBadge/qg-passed-20px.png 'Quality Gate Passed')](https://sonarcloud.io/dashboard?id=piaddys_ddys-portal&pullRequest=736) **Quality Gate passed**  
+Issues  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 New issues](https://sonarcloud.io/project/issues?id=piaddys_ddys-portal&pullRequest=736&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/accepted-16px.png '') [0 Accepted issues](https://sonarcloud.io/project/issues?id=piaddys_ddys-portal&pullRequest=736&issueStatuses=ACCEPTED)
+
+Measures  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 Security Hotspots](https://sonarcloud.io/project/security_hotspots?id=piaddys_ddys-portal&pullRequest=736&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [100.0% Coverage on New Code](https://sonarcloud.io/component_measures?id=piaddys_ddys-portal&pullRequest=736&metric=new_coverage&view=list)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Duplication on New Code](https://sonarcloud.io/component_measures?id=piaddys_ddys-portal&pullRequest=736&metric=new_duplicated_lines_density&view=list)  
+  
+<!-- sqra-placement-anchor -->
+[See analysis details on SonarQube Cloud](https://sonarcloud.io/dashboard?id=piaddys_ddys-portal&pullRequest=736)
+
+",https://github.com/piaddys/ddys-portal/pull/736#issuecomment-6983690138,bot
+ddys-portal,737,737,bot_comment,6983614336,sonarqubecloud[bot],Bot,2026-11-18T15:48:26Z,,,,,"## [![Quality Gate Passed](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/checks/QualityGateBadge/qg-passed-20px.png 'Quality Gate Passed')](https://sonarcloud.io/dashboard?id=piaddys_ddys-portal&pullRequest=737) **Quality Gate passed**  
+Issues  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 New issues](https://sonarcloud.io/project/issues?id=piaddys_ddys-portal&pullRequest=737&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/accepted-16px.png '') [0 Accepted issues](https://sonarcloud.io/project/issues?id=piaddys_ddys-portal&pullRequest=737&issueStatuses=ACCEPTED)
+
+Measures  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 Security Hotspots](https://sonarcloud.io/project/security_hotspots?id=piaddys_ddys-portal&pullRequest=737&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [100.0% Coverage on New Code](https://sonarcloud.io/component_measures?id=piaddys_ddys-portal&pullRequest=737&metric=new_coverage&view=list)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Duplication on New Code](https://sonarcloud.io/component_measures?id=piaddys_ddys-portal&pullRequest=737&metric=new_duplicated_lines_density&view=list)  
+  
+<!-- sqra-placement-anchor -->
+[See analysis details on SonarQube Cloud](https://sonarcloud.io/dashboard?id=piaddys_ddys-portal&pullRequest=737)
+
+",https://github.com/piaddys/ddys-portal/pull/737#issuecomment-6983614336,bot
+ddys-portal,738,739,inline_comment,4630140595,yavuzyalcinpia,User,2026-11-19T14:28:54Z,src/features/company-management/components/CompanyDetailScreen/CompanyDetailScreen.tsx,,5976896372,,"Ana yetkili sorgusu hata ile biterse isLoading false olduğu için Düzenle butonu açılıyor. Bu durumda currentMainUser boş geliyor: pencere “Firmanın tanımlı bir ana yetkilisi yok” diyor ve mevcut ana yetkili seçenekler arasında kalıyor. O kişi seçilirse backend hata vermiyor (hiçbir şey yazmadan oturumlarını kapatıyor) ve ekranda “Ana yetkili değiştirildi.” bildirimi çıkıyor.
+Öneri: disabled={!hasPersons || !mainUserQuery.isSuccess}",https://github.com/piaddys/ddys-portal/pull/738#discussion_r4630140595,
+ddys-portal,738,739,changes_requested,5976896372,yavuzyalcinpia,User,2026-11-19T14:29:18Z,,,5976896372,,,https://github.com/piaddys/ddys-portal/pull/738#pullrequestreview-5976896372,
+ddys-portal,738,739,bot_comment,7014794472,sonarqubecloud[bot],Bot,2026-11-19T16:12:22Z,,,,,"## [![Quality Gate Passed](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/checks/QualityGateBadge/qg-passed-20px.png 'Quality Gate Passed')](https://sonarcloud.io/dashboard?id=piaddys_ddys-portal&pullRequest=738) **Quality Gate passed**  
+Issues  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 New issues](https://sonarcloud.io/project/issues?id=piaddys_ddys-portal&pullRequest=738&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/accepted-16px.png '') [0 Accepted issues](https://sonarcloud.io/project/issues?id=piaddys_ddys-portal&pullRequest=738&issueStatuses=ACCEPTED)
+
+Measures  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 Security Hotspots](https://sonarcloud.io/project/security_hotspots?id=piaddys_ddys-portal&pullRequest=738&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [100.0% Coverage on New Code](https://sonarcloud.io/component_measures?id=piaddys_ddys-portal&pullRequest=738&metric=new_coverage&view=list)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Duplication on New Code](https://sonarcloud.io/component_measures?id=piaddys_ddys-portal&pullRequest=738&metric=new_duplicated_lines_density&view=list)  
+  
+<!-- sqra-placement-anchor -->
+[See analysis details on SonarQube Cloud](https://sonarcloud.io/dashboard?id=piaddys_ddys-portal&pullRequest=738)
+
+",https://github.com/piaddys/ddys-portal/pull/738#issuecomment-7014794472,bot
+ddys-portal,739,739,inline_comment,4630156535,yavuzyalcinpia,User,2026-11-19T14:30:11Z,src/features/company-management/components/CompanyDetailScreen/CompanyDetailScreen.tsx,,5976916871,,"Ana yetkili sorgusu hata ile biterse isLoading false olduğu için Düzenle butonu açılıyor. Bu durumda currentMainUser boş geliyor: pencere “Firmanın tanımlı bir ana yetkilisi yok” diyor ve mevcut ana yetkili seçenekler arasında kalıyor. O kişi seçilirse backend hata vermiyor (hiçbir şey yazmadan oturumlarını kapatıyor) ve ekranda “Ana yetkili değiştirildi.” bildirimi çıkıyor.
+Öneri: disabled={!hasPersons || !mainUserQuery.isSuccess}",https://github.com/piaddys/ddys-portal/pull/739#discussion_r4630156535,
+ddys-portal,739,739,changes_requested,5976916871,yavuzyalcinpia,User,2026-11-19T14:30:23Z,,,5976916871,,,https://github.com/piaddys/ddys-portal/pull/739#pullrequestreview-5976916871,
+ddys-portal,739,739,bot_comment,7015329093,sonarqubecloud[bot],Bot,2026-11-19T16:32:08Z,,,,,"## [![Quality Gate Passed](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/checks/QualityGateBadge/qg-passed-20px.png 'Quality Gate Passed')](https://sonarcloud.io/dashboard?id=piaddys_ddys-portal&pullRequest=739) **Quality Gate passed**  
+Issues  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 New issues](https://sonarcloud.io/project/issues?id=piaddys_ddys-portal&pullRequest=739&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/accepted-16px.png '') [0 Accepted issues](https://sonarcloud.io/project/issues?id=piaddys_ddys-portal&pullRequest=739&issueStatuses=ACCEPTED)
+
+Measures  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 Security Hotspots](https://sonarcloud.io/project/security_hotspots?id=piaddys_ddys-portal&pullRequest=739&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [100.0% Coverage on New Code](https://sonarcloud.io/component_measures?id=piaddys_ddys-portal&pullRequest=739&metric=new_coverage&view=list)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Duplication on New Code](https://sonarcloud.io/component_measures?id=piaddys_ddys-portal&pullRequest=739&metric=new_duplicated_lines_density&view=list)  
+  
+<!-- sqra-placement-anchor -->
+[See analysis details on SonarQube Cloud](https://sonarcloud.io/dashboard?id=piaddys_ddys-portal&pullRequest=739)
+
+",https://github.com/piaddys/ddys-portal/pull/739#issuecomment-7015329093,bot
+ddys-portal,740,740,bot_comment,7014731545,sonarqubecloud[bot],Bot,2026-11-19T16:10:02Z,,,,,"## [![Quality Gate Passed](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/checks/QualityGateBadge/qg-passed-20px.png 'Quality Gate Passed')](https://sonarcloud.io/dashboard?id=piaddys_ddys-portal&pullRequest=740) **Quality Gate passed**  
+Issues  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 New issues](https://sonarcloud.io/project/issues?id=piaddys_ddys-portal&pullRequest=740&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/accepted-16px.png '') [0 Accepted issues](https://sonarcloud.io/project/issues?id=piaddys_ddys-portal&pullRequest=740&issueStatuses=ACCEPTED)
+
+Measures  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 Security Hotspots](https://sonarcloud.io/project/security_hotspots?id=piaddys_ddys-portal&pullRequest=740&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Coverage on New Code](https://sonarcloud.io/component_measures?id=piaddys_ddys-portal&pullRequest=740&metric=new_coverage&view=list)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Duplication on New Code](https://sonarcloud.io/component_measures?id=piaddys_ddys-portal&pullRequest=740&metric=new_duplicated_lines_density&view=list)  
+  
+<!-- sqra-placement-anchor -->
+[See analysis details on SonarQube Cloud](https://sonarcloud.io/dashboard?id=piaddys_ddys-portal&pullRequest=740)
+
+",https://github.com/piaddys/ddys-portal/pull/740#issuecomment-7014731545,bot
+ddys-portal,741,742,bot_comment,7036056780,sonarqubecloud[bot],Bot,2026-11-20T09:36:39Z,,,,,"## [![Quality Gate Passed](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/checks/QualityGateBadge/qg-passed-20px.png 'Quality Gate Passed')](https://sonarcloud.io/dashboard?id=piaddys_ddys-portal&pullRequest=741) **Quality Gate passed**  
+Issues  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 New issues](https://sonarcloud.io/project/issues?id=piaddys_ddys-portal&pullRequest=741&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/accepted-16px.png '') [0 Accepted issues](https://sonarcloud.io/project/issues?id=piaddys_ddys-portal&pullRequest=741&issueStatuses=ACCEPTED)
+
+Measures  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 Security Hotspots](https://sonarcloud.io/project/security_hotspots?id=piaddys_ddys-portal&pullRequest=741&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Coverage on New Code](https://sonarcloud.io/component_measures?id=piaddys_ddys-portal&pullRequest=741&metric=new_coverage&view=list)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Duplication on New Code](https://sonarcloud.io/component_measures?id=piaddys_ddys-portal&pullRequest=741&metric=new_duplicated_lines_density&view=list)  
+  
+<!-- sqra-placement-anchor -->
+[See analysis details on SonarQube Cloud](https://sonarcloud.io/dashboard?id=piaddys_ddys-portal&pullRequest=741)
+
+",https://github.com/piaddys/ddys-portal/pull/741#issuecomment-7036056780,bot
+ddys-portal,742,742,bot_comment,7033942173,sonarqubecloud[bot],Bot,2026-11-20T08:04:13Z,,,,,"## [![Quality Gate Passed](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/checks/QualityGateBadge/qg-passed-20px.png 'Quality Gate Passed')](https://sonarcloud.io/dashboard?id=piaddys_ddys-portal&pullRequest=742) **Quality Gate passed**  
+Issues  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 New issues](https://sonarcloud.io/project/issues?id=piaddys_ddys-portal&pullRequest=742&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/accepted-16px.png '') [0 Accepted issues](https://sonarcloud.io/project/issues?id=piaddys_ddys-portal&pullRequest=742&issueStatuses=ACCEPTED)
+
+Measures  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 Security Hotspots](https://sonarcloud.io/project/security_hotspots?id=piaddys_ddys-portal&pullRequest=742&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Coverage on New Code](https://sonarcloud.io/component_measures?id=piaddys_ddys-portal&pullRequest=742&metric=new_coverage&view=list)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Duplication on New Code](https://sonarcloud.io/component_measures?id=piaddys_ddys-portal&pullRequest=742&metric=new_duplicated_lines_density&view=list)  
+  
+<!-- sqra-placement-anchor -->
+[See analysis details on SonarQube Cloud](https://sonarcloud.io/dashboard?id=piaddys_ddys-portal&pullRequest=742)
+
+",https://github.com/piaddys/ddys-portal/pull/742#issuecomment-7033942173,bot
+ddys-application,587,588,inline_comment,4598792808,kerimalt-pia,User,2026-11-17T11:13:52Z,src/main/java/tr/gov/uhdgm/ddys/application/service/impl/EcmOrganizationFlagServiceImpl.java,,5937405026,,"**[Blocker]** INITIAL durumu canlı sayılmalı.
+
+ECM değişikliği yeni bir belge oluşturuyor (`EcmChangeLifecycleServiceImpl`: `createCertificate`). Bu belge aktivasyona kadar INITIAL'da kalıyor. Senaryo:
+
+1. Firmanın ECM değişiklik başvurusu sürüyor; yeni belge ddys-ecm'de INITIAL durumda.
+2. UHDGM asıl belgeyi iptal ediyor.
+3. `unflagFormerHolder` başka bir ACTIVE ya da SUSPENDED belge bulamıyor; `isECM` satırını siliyor ve `ECM_CERTIFICATE_HOLDER` yetkisini geri alıyor.
+4. Değişiklik aktive ediliyor. `EcmChangeStrategy.onActivate` → `activateIssuedCertificate` yalnızca durumu ACTIVE'e çekiyor; bayrağı ve yetkiyi geri yazmıyor.
+
+Sonuçta firmanın ACTIVE bir ECM belgesi oluyor ama ECM seçim listelerinde görünmüyor ve kullanıcılarının token'ında `ecm-certificate-holder` yok. ECM tarafında bunu sonradan düzelten bir reconcile da yok. EYS tarafı aynı durumu `HOLDER_RECONCILE_KEEPING_STATUSES` içindeki INITIAL ile koruyor.
+
+Öneri: `LIVE_CERTIFICATE_STATUSES` listesine INITIAL'ı eklemek. Alternatif olarak değişiklik aktivasyonunda bayrağı ve yetkiyi yeniden yazmak. Bu senaryo için bir test de eklenmeli.",https://github.com/piaddys/ddys-application/pull/587#discussion_r4598792808,
+ddys-application,587,588,inline_comment,4598792816,kerimalt-pia,User,2026-11-17T11:13:52Z,src/main/java/tr/gov/uhdgm/ddys/application/strategy/impl/EcmDeactivationStrategy.java,185,5937405026,,"**[Önemli]** Bu yolda bayrak kaldırma hatasının otomatik tekrar denemesi yok.
+
+İptal yazımı idempotent olmadığı için hatayı burada yutmak doğru; gerekçe anlaşılır. Ancak UHDGM yaptırımı ve sözleşme feshi onayı bu çağrıdan sonra doğrudan COMPLETED'a gidiyor. bpmn-engine #327'de `ST_ReleaseEcmHolderFlag` yalnızca `ST_SetStatusAsActive` ve `ST_SetStatusAsActiveFromInspection` çıkışlarına bağlanmış. ECM tarafında reconcile da yok.
+
+organization-service kısa bir süre erişilemezse ya da `ecmOrganizationUnflag` breaker'ı açıksa yalnızca bir WARN yazılıyor. Firma `isECM` ve yetkiyle kalıyor; yani DDYS-9781 bu yolda tekrar oluşuyor. Onarım, birinin logu görüp `release-holder-flag` ucunu elle çağırmasına bağlı kalıyor.
+
+Öneri: Buradaki best-effort çağrı kalabilir. Ek olarak yaptırım ve fesih onayının bitiş akışlarına da aynı `ST_ReleaseEcmHolderFlag` servis görevi bağlansın (bpmn-engine #327). Uç idempotent olduğu için iki kez çalışması sorun yaratmaz; hata durumunda da diğer yollardaki gibi ""Sistem Hatası"" adımından tekrar denenebilir.",https://github.com/piaddys/ddys-application/pull/587#discussion_r4598792816,
+ddys-application,587,588,changes_requested,5937405026,kerimalt-pia,User,2026-11-17T11:13:53Z,,,5937405026,,"Merge öncesi düzeltilmesi gereken bir blocker ve bir önemli bulgu var. İkisi de ilgili satırlarda ayrı yorum olarak duruyor:
+
+1. **[Blocker]** ECM değişikliğinin henüz aktive edilmemiş (INITIAL) yeni belgesi canlı sayılmıyor. Değişiklik aktive edildikten sonra firma ACTIVE belgeyle `isECM` ve yetki olmadan kalıyor.
+2. **[Önemli]** UHDGM yaptırımı ve sözleşme feshi onayında bayrak kaldırma hatası yutuluyor. Bu yolda otomatik bir tekrar deneme yok.",https://github.com/piaddys/ddys-application/pull/587#pullrequestreview-5937405026,
+ddys-application,587,588,inline_comment,4601644993,nazifsurucu,User,2026-11-17T15:21:12Z,src/main/java/tr/gov/uhdgm/ddys/application/service/impl/EcmOrganizationFlagServiceImpl.java,,5941237426,4598792808,"Haklısın. ddys-ecm, değişiklik onayında yeni belgeyi `INITIAL` + `CURRENT_OWNER` ile açıyor; aktivasyon da bayrağı yeniden basmıyor. Bu yüzden `INITIAL`'ı canlı belge kümesine ekledim: `ACTIVE`, `SUSPENDED`, `INITIAL`. EYS reconcile'ındaki `HOLDER_RECONCILE_KEEPING_STATUSES` (ACTIVE, INITIAL) ile aynı yaklaşım.
+
+Sahipsiz kalmış bir `INITIAL` belge de bayrağı tutar. Bunu bilerek kabul ettim, javadoc'ta yazıyor.
+
+- fix: c7fca5739 (develop: c11e40559)
+- test: 77566c84d (develop: 561b4462c)
+  - `EcmOrganizationFlagServiceImplTest.unflagFormerHolder_when_aPendingChangeHasIssuedItsReplacement_then_leaveTheFlag`: yeni belge `INITIAL` iken ne `isECM` ne de `ECM_CERTIFICATE_HOLDER` kaldırılıyor.
+  - Durum filtresi testi artık `ACTIVE`, `SUSPENDED`, `INITIAL` bekliyor.
+",https://github.com/piaddys/ddys-application/pull/587#discussion_r4601644993,author_reply
+ddys-application,587,588,inline_comment,4601645519,nazifsurucu,User,2026-11-17T15:21:14Z,src/main/java/tr/gov/uhdgm/ddys/application/strategy/impl/EcmDeactivationStrategy.java,185,5941238130,4598792816,"İkisini birlikte yaptım: Java'daki best-effort çağrı yerinde duruyor, iki onay da artık süreçte `ST_ReleaseEcmHolderFlag`'den geçiyor.
+
+- **application** (c7fca5739, develop: c11e40559): `onApproval` iptal edilen belgenin id'sini `ecmCertificateId` olarak damgalıyor. `/approve` yanıtı (`EcmDeactivationResponseDto`) bu alanı taşıyor.
+- **bpmn-engine:** https://github.com/piaddys/ddys-bpmn-engine/pull/337 (test) / https://github.com/piaddys/ddys-bpmn-engine/pull/338 (develop)
+  - İki onay görevinin results alanı `code,message,data.ecmCertificateId:certificateId` oldu.
+  - `Flow_uhdgmsanction_done` ve `Flow_certifiercancellation_done` artık COMPLETED yerine `ST_ReleaseEcmHolderFlag`'e gidiyor.
+  - Adım idempotent; hata olursa ""Sistem Hatası"" görevinden tekrar deneniyor.
+- **testler:**
+  - `EcmDeactivationStrategyTest.onApproval_when_theCertificateIsCancelled_then_stampItsIdForTheProcessReleaseStep`
+  - `EcmDeactivationStrategyTest.onApproval_when_theFlagReleaseFails_then_stillStampTheIdTheProcessRetriesWith`
+  - `EcmUhdgmSanctionEndToEndIT.approval_given_uhdgmCancellation_then_answerTheProcessWithTheCancelledCertificateId`
+  - bpmn'de `EcmDeactivationApprovalHolderFlagReleaseTest`: iki kol için; onay yanıtı gerçek `ResponseFieldExtractor` ile eşleniyor.
+
+**Deploy sırası:** önce application (#587/#588), sonra bpmn-engine (#337/#338). Aksi hâlde `certificateId` boş kalır ve adım ""Sistem Hatası""na düşer.
+",https://github.com/piaddys/ddys-application/pull/587#discussion_r4601645519,author_reply
+ddys-application,587,588,issue_comment,6952320702,nazifsurucu,User,2026-11-17T15:21:17Z,,,,,"Review'daki iki bulgu ele alındı; ayrıntılar ilgili thread'lerde:
+
+- **[Blocker] INITIAL yeni belge:** canlı kümeye eklendi. Bekleyen değişikliğin yeni belgesi `isECM`'i ve `ECM_CERTIFICATE_HOLDER`'ı tutuyor.
+- **[Önemli] onay kollarında tekrar denenebilir release:** onay yanıtı iptal edilen belgenin id'sini taşıyor. İki onay kolu bpmn'de `ST_ReleaseEcmHolderFlag`'den geçiyor: https://github.com/piaddys/ddys-bpmn-engine/pull/337 / https://github.com/piaddys/ddys-bpmn-engine/pull/338
+
+Commit'ler: c7fca5739, 77566c84d (develop: c11e40559, 561b4462c). Yerel `mvn verify` iki kolda yeşil: 14164 unit + 608 IT.
+
+Deploy sırası: application #587/#588 → bpmn-engine #337/#338.
+",https://github.com/piaddys/ddys-application/pull/587#issuecomment-6952320702,issue_comment
+ddys-application,587,588,bot_comment,6953272099,sonarqubecloud[bot],Bot,2026-11-17T15:56:33Z,,,,,"## [![Quality Gate Passed](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/checks/QualityGateBadge/qg-passed-20px.png 'Quality Gate Passed')](https://sonarcloud.io/dashboard?id=piaddys_ddys-application&pullRequest=587) **Quality Gate passed**  
+Issues  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 New issues](https://sonarcloud.io/project/issues?id=piaddys_ddys-application&pullRequest=587&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/accepted-16px.png '') [0 Accepted issues](https://sonarcloud.io/project/issues?id=piaddys_ddys-application&pullRequest=587&issueStatuses=ACCEPTED)
+
+Measures  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 Security Hotspots](https://sonarcloud.io/project/security_hotspots?id=piaddys_ddys-application&pullRequest=587&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [99.7% Coverage on New Code](https://sonarcloud.io/component_measures?id=piaddys_ddys-application&pullRequest=587&metric=new_coverage&view=list)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Duplication on New Code](https://sonarcloud.io/component_measures?id=piaddys_ddys-application&pullRequest=587&metric=new_duplicated_lines_density&view=list)  
+  
+<!-- sqra-placement-anchor -->
+[See analysis details on SonarQube Cloud](https://sonarcloud.io/dashboard?id=piaddys_ddys-application&pullRequest=587)
+
+",https://github.com/piaddys/ddys-application/pull/587#issuecomment-6953272099,bot
+ddys-application,588,588,bot_comment,6953737525,sonarqubecloud[bot],Bot,2026-11-17T16:14:10Z,,,,,"## [![Quality Gate Passed](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/checks/QualityGateBadge/qg-passed-20px.png 'Quality Gate Passed')](https://sonarcloud.io/dashboard?id=piaddys_ddys-application&pullRequest=588) **Quality Gate passed**  
+Issues  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 New issues](https://sonarcloud.io/project/issues?id=piaddys_ddys-application&pullRequest=588&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/accepted-16px.png '') [0 Accepted issues](https://sonarcloud.io/project/issues?id=piaddys_ddys-application&pullRequest=588&issueStatuses=ACCEPTED)
+
+Measures  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 Security Hotspots](https://sonarcloud.io/project/security_hotspots?id=piaddys_ddys-application&pullRequest=588&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [99.7% Coverage on New Code](https://sonarcloud.io/component_measures?id=piaddys_ddys-application&pullRequest=588&metric=new_coverage&view=list)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Duplication on New Code](https://sonarcloud.io/component_measures?id=piaddys_ddys-application&pullRequest=588&metric=new_duplicated_lines_density&view=list)  
+  
+<!-- sqra-placement-anchor -->
+[See analysis details on SonarQube Cloud](https://sonarcloud.io/dashboard?id=piaddys_ddys-application&pullRequest=588)
+
+",https://github.com/piaddys/ddys-application/pull/588#issuecomment-6953737525,bot
+ddys-application,595,596,inline_comment,4564655464,kerimalt-pia,User,2026-11-13T14:42:41Z,src/main/java/tr/gov/uhdgm/ddys/application/validation/rule/traindriverrenewal/TrainDriverRenewalReportRemainingValidityRule.java,,5892965074,,"🔴 **Blocker:** Lisans sahiplik kontrolü olmadan okunuyor. A, B'nin lisans id'siyle yenileme gönderirse `TrainDriverRenewalLicenceRule` `LICENCE_NOT_OWNED` ekliyor ama bu kural da çalışmaya devam ediyor ve B'nin `psychotechnicalValidUntil` değerini `PSYCHOTECHNICAL_REPORT_EXPIRED` ya da kalan gün mesajıyla A'ya gösteriyor. A'nın kendi raporu ise hiç değerlendirilmiyor.
+
+Öneri: lisansın sürücüsü başvuranla eşleşmiyorsa kapsamı `null` say ve atla. `TrainDriverRenewalLicenceRule.isOwner` mantığı ortak bir yere çıkarılabilir; lisansı tek yerden yüklemek aynı gönderimdeki ikinci `fetchLicenceById` çağrısını da ortadan kaldırır.",https://github.com/piaddys/ddys-application/pull/595#discussion_r4564655464,
+ddys-application,595,596,inline_comment,4564655481,kerimalt-pia,User,2026-11-13T14:42:41Z,src/main/java/tr/gov/uhdgm/ddys/application/validation/rule/traindriver/TrainDriverPsychotechnicalStandingRule.java,152,5892965074,,"🟠 Yenilemede süre adımı tamamen `TrainDriverRenewalReportRemainingValidityRule`'a bırakılıyor. O kural da profil kapsamı `null` olduğunda veya lisans yüklenemediğinde geçiyor. Özetteki `validUntil` geçmiş (ya da null) ve profilde `psychotechnicalValidUntil` null ise (ör. migrasyon kaydı) eskiden `PSYCHOTECHNICAL_REPORT_EXPIRED` ile reddedilen yenileme artık geçiyor.
+
+Öneri: profil kapsamı yoksa özetteki `validUntil`'a geri düşmek ya da bu dalı yalnız profil kapsamı mevcutken atlamak.",https://github.com/piaddys/ddys-application/pull/595#discussion_r4564655481,
+ddys-application,595,596,inline_comment,4564655488,kerimalt-pia,User,2026-11-13T14:42:41Z,src/main/java/tr/gov/uhdgm/ddys/application/validation/rule/traindriverrenewal/TrainDriverRenewalReportRemainingValidityRule.java,97,5892965074,,"🟡 Kalan gün sayımı için ""bugün"" Türkiye takvim günü olmalı (`TimeConstants.BUSINESS_ZONE`). UTC'de 00:00–03:00 arası kalan gün bir fazla çıkıyor ve eşik sınırındaki rapor geçebiliyor.",https://github.com/piaddys/ddys-application/pull/595#discussion_r4564655488,
+ddys-application,595,596,inline_comment,4564655495,kerimalt-pia,User,2026-11-13T14:42:41Z,src/main/java/tr/gov/uhdgm/ddys/application/validation/rule/traindriverrenewal/TrainDriverRenewalReportRemainingValidityRule.java,,5892965074,,🟡 Tarih mesajda ISO (`2026-12-13`) olarak görünüyor. Diğer tren makinisti mesajlarıyla tutarlı olması için `TrainDriverConstants`'taki `dd.MM.yyyy` formatter'ı kullanılabilir (satır 94'teki argüman için de geçerli).,https://github.com/piaddys/ddys-application/pull/595#discussion_r4564655495,
+ddys-application,595,596,changes_requested,5892965074,kerimalt-pia,User,2026-11-13T14:42:42Z,,,5892965074,,"Kalan geçerlilik eşiği ve config üzerinden kapatılabilmesi isabetli. Testler de sınır değerleri (tam eşik, 0 eşik, süresi dolmuş rapor) iyi kapsıyor. Birleşmeden önce bir blocker ve bir düzeltme var.
+
+**🔴 Blocker**
+- **Başka sürücünün psikoteknik verisi sızıyor.** `TrainDriverRenewalReportRemainingValidityRule` lisansı `certificateId` ile sahiplik kontrolü yapmadan yüklüyor. `TrainDriverRenewalLicenceRule` sahibi olmayan başvurana `LICENCE_NOT_OWNED` veriyor ama akışı durdurmuyor; iki kural da `BUSINESS_REMOTE` sırasında çalışıyor. Sonuç olarak aynı 422 içinde lisans sahibinin psikoteknik bitiş tarihi ve kalan gün sayısı başvurana gösteriliyor. Bu bilgi sağlık verisi (KVKK özel nitelikli veri).
+
+**🟠 Düzeltilmeli**
+- **Yenilemede süresi dolmuş psikoteknik reddi kaybolabiliyor.** StandingRule yenilemede süre adımını tamamen bu kurala bırakıyor. Bu kural ise profilde `psychotechnicalValidUntil` null olduğunda veya lisans yüklenemediğinde hiçbir şey yapmadan geçiyor. Özet süresi dolmuş derken profil kapsamı null/bayatsa eskiden verilen ret artık verilmiyor.
+
+**🟡 Detay**
+- ""Bugün"" UTC ile hesaplanıyor; Türkiye takvim günü için `TimeConstants.BUSINESS_ZONE` var. Kalan gün eşiğinde gece 00:00–03:00 arasında bir günlük kayma oluşuyor.
+- Mesajlardaki tarihler ISO (`yyyy-MM-dd`) yazılıyor; tren makinisti mesajları için `dd.MM.yyyy` formatter'ı tanımlı.
+- `fetchLicenceById` aynı gönderimde `TrainDriverRenewalLicenceRule` tarafından da çağrılıyor. Sahiplik düzeltmesi yapılırken lisansı tek yerden yükleyen ortak bir yardımcıya geçmek iki sorunu birlikte çözer.
+- Not (kapsam dışı olabilir): yaşa göre düzeltilmiş kapsam yalnız yenilemede kullanılıyor; ilk ehliyet başvurusu hâlâ özetteki `validUntil` ile değerlendiriliyor.",https://github.com/piaddys/ddys-application/pull/595#pullrequestreview-5892965074,
+ddys-application,595,596,inline_comment,4564855238,muhammetyetis,User,2026-11-13T14:59:40Z,src/main/java/tr/gov/uhdgm/ddys/application/validation/rule/traindriverrenewal/TrainDriverRenewalReportRemainingValidityRule.java,,5893254404,4564655464,"Haklısınız, düzeltildi (7871daa26). Sahiplik kontrolü `TrainDriverChecks.isLicenceOwner`'a taşındı ve `TrainDriverRenewalLicenceRule` ile ortak kullanılıyor. Kural lisans başvurana ait değilse psikoteknik kapsamını hiç okumuyor; ret `LICENCE_NOT_OWNED` ile veriliyor ve başka sürücünün tarihi mesaja girmiyor. Başka sürücünün lisansıyla hem ""yakında dolacak"" hem ""süresi dolmuş"" senaryosu için testler eklendi.",https://github.com/piaddys/ddys-application/pull/595#discussion_r4564855238,author_reply
+ddys-application,595,596,inline_comment,4564855794,muhammetyetis,User,2026-11-13T14:59:43Z,src/main/java/tr/gov/uhdgm/ddys/application/validation/rule/traindriver/TrainDriverPsychotechnicalStandingRule.java,152,5893255228,4564655481,"Lisans yüklenemezse `TrainDriverRenewalLicenceRule` başvuruyu zaten reddediyor, orada bir kayıp yok. `psychotechnicalValidUntil`, `DriverCoverRefresher` tarafından her rapor yazımında yeniden hesaplanıyor. Tutarlı veride null olması yeterli rapor olmadığı anlamına geliyor ve Standing kuralı bu durumu MISSING/NOT_SUFFICIENT ile zaten reddediyor. Açık yalnızca DDYS-9805 öncesi, backfill yapılmamış kayıtlarda oluşuyor; dev'deki bu kayıtlar test verisi. Bu yüzden ek bir fallback eklemedik.",https://github.com/piaddys/ddys-application/pull/595#discussion_r4564855794,author_reply
+ddys-application,595,596,inline_comment,4564856278,muhammetyetis,User,2026-11-13T14:59:45Z,src/main/java/tr/gov/uhdgm/ddys/application/validation/rule/traindriverrenewal/TrainDriverRenewalReportRemainingValidityRule.java,97,5893255910,4564655488,"Gözlem doğru. Ancak aynı raporun ""süresi dolmuş"" kontrolünü yapan `TrainDriverAssessmentReportChecks` ve Standing kuralı UTC ile çalışıyor. Yalnızca bu kuralı `BUSINESS_ZONE`'a almak, bitişi bugün olan bir sağlık raporunun 00:00–03:00 arasında iki kuraldan da geçmesine yol açıyor. Bu, mevcut 1 günlük kaymadan daha kötü. Tutarlı çözüm tüm tren makinisti süre kontrollerini birlikte `BUSINESS_ZONE`'a almak; bunu ayrı bir iş olarak ele almayı öneriyoruz.",https://github.com/piaddys/ddys-application/pull/595#discussion_r4564856278,author_reply
+ddys-application,595,596,inline_comment,4564856798,muhammetyetis,User,2026-11-13T14:59:48Z,src/main/java/tr/gov/uhdgm/ddys/application/validation/rule/traindriverrenewal/TrainDriverRenewalReportRemainingValidityRule.java,,5893256690,4564655495,"Düzeltildi (7871daa26). Kuralın ürettiği üç mesajda (sağlık kalan gün, psikoteknik kalan gün, psikoteknik süresi dolmuş) tarih artık `TrainDriverConstants.MESSAGE_DATE_FORMAT` ile yazılıyor.",https://github.com/piaddys/ddys-application/pull/595#discussion_r4564856798,author_reply
+ddys-application,595,596,issue_comment,6856691591,muhammetyetis,User,2026-11-13T14:59:50Z,,,,,"Review'deki diğer iki maddeye cevap:
+
+- **`fetchLicenceById`'nin iki kez çağrılması:** Kural motorunda kurallar arası paylaşılan bir context ya da cache yok. Tek bir GET çağrısını kaldırmak için RuleContext'e alan eklemek ya da request-scope cache kurmak bu PR için orantısız. Sahiplik mantığı ise `TrainDriverChecks.isLicenceOwner` ile ortaklaştırıldı.
+- **İlk ehliyet başvurusunun ham tarihle değerlendirilmesi:** Kapsam kararı gereği kural yalnızca yenilemede çalışıyor; ilk başvuru mevcut davranışını koruyor.
+
+Düzeltmeler develop PR'ına (#596) da aynı commit ile taşındı (84d17e0f8).",https://github.com/piaddys/ddys-application/pull/595#issuecomment-6856691591,issue_comment
+ddys-application,595,596,bot_comment,6857225151,sonarqubecloud[bot],Bot,2026-11-13T15:20:10Z,,,,,"## [![Quality Gate Passed](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/checks/QualityGateBadge/qg-passed-20px.png 'Quality Gate Passed')](https://sonarcloud.io/dashboard?id=piaddys_ddys-application&pullRequest=595) **Quality Gate passed**  
+Issues  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 New issues](https://sonarcloud.io/project/issues?id=piaddys_ddys-application&pullRequest=595&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/accepted-16px.png '') [0 Accepted issues](https://sonarcloud.io/project/issues?id=piaddys_ddys-application&pullRequest=595&issueStatuses=ACCEPTED)
+
+Measures  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 Security Hotspots](https://sonarcloud.io/project/security_hotspots?id=piaddys_ddys-application&pullRequest=595&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [100.0% Coverage on New Code](https://sonarcloud.io/component_measures?id=piaddys_ddys-application&pullRequest=595&metric=new_coverage&view=list)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Duplication on New Code](https://sonarcloud.io/component_measures?id=piaddys_ddys-application&pullRequest=595&metric=new_duplicated_lines_density&view=list)  
+  
+<!-- sqra-placement-anchor -->
+[See analysis details on SonarQube Cloud](https://sonarcloud.io/dashboard?id=piaddys_ddys-application&pullRequest=595)
+
+",https://github.com/piaddys/ddys-application/pull/595#issuecomment-6857225151,bot
+ddys-application,596,596,bot_comment,6857233185,sonarqubecloud[bot],Bot,2026-11-13T15:20:31Z,,,,,"## [![Quality Gate Passed](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/checks/QualityGateBadge/qg-passed-20px.png 'Quality Gate Passed')](https://sonarcloud.io/dashboard?id=piaddys_ddys-application&pullRequest=596) **Quality Gate passed**  
+Issues  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 New issues](https://sonarcloud.io/project/issues?id=piaddys_ddys-application&pullRequest=596&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/accepted-16px.png '') [0 Accepted issues](https://sonarcloud.io/project/issues?id=piaddys_ddys-application&pullRequest=596&issueStatuses=ACCEPTED)
+
+Measures  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 Security Hotspots](https://sonarcloud.io/project/security_hotspots?id=piaddys_ddys-application&pullRequest=596&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [100.0% Coverage on New Code](https://sonarcloud.io/component_measures?id=piaddys_ddys-application&pullRequest=596&metric=new_coverage&view=list)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Duplication on New Code](https://sonarcloud.io/component_measures?id=piaddys_ddys-application&pullRequest=596&metric=new_duplicated_lines_density&view=list)  
+  
+<!-- sqra-placement-anchor -->
+[See analysis details on SonarQube Cloud](https://sonarcloud.io/dashboard?id=piaddys_ddys-application&pullRequest=596)
+
+",https://github.com/piaddys/ddys-application/pull/596#issuecomment-6857233185,bot
+ddys-application,597,598,inline_comment,4615314782,kerimalt-pia,User,2026-11-18T14:12:22Z,src/main/java/tr/gov/uhdgm/ddys/application/client/OrganizationServiceClient.java,,5958295619,,"**[Blocker] Bu PUT, HttpClient katmanında yeniden gönderilebilir.**
+
+`@Retry` olmaması yetmiyor. `OrganizationServiceClient` bir `configuration` belirtmiyor ve ortak Apache HttpClient 5 bağlantısını kullanıyor. Bu bağlantının varsayılan retry stratejisi:
+- 429/503 yanıtında isteği yeniden gönderiyor (`PaymentClientHttpConfig` Javadoc'unda da aynısı yazıyor);
+- PUT idempotent sayıldığı için `NoHttpResponseException` gibi bağlantı hatalarında da yeniden gönderiyor.
+
+Senaryo: org yazımı commit'lenir ama yanıt dönmeden bağlantı kopar. HttpClient PUT'u tekrar yollar. Org bu kez `previousMainUser = null` döner, çünkü hedef zaten ana yetkilidir. `former != null` bloğu atlanır ve uç 200 döner. Eski ana yetkilinin SSO oturumları, açık görevleri, süreç sahipliği ve açık hesabı yerinde kalır, SMS de gitmez. Kimse hatayı görmez.
+
+Öneri: bu çağrıyı `NoReplayFeignTransport` üzerinden geçirmek. `@FeignClient(configuration = …)` tüm `organization-api` client'ına uygulanırsa Profilim okumaları da yeniden gönderimsiz kalır. Bunu istemiyorsanız, `changeMainUser`'ı kendi `contextId`'si olan ayrı bir client'a almak daha dar bir çözüm (`PaymentClientHttpConfig` / `MernisAdapterClientHttpConfig` deseni).",https://github.com/piaddys/ddys-application/pull/597#discussion_r4615314782,
+ddys-application,597,598,inline_comment,4615314797,kerimalt-pia,User,2026-11-18T14:12:22Z,src/main/java/tr/gov/uhdgm/ddys/application/service/impl/AuthorizedPersonProfileServiceImpl.java,,5958295619,,"**[Blocker] Eski ana yetkiliye devredilmiş süreçler kapsam dışında kalıyor.**
+
+`releaseOpenTasks`, süreç devri için `ProcessOwnerHandover.handOver` metodunu çağırıyor. Bu metot aday başvuruları `findInFlightApplicationIds(createdBy, ownerOrganizationId)` ile buluyor, yani yalnızca eski ana yetkilinin kendi açtığı başvuruları. Oysa ana yetkili, DDYS-6952 ile alt yetkili yetki kaldırmalarından süreç devralan kişi. Devir motordaki `owner` değişkenini değiştiriyor ama `createdBy` alanı alt yetkilide kalıyor.
+
+Senaryo: alt yetkili S'nin yetkisi kaldırılır, S'nin açık süreci P'nin sahibi M (ana yetkili) olur. Bakanlık ana yetkiliyi N yapar. Devir yalnızca M'nin açtığı başvurulara bakar. P'nin sahibi M olarak kalır; M artık pasif, hesabı büyük ihtimalle kapalı. P'nin sonraki müşteri adımı ve bildirimleri bu hesaba gider. Bu, DDYS-6952'nin çözdüğü hatanın aynısı. M'nin P'deki açık görevi de süreç listesi dışında kaldığı için bırakılmıyor.
+
+Bu PR'dan önce ana yetkilinin yetkisi kaldırılamadığı için boşluk görünmüyordu; ana yetkiliyi ilk kez temizlik hedefi yapan bu akış. Öneri: ana yetkili değişikliğinde adayları `createdBy` yerine (ya da ona ek olarak) motorda `owner = eski ana yetkili` olan, bu firmaya ait açık süreçlerden bulmak.",https://github.com/piaddys/ddys-application/pull/597#discussion_r4615314797,
+ddys-application,597,598,changes_requested,5958295619,kerimalt-pia,User,2026-11-18T14:12:22Z,,,5958295619,,"Ana yetkili değişikliği akışında merge öncesi düzeltilmesi gereken iki nokta var; ikisi de satır yorumlarında. İkisi de ""Bilinçli kapsam kararları""ndaki yarım kalan temizlik maddesinin dışında: ortada hata yokken sessizce gerçekleşiyorlar ve uç 200 dönüyor.
+
+1. `changeMainUser` taşıma katmanında yeniden gönderilebiliyor. Bu, ""Never retried"" garantisini bozuyor.
+2. Eski ana yetkilinin, DDYS-6952 ile kendisine devredilmiş süreçleri yeni ana yetkiliye geçmiyor.",https://github.com/piaddys/ddys-application/pull/597#pullrequestreview-5958295619,
+ddys-application,597,598,inline_comment,4618674863,nazifsurucu,User,2026-11-18T18:10:40Z,src/main/java/tr/gov/uhdgm/ddys/application/client/OrganizationServiceClient.java,,5962413629,4615314782,"Haklısın, düzeltildi (`17652166d`; develop ikizi #598'de `03c32e0d7`).
+
+`changeMainUser` dar çözümle kendi client'ına taşındı: `OrganizationMainUserClient` (`name = ""organization-api""`, `contextId = ""organizationMainUserClient""`, `configuration = OrganizationMainUserClientHttpConfig.class`). Bu config yalnız bu context'e `NoReplayFeignTransport.loadBalanced(...)` veriyor. `@Configuration` değil, yani component scan'e ve `@EnableFeignClients` varsayılanlarına girmiyor. `Retryer` tanımlamıyor. `OrganizationServiceClient` ortak transport'ta kaldı, Profilim okumaları etkilenmiyor.
+
+Testler:
+- `OrganizationMainUserClientIT` (WireMock): 503 ve 429 yanıtında, yanıtsız kopan bağlantıda (`EMPTY_RESPONSE`, `CONNECTION_RESET`) kabloya tek PUT çıkıyor. Ayrıca bu context'in kendi transport'unu ve yeniden denemeyen `Retryer`'ı taşıdığı da kontrol ediliyor.
+- `OrganizationMainUserClientHttpConfigTest`: config sınıfı scan'e ve varsayılanlara girmiyor, onu yalnız bu client adlandırıyor.
+- `PaymentClientHttpReplayIT`: kendi transport'u olan client'lar listesine eklendi.
+
+Mutasyon kanıtı: client'tan `configuration = …` kaldırılınca 503/429'da 4 PUT, kopan bağlantıda 2 PUT gidiyor ve testler kırılıyor. Geri konunca 1 PUT.
+",https://github.com/piaddys/ddys-application/pull/597#discussion_r4618674863,author_reply
+ddys-application,597,598,inline_comment,4618675205,nazifsurucu,User,2026-11-18T18:10:42Z,src/main/java/tr/gov/uhdgm/ddys/application/service/impl/AuthorizedPersonProfileServiceImpl.java,,5962414091,4615314797,"Haklısın, düzeltildi (`17652166d`; develop ikizi #598'de `03c32e0d7`).
+
+Eski ana yetkili için aday küme artık firmanın bütün açık başvuruları. Bunun için yeni `ApplicationRepositoryCustom.findInFlightApplicationIdsOf(ownerOrganizationId)` eklendi: `createdBy` süzgeci yok, geri kalan kriterler aynı (silinmemiş, `processInstanceId` dolu, terminal adımda olmayan). Bu küme yeni `ProcessOwnerHandover.handOverFormerMainUser` ile motora gidiyor. Motor `owner == previousOwner` süzgecini zaten uyguladığı için yalnız sahibi M olan süreçler N'ye geçiyor; S'nin açıp M'ye devredilmiş P de bunlara dahil. `releaseOpenTasks` görev devrini motorun bildirdiği süreç listesiyle yapıyor. Böylece M'nin P'deki açık görevi de N'ye geçiyor. Alt yetkili kaldırma akışı (`handOver`) `createdBy` kapsamında kaldı.
+
+Testler:
+- `InFlightApplicationScopeIT.findInFlightApplicationIdsOf_*` (3 test, Mongo): başka kişinin açtığı canlı başvuru dahil firmadaki bütün canlı başvurular dönüyor, başka firmanınkiler dönmüyor.
+- `ProcessOwnerHandoverTest.handOverFormerMainUser_*` (3 test): firma geneli sorgu, devralacak ana yetkili yoksa başvuru okunmaması, sorgu hatasında hata fırlatmadan boş dönüş.
+- `AuthorizedPersonProfileServiceImplTest.changeMainUser_given_aFormerMainUser_then_moveTheirOpenStepsInTheProcessesHandedOver`: alt yetkiliden devralınan süreç, görev bırakma isteğinin kapsamında.
+
+Bilinen sınır (javadoc'ta yazılı): yazımdan sonraki bir adım başarısız olursa eski ana yetkilinin temizliği yeni ana yetkilinin yetki kaldırmasıyla (`passivate`) tamamlanabiliyor. O yoldaki süreç devri yetki kaldırmanınki, yani yine `createdBy` kapsamında.
+",https://github.com/piaddys/ddys-application/pull/597#discussion_r4618675205,author_reply
+ddys-application,597,598,issue_comment,6987299775,nazifsurucu,User,2026-11-18T18:10:44Z,,,,,"İki Blocker da düzeltildi, ayrıntılar satır yanıtlarında: test kolunda `17652166d`, develop ikizi #598'de `03c32e0d7` (aynı commit, `cherry-pick -x`).
+
+1. `changeMainUser` artık kendi `contextId`'si ve `NoReplayFeignTransport`'u olan `OrganizationMainUserClient` üzerinden gidiyor; 429, 503 ve kopan bağlantıda kabloya tek PUT çıkıyor. Profilim client'ı ortak transport'ta kaldı.
+2. Eski ana yetkilinin süreç devri firmanın bütün açık başvurularını motora soruyor. Motor yalnız sahibi eski ana yetkili olan süreçleri taşıyor; DDYS-6952 ile devralınanlar da bunlara dahil, o süreçlerdeki açık görevleri de N'ye geçiyor.
+
+`mvn clean verify`: develop kolunda UT 14291/0/0, IT 621/0/0. Test kolunda UT 14291/0/0, IT 620/621. Kırılan tek test `InspectionRecordScopeSyncEndToEndIT.mirrorStatus_given_aRecordMissingScopeAndCertifier_then_putBeforeTheVersionBumpingStamp` bu değişiklikle ilgisiz. WireMock `loggedDate` milisaniye çözünürlüğünde aynı değeri alınca sıralama ters dönüyor; test tek başına 9/9 geçti.
+",https://github.com/piaddys/ddys-application/pull/597#issuecomment-6987299775,issue_comment
+ddys-application,597,598,bot_comment,6988257823,sonarqubecloud[bot],Bot,2026-11-18T18:49:18Z,,,,,"## [![Quality Gate Passed](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/checks/QualityGateBadge/qg-passed-20px.png 'Quality Gate Passed')](https://sonarcloud.io/dashboard?id=piaddys_ddys-application&pullRequest=597) **Quality Gate passed**  
+Issues  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 New issues](https://sonarcloud.io/project/issues?id=piaddys_ddys-application&pullRequest=597&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/accepted-16px.png '') [0 Accepted issues](https://sonarcloud.io/project/issues?id=piaddys_ddys-application&pullRequest=597&issueStatuses=ACCEPTED)
+
+Measures  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 Security Hotspots](https://sonarcloud.io/project/security_hotspots?id=piaddys_ddys-application&pullRequest=597&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [100.0% Coverage on New Code](https://sonarcloud.io/component_measures?id=piaddys_ddys-application&pullRequest=597&metric=new_coverage&view=list)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Duplication on New Code](https://sonarcloud.io/component_measures?id=piaddys_ddys-application&pullRequest=597&metric=new_duplicated_lines_density&view=list)  
+  
+<!-- sqra-placement-anchor -->
+[See analysis details on SonarQube Cloud](https://sonarcloud.io/dashboard?id=piaddys_ddys-application&pullRequest=597)
+
+",https://github.com/piaddys/ddys-application/pull/597#issuecomment-6988257823,bot
+ddys-application,598,598,bot_comment,6988239858,sonarqubecloud[bot],Bot,2026-11-18T18:48:32Z,,,,,"## [![Quality Gate Passed](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/checks/QualityGateBadge/qg-passed-20px.png 'Quality Gate Passed')](https://sonarcloud.io/dashboard?id=piaddys_ddys-application&pullRequest=598) **Quality Gate passed**  
+Issues  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 New issues](https://sonarcloud.io/project/issues?id=piaddys_ddys-application&pullRequest=598&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/accepted-16px.png '') [0 Accepted issues](https://sonarcloud.io/project/issues?id=piaddys_ddys-application&pullRequest=598&issueStatuses=ACCEPTED)
+
+Measures  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 Security Hotspots](https://sonarcloud.io/project/security_hotspots?id=piaddys_ddys-application&pullRequest=598&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [100.0% Coverage on New Code](https://sonarcloud.io/component_measures?id=piaddys_ddys-application&pullRequest=598&metric=new_coverage&view=list)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Duplication on New Code](https://sonarcloud.io/component_measures?id=piaddys_ddys-application&pullRequest=598&metric=new_duplicated_lines_density&view=list)  
+  
+<!-- sqra-placement-anchor -->
+[See analysis details on SonarQube Cloud](https://sonarcloud.io/dashboard?id=piaddys_ddys-application&pullRequest=598)
+
+",https://github.com/piaddys/ddys-application/pull/598#issuecomment-6988239858,bot
+ddys-application,599,600,bot_comment,6962246399,sonarqubecloud[bot],Bot,2026-11-17T22:01:33Z,,,,,"## [![Quality Gate Passed](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/checks/QualityGateBadge/qg-passed-20px.png 'Quality Gate Passed')](https://sonarcloud.io/dashboard?id=piaddys_ddys-application&pullRequest=599) **Quality Gate passed**  
+Issues  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 New issues](https://sonarcloud.io/project/issues?id=piaddys_ddys-application&pullRequest=599&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/accepted-16px.png '') [0 Accepted issues](https://sonarcloud.io/project/issues?id=piaddys_ddys-application&pullRequest=599&issueStatuses=ACCEPTED)
+
+Measures  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 Security Hotspots](https://sonarcloud.io/project/security_hotspots?id=piaddys_ddys-application&pullRequest=599&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [98.5% Coverage on New Code](https://sonarcloud.io/component_measures?id=piaddys_ddys-application&pullRequest=599&metric=new_coverage&view=list)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Duplication on New Code](https://sonarcloud.io/component_measures?id=piaddys_ddys-application&pullRequest=599&metric=new_duplicated_lines_density&view=list)  
+  
+<!-- sqra-placement-anchor -->
+[See analysis details on SonarQube Cloud](https://sonarcloud.io/dashboard?id=piaddys_ddys-application&pullRequest=599)
+
+",https://github.com/piaddys/ddys-application/pull/599#issuecomment-6962246399,bot
+ddys-application,600,600,bot_comment,6962542283,sonarqubecloud[bot],Bot,2026-11-17T22:14:49Z,,,,,"## [![Quality Gate Passed](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/checks/QualityGateBadge/qg-passed-20px.png 'Quality Gate Passed')](https://sonarcloud.io/dashboard?id=piaddys_ddys-application&pullRequest=600) **Quality Gate passed**  
+Issues  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 New issues](https://sonarcloud.io/project/issues?id=piaddys_ddys-application&pullRequest=600&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/accepted-16px.png '') [0 Accepted issues](https://sonarcloud.io/project/issues?id=piaddys_ddys-application&pullRequest=600&issueStatuses=ACCEPTED)
+
+Measures  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 Security Hotspots](https://sonarcloud.io/project/security_hotspots?id=piaddys_ddys-application&pullRequest=600&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [98.5% Coverage on New Code](https://sonarcloud.io/component_measures?id=piaddys_ddys-application&pullRequest=600&metric=new_coverage&view=list)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Duplication on New Code](https://sonarcloud.io/component_measures?id=piaddys_ddys-application&pullRequest=600&metric=new_duplicated_lines_density&view=list)  
+  
+<!-- sqra-placement-anchor -->
+[See analysis details on SonarQube Cloud](https://sonarcloud.io/dashboard?id=piaddys_ddys-application&pullRequest=600)
+
+",https://github.com/piaddys/ddys-application/pull/600#issuecomment-6962542283,bot
+ddys-application,601,602,bot_comment,6973450035,sonarqubecloud[bot],Bot,2026-11-18T08:40:16Z,,,,,"## [![Quality Gate Passed](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/checks/QualityGateBadge/qg-passed-20px.png 'Quality Gate Passed')](https://sonarcloud.io/dashboard?id=piaddys_ddys-application&pullRequest=601) **Quality Gate passed**  
+Issues  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 New issues](https://sonarcloud.io/project/issues?id=piaddys_ddys-application&pullRequest=601&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/accepted-16px.png '') [0 Accepted issues](https://sonarcloud.io/project/issues?id=piaddys_ddys-application&pullRequest=601&issueStatuses=ACCEPTED)
+
+Measures  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 Security Hotspots](https://sonarcloud.io/project/security_hotspots?id=piaddys_ddys-application&pullRequest=601&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [100.0% Coverage on New Code](https://sonarcloud.io/component_measures?id=piaddys_ddys-application&pullRequest=601&metric=new_coverage&view=list)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Duplication on New Code](https://sonarcloud.io/component_measures?id=piaddys_ddys-application&pullRequest=601&metric=new_duplicated_lines_density&view=list)  
+  
+<!-- sqra-placement-anchor -->
+[See analysis details on SonarQube Cloud](https://sonarcloud.io/dashboard?id=piaddys_ddys-application&pullRequest=601)
+
+",https://github.com/piaddys/ddys-application/pull/601#issuecomment-6973450035,bot
+ddys-application,602,602,bot_comment,6973454055,sonarqubecloud[bot],Bot,2026-11-18T08:40:28Z,,,,,"## [![Quality Gate Passed](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/checks/QualityGateBadge/qg-passed-20px.png 'Quality Gate Passed')](https://sonarcloud.io/dashboard?id=piaddys_ddys-application&pullRequest=602) **Quality Gate passed**  
+Issues  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 New issues](https://sonarcloud.io/project/issues?id=piaddys_ddys-application&pullRequest=602&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/accepted-16px.png '') [0 Accepted issues](https://sonarcloud.io/project/issues?id=piaddys_ddys-application&pullRequest=602&issueStatuses=ACCEPTED)
+
+Measures  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 Security Hotspots](https://sonarcloud.io/project/security_hotspots?id=piaddys_ddys-application&pullRequest=602&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [100.0% Coverage on New Code](https://sonarcloud.io/component_measures?id=piaddys_ddys-application&pullRequest=602&metric=new_coverage&view=list)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Duplication on New Code](https://sonarcloud.io/component_measures?id=piaddys_ddys-application&pullRequest=602&metric=new_duplicated_lines_density&view=list)  
+  
+<!-- sqra-placement-anchor -->
+[See analysis details on SonarQube Cloud](https://sonarcloud.io/dashboard?id=piaddys_ddys-application&pullRequest=602)
+
+",https://github.com/piaddys/ddys-application/pull/602#issuecomment-6973454055,bot
+ddys-application,603,603,inline_comment,4614608893,kerimalt-pia,User,2026-11-18T13:24:19Z,src/main/java/tr/gov/uhdgm/ddys/application/validation/rule/inspection/EkpInspectionEvidenceLimitRule.java,,5957464596,,"**Kilitli dokümanlar limite sayılıyor ama silinemiyor → firma çıkmaza giriyor.**
+
+Senaryo: Firma NC-1 için 5 kanıt yükleyip gönderiyor, 5'i de `submittedAt` ile kilitleniyor. Denetçi NC-1'i reddediyor, süreç `UT_INS_FixFindings`'e dönüyor. Firma 6. kanıtı eklemeye çalışınca `CORRECTIVE_EVIDENCE_LIMIT_EXCEEDED`, eskisini silmeye çalışınca `CORRECTIVE_EVIDENCE_LOCKED` alıyor. Geri gönderime yeni kanıtla cevap veremiyor.
+
+Öneri: Limit döngü bazlı mı olmalı (yalnız kilitsiz dokümanlar sayılır), yoksa toplam mı? Analiz (DDYS-9306) ne diyorsa ona göre; toplam ise kilitli dokümanların limiti doldurduğu durum için bir çıkış yolu gerekiyor.",https://github.com/piaddys/ddys-application/pull/603#discussion_r4614608893,
+ddys-application,603,603,inline_comment,4614608905,kerimalt-pia,User,2026-11-18T13:24:19Z,src/main/java/tr/gov/uhdgm/ddys/application/validation/rule/inspection/EkpInspectionEvidenceLimitRule.java,75,5957464596,,"**Limit, isteğin dokunmadığı kayıtlar dahil tüm doküman üzerinde kontrol ediliyor → mevcut denetimler deploy sonrası kilitlenir.**
+
+Senaryo: Deploy öncesi bir EKP denetiminde NC-2 için 7 kanıt yüklenmiş. Deploy sonrası `uploadedDocuments` gönderen her PATCH/step submit 422 dönüyor, sadece NC-1'i düzenleyen istek bile. Tek çıkış NC-2'nin ilk döngü kanıtlarını silmek; bu da bu PR'ın korumaya çalıştığı şey.
+
+Öneri: Limiti yalnız bu istekte sayısı artan kayıtlar için uygula (önceki duruma göre artış varsa ihlal). Ayrıca prod'da kayıt başına 5'ten fazla kanıtı olan açık denetim var mı, deploy öncesi kontrol edilmeli.",https://github.com/piaddys/ddys-application/pull/603#discussion_r4614608905,
+ddys-application,603,603,inline_comment,4614608912,kerimalt-pia,User,2026-11-18T13:24:19Z,src/main/java/tr/gov/uhdgm/ddys/application/service/impl/ApplicationServiceImpl.java,,5957464596,,"**Kanıtlar, BPMN task'ı tamamlanmadan kilitleniyor.**
+
+`persistPlatformStep` (1072) kilidi basıp kaydediyor, `completeTaskIdempotently` (1074) ondan sonra çalışıyor. bpmn-engine çağrısı timeout/5xx ile düşerse task firmada kalıyor ama dokümanlar kilitli. Firma retry öncesi yanlış eklediği bir dosyayı kaldırmak isterse `CORRECTIVE_EVIDENCE_LOCKED` alıyor; aslında denetçiye hiçbir şey teslim edilmedi.
+
+Öneri: Kilidi task tamamlandıktan sonra bas (ayrı bir surgical `$set` ile), ya da tamamlama hatasında stamp'leri geri al.",https://github.com/piaddys/ddys-application/pull/603#discussion_r4614608912,
+ddys-application,603,603,inline_comment,4614608921,kerimalt-pia,User,2026-11-18T13:24:19Z,src/main/java/tr/gov/uhdgm/ddys/application/service/impl/ApplicationServiceImpl.java,1125,5957464596,,"**Patch'siz FixFindings/ReuploadFiles submit'i artık tam `repository.save(existing)` yapıyor → eşzamanlı antivirüs sonucu ezilebilir.**
+
+`updateScanStatus` atomik `$set` ile yazıyor ve `@Version`'ı artırmıyor; tam save bu yazımları ezer. Senaryo: Submit dokümanı okuduğunda bir kanıt `UNSCANNED`. Araya antivirüs callback'i girip `INFECTED` yazıyor. Submit stamp'leri basıp eski kopyayı kaydediyor; scanStatus `UNSCANNED`'a dönüyor ve `INFECTED` sonucu kayboluyor. Bu PR'dan önce patch'siz EKP FixFindings submit'i hiç save yapmıyordu.
+
+Öneri: `submittedAt` stamp'ini tam save yerine ilgili embed'lere surgical `$set` ile yaz (yukarıdaki yorumla birlikte çözülebilir).",https://github.com/piaddys/ddys-application/pull/603#discussion_r4614608921,
+ddys-application,603,603,inline_comment,4614608933,kerimalt-pia,User,2026-11-18T13:24:19Z,src/main/java/tr/gov/uhdgm/ddys/application/mapper/UploadedDocumentEmbedMapper.java,,5957464596,,"**`submittedAt` yalnız fileRef'e göre taşınıyor → hiç gönderilmemiş bir doküman kilitlenebilir.**
+
+`indexByFileRef` fileRef başına ilk embed'i tutuyor ve aynı fileRef'li tüm gelen kopyalar onun `submittedAt`'ini alıyor. `DocumentScanServiceImpl` (satır 60) aynı referansın birden fazla dokümanda olabileceğini zaten belirtiyor.
+
+Senaryo: 1. döngüde A dokümanı (fileRef F, NC-1) FixFindings'te kilitleniyor. 2. döngüde firma aynı F dosyasını NC-2'ye de ekleyip PATCH ile kaydediyor. NC-2 kopyası A ile eşleşip kilidi devralıyor. Sonraki kayıtta NC-2 kopyasını kaldırmak `CORRECTIVE_EVIDENCE_LOCKED` dönüyor, oysa bu kopya hiç denetçiye gitmedi.
+
+Öneri: Eşleştirmeyi fileRef + nonconformityCode (veya embed `id`) ile yap; en azından `submittedAt`'i yalnız aynı kayda ait eşleşmeye taşı.",https://github.com/piaddys/ddys-application/pull/603#discussion_r4614608933,
+ddys-application,603,603,changes_requested,5957464596,kerimalt-pia,User,2026-11-18T13:24:20Z,,,5957464596,,"Merge öncesi çözülmesi gerektiğini düşündüğüm 5 nokta var, her biri ilgili satırda ayrı yorum olarak. Özetle: kilit + 5 limit birlikte firmayı geri gönderimde çıkmaza sokabiliyor, deploy öncesi verisi limiti aşan denetimler kilitleniyor, kilit BPMN tamamlanmadan basılıyor, patch'siz submit'teki tam save antivirüs sonucunu ezebiliyor ve kilit fileRef üzerinden yanlış dokümana taşınabiliyor.",https://github.com/piaddys/ddys-application/pull/603#pullrequestreview-5957464596,
+ddys-application,603,603,inline_comment,4615101723,eksifurkan,User,2026-11-18T13:56:50Z,src/main/java/tr/gov/uhdgm/ddys/application/validation/rule/inspection/EkpInspectionEvidenceLimitRule.java,,5958045412,4614608893,"Analiz kararı: DDYS-9306'da ""tek bir uygunsuzluk maddesine yönelik maksimum 5 adet"" olarak tanımlı, limit toplam 5 kalıyor. EKP'de geri gönderime yeni kanıtla cevap vermek zorunlu değil (revizyon kuralı `EcmInspectionCorrectiveActionRevisionRule` sadece ECM'de); firma kök neden / düzeltici faaliyet metnini güncelleyip yeniden gönderebiliyor, süreç tıkanmıyor.",https://github.com/piaddys/ddys-application/pull/603#discussion_r4615101723,author_reply
+ddys-application,603,603,inline_comment,4615102164,eksifurkan,User,2026-11-18T13:56:52Z,src/main/java/tr/gov/uhdgm/ddys/application/validation/rule/inspection/EkpInspectionEvidenceLimitRule.java,75,5958045898,4614608905,"Düzeltildi (20dc4dc7d): kural artık `yeni > 5 && yeni > kayıtlı` koşuluyla reddediyor. Yeni denetimlerde 6. belge (ilk döngü dahil) yine reddediliyor; deploy öncesinden 5'i aşan bir kayıt denetimi kilitlemiyor, sadece büyüyemiyor (aynı kalabilir veya azalabilir). Kayıtlı doküman yalnızca bir kayıt 5'i aştığında okunuyor, normal yazımda ekstra okuma yok.",https://github.com/piaddys/ddys-application/pull/603#discussion_r4615102164,author_reply
+ddys-application,603,603,inline_comment,4615102603,eksifurkan,User,2026-11-18T13:56:54Z,src/main/java/tr/gov/uhdgm/ddys/application/service/impl/ApplicationServiceImpl.java,,5958046424,4614608912,Düzeltildi (99af9315f): damga artık `completeTaskIdempotently`'den sonra basılıyor (`InspectionEvidenceSubmissionRecorder#recordSubmission`). Tamamlama düşerse kanıtlar kilitlenmiyor; `submitStep_when_taskCompletionFails_then_doNotLockTheEvidence` testi eklendi.,https://github.com/piaddys/ddys-application/pull/603#discussion_r4615102603,author_reply
+ddys-application,603,603,inline_comment,4615103140,eksifurkan,User,2026-11-18T13:56:56Z,src/main/java/tr/gov/uhdgm/ddys/application/service/impl/ApplicationServiceImpl.java,1125,5958047021,4614608921,"Düzeltildi (99af9315f): patch'siz submit'teki tam save kaldırıldı. Damga `ApplicationRepositoryCustom#stampSubmittedDocuments` ile arrayFilters'lı atomik `$set` olarak yazılıyor ve `@Version`'a dokunmuyor (`updateScanStatus` ile aynı kalıp). Yazım hata verirse loglanıp geçiliyor, çünkü task zaten tamamlanmış; damgasız kalan belgeler bir sonraki gönderimde damgalanıyor. `ApplicationRepositoryCustomIT`'e gerçek Mongo testi eklendi.",https://github.com/piaddys/ddys-application/pull/603#discussion_r4615103140,author_reply
+ddys-application,603,603,inline_comment,4615103589,eksifurkan,User,2026-11-18T13:56:58Z,src/main/java/tr/gov/uhdgm/ddys/application/mapper/UploadedDocumentEmbedMapper.java,,5958047523,4614608933,"Haklısın, düzeltildi (75004edbf): `submittedAt` artık aynı `fileRef` **ve** aynı characteristics'e sahip kayıtlı embed'den taşınıyor (portal da kanıtı `kod::fileRef` ile tanıyor). Aynı dosyaya sahip tüm kayıtlı embed'lere bakılıyor, listedeki sıra eşleşmeyi gizlemiyor. İki regresyon testi eklendi.",https://github.com/piaddys/ddys-application/pull/603#discussion_r4615103589,author_reply
+ddys-application,603,603,bot_comment,6981417578,sonarqubecloud[bot],Bot,2026-11-18T14:26:01Z,,,,,"## [![Quality Gate Failed](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/checks/QualityGateBadge/qg-failed-20px.png 'Quality Gate Failed')](https://sonarcloud.io/dashboard?id=piaddys_ddys-application&pullRequest=603) **Quality Gate failed**  
+Failed conditions  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/failed-16px.png '') [3.4% Duplication on New Code](https://sonarcloud.io/component_measures?id=piaddys_ddys-application&pullRequest=603&metric=new_duplicated_lines_density&view=list) (required ≤ 3%)  
+  
+<!-- sqra:qg_revision=f164a303db5a4998ba5501fdc43f912080696a40c77f4856ec01c68c2850a00c -->
+<!-- sqra-placement-anchor -->
+[See analysis details on SonarQube Cloud](https://sonarcloud.io/dashboard?id=piaddys_ddys-application&pullRequest=603)
+
+",https://github.com/piaddys/ddys-application/pull/603#issuecomment-6981417578,bot
+ddys-application,604,604,inline_comment,4629580096,kerimalt-pia,User,2026-11-19T13:44:59Z,src/main/java/tr/gov/uhdgm/ddys/application/validation/rule/traindriverinspection/TrainDriverInspectionTeamRule.java,54,5976150745,,"**[Blocker] Ekip, gönderimden sonra doğrulanmadan değiştirilebiliyor.**
+
+Kural yalnız `SUBMIT` ve `STEP_SUBMIT` aşamalarını seçiyor. `STEP_SUBMIT`'te de 65. satırdaki erken dönüş yüzünden sadece `UT_INS_ReviseFindings` adımında çalışıyor. Oysa `POST_SUBMIT_PATCH` bu tür için açık: `TrainDriverInspectionSiteCodesRule` ve `UploadedDocumentOwnershipRule` o aşamada çalışıyor. Kardeş kural `InspectionTeamRule` ise üç aşamayı da (`SUBMIT`, `STEP_SUBMIT`, `POST_SUBMIT_PATCH`) kapsıyor.
+
+Javadoc'taki ""ekip yalnız revizyon adımında değişebilir"" varsayımını hiçbir şey zorlamıyor.
+
+**Senaryo:** Gönderimden sonra `PATCH /{id}` ile, ya da `UT_INS_ReuploadFiles` adımındaki bir patch ile, AUDITOR siliniyor veya bir üyenin telefonu/e-postası boşaltılıyor. Hiçbir kural devreye girmiyor. Sonuç:
+- onayda `registerInspection`, ddys-train-driver'ın `@NotBlank` alanlarına takılıp callback'i düşürür;
+- ya da `/lead-auditor` `INSPECTION_LEAD_AUDITOR_NOT_FOUND` döner ve revizyon görevi atanamaz.
+
+**Öneri:** Selector'a `POST_SUBMIT_PATCH` eklenmeli ve patch uygulayan her adımda kural çalışmalı. Ekip gerçekten yalnız revizyonda değişecekse, diğer adımlarda `inspectors` alanı kilitlenmeli (değişiklik reddedilmeli).",https://github.com/piaddys/ddys-application/pull/604#discussion_r4629580096,
+ddys-application,604,604,inline_comment,4629580111,kerimalt-pia,User,2026-11-19T13:45:00Z,src/main/java/tr/gov/uhdgm/ddys/application/strategy/impl/TrainDriverInspectionStrategy.java,151,5976150745,,"**[Blocker] Dosya sahipliği, istemcinin gönderdiği doğrulanmamış `Inspector.id` alanına dayanıyor.**
+
+Dosya sahibi kümesi artık `inspectors[].id` değerlerini doğrudan formdan alıyor. Ancak bu id'yi sunucuda dolduran ya da doğrulayan bir yer yok. `TrainDriverInspectionTeamRule` `id` alanını zorunlu tutmuyor ve `username` ile gösterilen Keycloak hesabına ait olup olmadığını da kontrol etmiyor.
+
+**Senaryolar:**
+- Portal üyeyi `id` olmadan gönderirse (ya da Keycloak `sub` yerine başka bir id gönderirse), yazar olmayan baş denetçinin `UT_INS_ReuploadFiles` adımında kendi `sub`'ı ile yüklediği kanıt dosyaları commit'te sahiplik kontrolüne takılıp reddedilir. Bu değişikliğin amacı tam olarak bu senaryoyu çözmek.
+- Tersi yönde: formu dolduran kişi `inspectors[].id` alanına herhangi bir kullanıcının id'sini yazarak o kullanıcının geçici dosya alanını bu forma commit'lenebilir hale getirebiliyor.
+
+**Öneri:** id, kullanıcı adından sunucuda çözülüp yazılmalı; istemcinin gönderdiği değere güvenilmemeli. Bugünkü `findByUsername` yanıtı (`UserEmailResponseDto`) hesabın id'sini taşımadığı için bu eşleşme şu an kurulamıyor. Bunun için kc-integrator yanıtına `sub` eklenmeli ya da id çözen ayrı bir çağrı yapılmalı. Bu yapılana kadar en azından ekip kuralında `id` zorunlu tutulmalı.",https://github.com/piaddys/ddys-application/pull/604#discussion_r4629580111,
+ddys-application,604,604,changes_requested,5976150745,kerimalt-pia,User,2026-11-19T13:45:00Z,,,5976150745,,"Merge öncesi düzeltilmesi gereken iki bulgu var; ikisi de inline yorumlarda.
+
+1. **[Blocker]** Gönderim sonrası `PATCH` ile ekip doğrulanmadan değiştirilebiliyor (`TrainDriverInspectionTeamRule`).
+2. **[Blocker]** Dosya sahipliği istemcinin gönderdiği, doğrulanmamış `Inspector.id` alanına dayanıyor (`TrainDriverInspectionStrategy`).",https://github.com/piaddys/ddys-application/pull/604#pullrequestreview-5976150745,
+ddys-application,604,604,inline_comment,4639680818,muhammetyetis,User,2026-11-20T07:30:16Z,src/main/java/tr/gov/uhdgm/ddys/application/validation/rule/traindriverinspection/TrainDriverInspectionTeamRule.java,54,5989017332,4629580096,"Düzeltildi (68485fd73). TrainDriverInspectionTeamRule artık POST_SUBMIT_PATCH'te ve tüm adımlarda da çalışıyor. ValidationPhase'in önerdiği gibi patch maske olarak kullanılıyor: ekibi yeniden yazan her yazma değerlendiriliyor, ekip taşımayan onay/retry gibi adımlar etkilenmiyor. Submit ve revizyon adımında her zaman değerlendiriliyor. Unit testler eklendi.",https://github.com/piaddys/ddys-application/pull/604#discussion_r4639680818,author_reply
+ddys-application,604,604,inline_comment,4639681175,muhammetyetis,User,2026-11-20T07:30:19Z,src/main/java/tr/gov/uhdgm/ddys/application/strategy/impl/TrainDriverInspectionStrategy.java,151,5989017821,4629580111,"Düzeltildi. Önerdiğin yolla id sunucuda doğrulanıyor: ddys-keycloak-integrator'ın by-username yanıtı artık hesabın id'sini de döndürüyor (ddys-keycloak-integrator #80, application-model 9c1694e). TrainDriverInspectionTeamRule her üye için zaten yaptığı bu sorguda gelen id ile formdaki id'yi karşılaştırıyor; id boşsa ya da eşleşmiyorsa TRAIN_DRIVER_INSPECTION_INSPECTOR_ACCOUNT_MISMATCH ile reddediyor (68485fd73). Bu PR, integrator #80 ile birlikte merge edilmeli.",https://github.com/piaddys/ddys-application/pull/604#discussion_r4639681175,author_reply
+ddys-application,604,604,inline_comment,4639994670,muhammetyetis,User,2026-11-20T08:09:43Z,src/main/java/tr/gov/uhdgm/ddys/application/strategy/impl/TrainDriverInspectionStrategy.java,151,5989410134,4629580111,"Güncelleme: id doğrulamasından vazgeçtik ve önceki düzeltmeyi geri aldık (b0b609766). Riski düşük görüyoruz: formu yalnız bakanlık denetçileri dolduruyor, başka birinin id'sini yazmak o kişinin geçici dosyasını commit etmek için yetmiyor, dosyanın tam yolunu da bilmek gerekiyor. id portalda Keycloak kullanıcı seçicisinden geliyor. #80 ve application-model #209 kapatıldı.",https://github.com/piaddys/ddys-application/pull/604#discussion_r4639994670,author_reply
+ddys-application,604,604,bot_comment,7035145272,sonarqubecloud[bot],Bot,2026-11-20T09:03:41Z,,,,,"## [![Quality Gate Passed](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/checks/QualityGateBadge/qg-passed-20px.png 'Quality Gate Passed')](https://sonarcloud.io/dashboard?id=piaddys_ddys-application&pullRequest=604) **Quality Gate passed**  
+Issues  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 New issues](https://sonarcloud.io/project/issues?id=piaddys_ddys-application&pullRequest=604&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/accepted-16px.png '') [0 Accepted issues](https://sonarcloud.io/project/issues?id=piaddys_ddys-application&pullRequest=604&issueStatuses=ACCEPTED)
+
+Measures  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 Security Hotspots](https://sonarcloud.io/project/security_hotspots?id=piaddys_ddys-application&pullRequest=604&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [94.3% Coverage on New Code](https://sonarcloud.io/component_measures?id=piaddys_ddys-application&pullRequest=604&metric=new_coverage&view=list)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Duplication on New Code](https://sonarcloud.io/component_measures?id=piaddys_ddys-application&pullRequest=604&metric=new_duplicated_lines_density&view=list)  
+  
+<!-- sqra-placement-anchor -->
+[See analysis details on SonarQube Cloud](https://sonarcloud.io/dashboard?id=piaddys_ddys-application&pullRequest=604)
+
+",https://github.com/piaddys/ddys-application/pull/604#issuecomment-7035145272,bot
+ddys-bpmn-engine,327,328,bot_comment,6940491480,sonarqubecloud[bot],Bot,2026-11-17T06:20:46Z,,,,,"## [![Quality Gate Passed](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/checks/QualityGateBadge/qg-passed-20px.png 'Quality Gate Passed')](https://sonarcloud.io/dashboard?id=piaddys_ddys-bpmn-engine&pullRequest=327) **Quality Gate passed**  
+Issues  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 New issues](https://sonarcloud.io/project/issues?id=piaddys_ddys-bpmn-engine&pullRequest=327&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/accepted-16px.png '') [0 Accepted issues](https://sonarcloud.io/project/issues?id=piaddys_ddys-bpmn-engine&pullRequest=327&issueStatuses=ACCEPTED)
+
+Measures  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 Security Hotspots](https://sonarcloud.io/project/security_hotspots?id=piaddys_ddys-bpmn-engine&pullRequest=327&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Coverage on New Code](https://sonarcloud.io/component_measures?id=piaddys_ddys-bpmn-engine&pullRequest=327&metric=new_coverage&view=list)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Duplication on New Code](https://sonarcloud.io/component_measures?id=piaddys_ddys-bpmn-engine&pullRequest=327&metric=new_duplicated_lines_density&view=list)  
+  
+<!-- sqra-placement-anchor -->
+[See analysis details on SonarQube Cloud](https://sonarcloud.io/dashboard?id=piaddys_ddys-bpmn-engine&pullRequest=327)
+
+",https://github.com/piaddys/ddys-bpmn-engine/pull/327#issuecomment-6940491480,bot
+ddys-bpmn-engine,328,328,bot_comment,6940365246,sonarqubecloud[bot],Bot,2026-11-17T06:13:20Z,,,,,"## [![Quality Gate Passed](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/checks/QualityGateBadge/qg-passed-20px.png 'Quality Gate Passed')](https://sonarcloud.io/dashboard?id=piaddys_ddys-bpmn-engine&pullRequest=328) **Quality Gate passed**  
+Issues  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 New issues](https://sonarcloud.io/project/issues?id=piaddys_ddys-bpmn-engine&pullRequest=328&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/accepted-16px.png '') [0 Accepted issues](https://sonarcloud.io/project/issues?id=piaddys_ddys-bpmn-engine&pullRequest=328&issueStatuses=ACCEPTED)
+
+Measures  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 Security Hotspots](https://sonarcloud.io/project/security_hotspots?id=piaddys_ddys-bpmn-engine&pullRequest=328&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Coverage on New Code](https://sonarcloud.io/component_measures?id=piaddys_ddys-bpmn-engine&pullRequest=328&metric=new_coverage&view=list)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Duplication on New Code](https://sonarcloud.io/component_measures?id=piaddys_ddys-bpmn-engine&pullRequest=328&metric=new_duplicated_lines_density&view=list)  
+  
+<!-- sqra-placement-anchor -->
+[See analysis details on SonarQube Cloud](https://sonarcloud.io/dashboard?id=piaddys_ddys-bpmn-engine&pullRequest=328)
+
+",https://github.com/piaddys/ddys-bpmn-engine/pull/328#issuecomment-6940365246,bot
+ddys-bpmn-engine,333,334,bot_comment,6992177046,sonarqubecloud[bot],Bot,2026-11-18T21:29:18Z,,,,,"## [![Quality Gate Passed](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/checks/QualityGateBadge/qg-passed-20px.png 'Quality Gate Passed')](https://sonarcloud.io/dashboard?id=piaddys_ddys-bpmn-engine&pullRequest=333) **Quality Gate passed**  
+Issues  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 New issues](https://sonarcloud.io/project/issues?id=piaddys_ddys-bpmn-engine&pullRequest=333&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/accepted-16px.png '') [0 Accepted issues](https://sonarcloud.io/project/issues?id=piaddys_ddys-bpmn-engine&pullRequest=333&issueStatuses=ACCEPTED)
+
+Measures  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 Security Hotspots](https://sonarcloud.io/project/security_hotspots?id=piaddys_ddys-bpmn-engine&pullRequest=333&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Coverage on New Code](https://sonarcloud.io/component_measures?id=piaddys_ddys-bpmn-engine&pullRequest=333&metric=new_coverage&view=list)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Duplication on New Code](https://sonarcloud.io/component_measures?id=piaddys_ddys-bpmn-engine&pullRequest=333&metric=new_duplicated_lines_density&view=list)  
+  
+<!-- sqra-placement-anchor -->
+[See analysis details on SonarQube Cloud](https://sonarcloud.io/dashboard?id=piaddys_ddys-bpmn-engine&pullRequest=333)
+
+",https://github.com/piaddys/ddys-bpmn-engine/pull/333#issuecomment-6992177046,bot
+ddys-bpmn-engine,334,334,bot_comment,6992082515,sonarqubecloud[bot],Bot,2026-11-18T21:25:06Z,,,,,"## [![Quality Gate Passed](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/checks/QualityGateBadge/qg-passed-20px.png 'Quality Gate Passed')](https://sonarcloud.io/dashboard?id=piaddys_ddys-bpmn-engine&pullRequest=334) **Quality Gate passed**  
+Issues  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 New issues](https://sonarcloud.io/project/issues?id=piaddys_ddys-bpmn-engine&pullRequest=334&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/accepted-16px.png '') [0 Accepted issues](https://sonarcloud.io/project/issues?id=piaddys_ddys-bpmn-engine&pullRequest=334&issueStatuses=ACCEPTED)
+
+Measures  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 Security Hotspots](https://sonarcloud.io/project/security_hotspots?id=piaddys_ddys-bpmn-engine&pullRequest=334&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Coverage on New Code](https://sonarcloud.io/component_measures?id=piaddys_ddys-bpmn-engine&pullRequest=334&metric=new_coverage&view=list)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Duplication on New Code](https://sonarcloud.io/component_measures?id=piaddys_ddys-bpmn-engine&pullRequest=334&metric=new_duplicated_lines_density&view=list)  
+  
+<!-- sqra-placement-anchor -->
+[See analysis details on SonarQube Cloud](https://sonarcloud.io/dashboard?id=piaddys_ddys-bpmn-engine&pullRequest=334)
+
+",https://github.com/piaddys/ddys-bpmn-engine/pull/334#issuecomment-6992082515,bot
+ddys-bpmn-engine,335,336,bot_comment,6978110474,sonarqubecloud[bot],Bot,2026-11-18T12:08:09Z,,,,,"## [![Quality Gate Passed](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/checks/QualityGateBadge/qg-passed-20px.png 'Quality Gate Passed')](https://sonarcloud.io/dashboard?id=piaddys_ddys-bpmn-engine&pullRequest=335) **Quality Gate passed**  
+Issues  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 New issues](https://sonarcloud.io/project/issues?id=piaddys_ddys-bpmn-engine&pullRequest=335&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/accepted-16px.png '') [0 Accepted issues](https://sonarcloud.io/project/issues?id=piaddys_ddys-bpmn-engine&pullRequest=335&issueStatuses=ACCEPTED)
+
+Measures  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 Security Hotspots](https://sonarcloud.io/project/security_hotspots?id=piaddys_ddys-bpmn-engine&pullRequest=335&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Coverage on New Code](https://sonarcloud.io/component_measures?id=piaddys_ddys-bpmn-engine&pullRequest=335&metric=new_coverage&view=list)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Duplication on New Code](https://sonarcloud.io/component_measures?id=piaddys_ddys-bpmn-engine&pullRequest=335&metric=new_duplicated_lines_density&view=list)  
+  
+<!-- sqra-placement-anchor -->
+[See analysis details on SonarQube Cloud](https://sonarcloud.io/dashboard?id=piaddys_ddys-bpmn-engine&pullRequest=335)
+
+",https://github.com/piaddys/ddys-bpmn-engine/pull/335#issuecomment-6978110474,bot
+ddys-bpmn-engine,336,336,bot_comment,6978111037,sonarqubecloud[bot],Bot,2026-11-18T12:08:10Z,,,,,"## [![Quality Gate Passed](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/checks/QualityGateBadge/qg-passed-20px.png 'Quality Gate Passed')](https://sonarcloud.io/dashboard?id=piaddys_ddys-bpmn-engine&pullRequest=336) **Quality Gate passed**  
+Issues  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 New issues](https://sonarcloud.io/project/issues?id=piaddys_ddys-bpmn-engine&pullRequest=336&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/accepted-16px.png '') [0 Accepted issues](https://sonarcloud.io/project/issues?id=piaddys_ddys-bpmn-engine&pullRequest=336&issueStatuses=ACCEPTED)
+
+Measures  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 Security Hotspots](https://sonarcloud.io/project/security_hotspots?id=piaddys_ddys-bpmn-engine&pullRequest=336&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Coverage on New Code](https://sonarcloud.io/component_measures?id=piaddys_ddys-bpmn-engine&pullRequest=336&metric=new_coverage&view=list)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Duplication on New Code](https://sonarcloud.io/component_measures?id=piaddys_ddys-bpmn-engine&pullRequest=336&metric=new_duplicated_lines_density&view=list)  
+  
+<!-- sqra-placement-anchor -->
+[See analysis details on SonarQube Cloud](https://sonarcloud.io/dashboard?id=piaddys_ddys-bpmn-engine&pullRequest=336)
+
+",https://github.com/piaddys/ddys-bpmn-engine/pull/336#issuecomment-6978111037,bot
+ddys-bpmn-engine,337,338,bot_comment,6952745895,sonarqubecloud[bot],Bot,2026-11-17T15:36:57Z,,,,,"## [![Quality Gate Passed](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/checks/QualityGateBadge/qg-passed-20px.png 'Quality Gate Passed')](https://sonarcloud.io/dashboard?id=piaddys_ddys-bpmn-engine&pullRequest=337) **Quality Gate passed**  
+Issues  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 New issues](https://sonarcloud.io/project/issues?id=piaddys_ddys-bpmn-engine&pullRequest=337&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/accepted-16px.png '') [0 Accepted issues](https://sonarcloud.io/project/issues?id=piaddys_ddys-bpmn-engine&pullRequest=337&issueStatuses=ACCEPTED)
+
+Measures  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 Security Hotspots](https://sonarcloud.io/project/security_hotspots?id=piaddys_ddys-bpmn-engine&pullRequest=337&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Coverage on New Code](https://sonarcloud.io/component_measures?id=piaddys_ddys-bpmn-engine&pullRequest=337&metric=new_coverage&view=list)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Duplication on New Code](https://sonarcloud.io/component_measures?id=piaddys_ddys-bpmn-engine&pullRequest=337&metric=new_duplicated_lines_density&view=list)  
+  
+<!-- sqra-placement-anchor -->
+[See analysis details on SonarQube Cloud](https://sonarcloud.io/dashboard?id=piaddys_ddys-bpmn-engine&pullRequest=337)
+
+",https://github.com/piaddys/ddys-bpmn-engine/pull/337#issuecomment-6952745895,bot
+ddys-bpmn-engine,338,338,bot_comment,6952764038,sonarqubecloud[bot],Bot,2026-11-17T15:37:36Z,,,,,"## [![Quality Gate Passed](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/checks/QualityGateBadge/qg-passed-20px.png 'Quality Gate Passed')](https://sonarcloud.io/dashboard?id=piaddys_ddys-bpmn-engine&pullRequest=338) **Quality Gate passed**  
+Issues  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 New issues](https://sonarcloud.io/project/issues?id=piaddys_ddys-bpmn-engine&pullRequest=338&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/accepted-16px.png '') [0 Accepted issues](https://sonarcloud.io/project/issues?id=piaddys_ddys-bpmn-engine&pullRequest=338&issueStatuses=ACCEPTED)
+
+Measures  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 Security Hotspots](https://sonarcloud.io/project/security_hotspots?id=piaddys_ddys-bpmn-engine&pullRequest=338&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Coverage on New Code](https://sonarcloud.io/component_measures?id=piaddys_ddys-bpmn-engine&pullRequest=338&metric=new_coverage&view=list)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Duplication on New Code](https://sonarcloud.io/component_measures?id=piaddys_ddys-bpmn-engine&pullRequest=338&metric=new_duplicated_lines_density&view=list)  
+  
+<!-- sqra-placement-anchor -->
+[See analysis details on SonarQube Cloud](https://sonarcloud.io/dashboard?id=piaddys_ddys-bpmn-engine&pullRequest=338)
+
+",https://github.com/piaddys/ddys-bpmn-engine/pull/338#issuecomment-6952764038,bot
+ddys-bpmn-engine,339,340,inline_comment,4611277238,kerimalt-pia,User,2026-11-18T08:53:08Z,src/main/java/tr/gov/uhdgm/ddys/bpmn/controller/ConditionalWaitController.java,67,5953369561,,"**[Blocker] Eksik veya hatalı parametrede 500 dönüyor**
+
+Şu üç durumda yanıt 400 yerine 500 oluyor:
+- `waitingBefore` gönderilmezse (`MissingServletRequestParameterException`),
+- `waitingBefore=2026-01-10T08:00:00+03:00` URL-encode edilmeden gönderilirse (`+` boşluğa dönüşür) ya da `limit=abc` gelirse (`MethodArgumentTypeMismatchException`).
+
+İki exception da `GlobalExceptionHandler#handleGenericException`'a düşüyor: yanıt `GENERAL_INTERNAL_ERROR` / severity HIGH oluyor ve ERROR logu yazılıyor. Bunun sonucu olarak ddys-application'daki kurtarma job'ı istemci hatasını engine arızası olarak görüyor.
+
+Öneri: `GlobalExceptionHandler`'a bu iki exception için 400 dönen handler'lar eklenmeli. Mevcut validasyon handler'larının `ProblemDetailDto` yapısı aynen kullanılabilir.",https://github.com/piaddys/ddys-bpmn-engine/pull/339#discussion_r4611277238,
+ddys-bpmn-engine,339,340,inline_comment,4611277250,kerimalt-pia,User,2026-11-18T08:53:08Z,src/main/java/tr/gov/uhdgm/ddys/bpmn/controller/ConditionalWaitController.java,,5953369561,,"**[Blocker] Boş `variableName` doğrulanmıyor**
+
+`variableName=` (boş ya da yalnız boşluk) hiçbir kontrole takılmıyor. İstek servise kadar gidiyor, tüm conditional abonelikler taranıyor ve sonunda 200 ile boş liste dönüyor. Bu, çağıranın hatasını sessizce ""takılmış instance yok"" sonucuna çeviriyor.
+
+Öneri: controller'a `@Validated`, parametreye `@NotBlank` eklenmeli. Mevcut `ConstraintViolationException` handler'ı 400 dönecektir. Ayrıca metoda `@ApiValidationResponse` eklenmeli.",https://github.com/piaddys/ddys-bpmn-engine/pull/339#discussion_r4611277250,
+ddys-bpmn-engine,339,340,changes_requested,5953369561,kerimalt-pia,User,2026-11-18T08:53:09Z,,,5953369561,,"Endpoint'in iş mantığı doğru görünüyor. Merge öncesi düzeltilmesi gereken tek konu var: geçersiz sorgu parametreleri 400 yerine 500 dönüyor (ayrıntılar inline yorumlarda).
+
+Bu PR, servisteki ilk `@RequestParam` endpoint'i. `GlobalExceptionHandler`, `ResponseEntityExceptionHandler`'dan türemiyor ve parametre hatalarını karşılayan bir handler'ı yok. Bu yüzden `MissingServletRequestParameterException` ve `MethodArgumentTypeMismatchException` doğrudan catch-all handler'a düşüyor: https://github.com/piaddys/ddys-bpmn-engine/blob/0f0ca07ee06919ed8e916ec20cfbf0f835fc161b/src/main/java/tr/gov/uhdgm/ddys/bpmn/exception/GlobalExceptionHandler.java#L225-L245",https://github.com/piaddys/ddys-bpmn-engine/pull/339#pullrequestreview-5953369561,
+ddys-bpmn-engine,339,340,inline_comment,4612363428,nazifsurucu,User,2026-11-18T10:25:05Z,src/main/java/tr/gov/uhdgm/ddys/bpmn/controller/ConditionalWaitController.java,67,5954746345,4611277238,"Düzeltildi: a6d409d (develop ikizi #340'ta 933bbb2, patch-id aynı).
+
+`GlobalExceptionHandler`'a iki handler eklendi:
+- `MissingServletRequestParameterException`
+- `MethodArgumentTypeMismatchException`
+
+İkisi de mevcut validasyon handler'larıyla aynı `ProblemDetailDto` yapısında yanıt veriyor: 400, `VALIDATION.DEFAULT`, domain USER, severity LOW. `errors[0]` parametre adını ve maskelenmiş reddedilen değeri taşıyor. Log seviyesi WARN; catch-all'a düşen yok.
+
+Kanıt `ConditionalWaitControllerValidationTest`'te. İstek gerçek dispatcher, gerçek advice ve Boot'un `ValidationAutoConfiguration`'ı üzerinden geçiyor. Şu üç durumda 400 döndüğü ve servise hiç gidilmediği doğrulanıyor:
+- eksik `variableName` ve eksik `waitingBefore`
+- `+` işareti boşluğa dönüşmüş instant (`2026-01-10T08:00:00 03:00`)
+- `limit=abc`
+
+Handler'ların birim testleri `GlobalExceptionHandlerTest` içinde; hassas parametre adında değerin maskelendiği de test ediliyor. Her handler'ın `@ExceptionHandler`'ı kaldırıldığında bu testler 500 alıp kırılıyor.
+
+Not: ddys-application'daki job `Instant.toString()` gönderiyor, değer her zaman `Z` ile bittiği için `+` durumu pratikte oluşmuyor. Yine de artık 400 dönüyor.
+",https://github.com/piaddys/ddys-bpmn-engine/pull/339#discussion_r4612363428,author_reply
+ddys-bpmn-engine,339,340,inline_comment,4612364168,nazifsurucu,User,2026-11-18T10:25:08Z,src/main/java/tr/gov/uhdgm/ddys/bpmn/controller/ConditionalWaitController.java,,5954747178,4611277250,"Düzeltildi: a6d409d (develop ikizi #340'ta 933bbb2).
+
+Controller'a `@Validated`, `variableName`'e `@NotBlank(message = ValidationConstants.VARIABLE_NAME_BLANK)`, metoda da `@ApiValidationResponse` eklendi. Boş ya da yalnız boşluktan oluşan değer artık mevcut `ConstraintViolationException` handler'ından 400 alıyor (`errors[0].field` = `getConditionalWaits.variableName`) ve servise ulaşmıyor.
+
+Kanıt: `ConditionalWaitControllerValidationTest#getConditionalWaits_when_theVariableNameIsBlank_then_isBadRequestInsteadOfAnEmptyList` (`""""` ve `""   ""`).
+
+Mutasyon sonuçları:
+- `@NotBlank` kaldırılınca 200 dönüyor, yani bildirdiğiniz durum.
+- `@Validated` kaldırılınca 500 dönüyor. Bu durumda Spring'in yerleşik method validation'ı `HandlerMethodValidationException` atıyor ve bu da catch-all'a düşüyor.
+
+Testte geçerli bir istek de var; doğrulama proxy'sinin doğru istekleri servise geçirdiği de böylece kilitleniyor.
+",https://github.com/piaddys/ddys-bpmn-engine/pull/339#discussion_r4612364168,author_reply
+ddys-bpmn-engine,339,340,issue_comment,6975769389,nazifsurucu,User,2026-11-18T10:25:12Z,,,,,"İki blocker da a6d409d ile düzeltildi (develop ikizi #340: 933bbb2). Ayrıntılar inline yanıtlarda.
+
+Özet: eksik ya da tipi tutmayan parametre artık 400 `VALIDATION.DEFAULT` dönüyor, boş `variableName` de 400 alıyor. Bunları uçtan uca `ConditionalWaitControllerValidationTest` kilitliyor. ddys-application tarafında (#599/#600) değişiklik gerekmedi.
+",https://github.com/piaddys/ddys-bpmn-engine/pull/339#issuecomment-6975769389,issue_comment
+ddys-bpmn-engine,339,340,bot_comment,6976101366,sonarqubecloud[bot],Bot,2026-11-18T10:39:48Z,,,,,"## [![Quality Gate Passed](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/checks/QualityGateBadge/qg-passed-20px.png 'Quality Gate Passed')](https://sonarcloud.io/dashboard?id=piaddys_ddys-bpmn-engine&pullRequest=339) **Quality Gate passed**  
+Issues  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 New issues](https://sonarcloud.io/project/issues?id=piaddys_ddys-bpmn-engine&pullRequest=339&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/accepted-16px.png '') [0 Accepted issues](https://sonarcloud.io/project/issues?id=piaddys_ddys-bpmn-engine&pullRequest=339&issueStatuses=ACCEPTED)
+
+Measures  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 Security Hotspots](https://sonarcloud.io/project/security_hotspots?id=piaddys_ddys-bpmn-engine&pullRequest=339&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [96.7% Coverage on New Code](https://sonarcloud.io/component_measures?id=piaddys_ddys-bpmn-engine&pullRequest=339&metric=new_coverage&view=list)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Duplication on New Code](https://sonarcloud.io/component_measures?id=piaddys_ddys-bpmn-engine&pullRequest=339&metric=new_duplicated_lines_density&view=list)  
+  
+<!-- sqra-placement-anchor -->
+[See analysis details on SonarQube Cloud](https://sonarcloud.io/dashboard?id=piaddys_ddys-bpmn-engine&pullRequest=339)
+
+",https://github.com/piaddys/ddys-bpmn-engine/pull/339#issuecomment-6976101366,bot
+ddys-bpmn-engine,340,340,bot_comment,6976103215,sonarqubecloud[bot],Bot,2026-11-18T10:39:53Z,,,,,"## [![Quality Gate Passed](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/checks/QualityGateBadge/qg-passed-20px.png 'Quality Gate Passed')](https://sonarcloud.io/dashboard?id=piaddys_ddys-bpmn-engine&pullRequest=340) **Quality Gate passed**  
+Issues  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 New issues](https://sonarcloud.io/project/issues?id=piaddys_ddys-bpmn-engine&pullRequest=340&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/accepted-16px.png '') [0 Accepted issues](https://sonarcloud.io/project/issues?id=piaddys_ddys-bpmn-engine&pullRequest=340&issueStatuses=ACCEPTED)
+
+Measures  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 Security Hotspots](https://sonarcloud.io/project/security_hotspots?id=piaddys_ddys-bpmn-engine&pullRequest=340&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [96.7% Coverage on New Code](https://sonarcloud.io/component_measures?id=piaddys_ddys-bpmn-engine&pullRequest=340&metric=new_coverage&view=list)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Duplication on New Code](https://sonarcloud.io/component_measures?id=piaddys_ddys-bpmn-engine&pullRequest=340&metric=new_duplicated_lines_density&view=list)  
+  
+<!-- sqra-placement-anchor -->
+[See analysis details on SonarQube Cloud](https://sonarcloud.io/dashboard?id=piaddys_ddys-bpmn-engine&pullRequest=340)
+
+",https://github.com/piaddys/ddys-bpmn-engine/pull/340#issuecomment-6976103215,bot
+ddys-bpmn-engine,341,341,inline_comment,4629575911,kerimalt-pia,User,2026-11-19T13:44:38Z,src/main/resources/processes/train-driver-inspection.bpmn,,5976145468,,"**[Blocker] Gizli akış sonsuz döngü ve token çoğalması yaratıyor**
+
+Modeler'ın ürettiği `Flow_1p1t44n` (JS_ResetFilesClean → ST_FetchLeadAuditor), `Flow_lead_reset` ile ters yönde ve aynı çizgide duruyor (DI satır 785-788 ile 718-721 üst üste). Bu yüzden diyagramda görünmüyor. Sonuç olarak `JS_ResetFilesClean`'in koşulsuz iki çıkışı oluyor (satır 77-78: `Flow_reset_scan` ve `Flow_1p1t44n`) ve Camunda bunu paralel çatallanma olarak işliyor.
+
+**Senaryo:** ST_FetchLeadAuditor → JS_ResetFilesClean adımında token ikiye ayrılıyor. Biri ST_ScanFiles'a, diğeri yeniden ST_FetchLeadAuditor'a gidiyor; oradan tekrar JS_ResetFilesClean'e dönüyor. Her turda yeni bir `/lead-auditor` çağrısı, yeni bir antivirüs taraması ve CC_FilesScanned'de bekleyen yeni bir token oluşuyor; `filesClean` her turda siliniyor. Yöneticiye birden fazla `UT_INS_ManagerReportDecision` açılabiliyor ve süreç COMPLETED'a ulaşamıyor.
+
+**Düzeltme:** Şunların hepsini silin:
+- `Flow_1p1t44n` sequenceFlow'u
+- JS_ResetFilesClean'deki `<bpmn:outgoing>Flow_1p1t44n</bpmn:outgoing>` satırı
+- ST_FetchLeadAuditor'daki `<bpmn:incoming>Flow_1p1t44n</bpmn:incoming>` satırı
+- `Flow_1p1t44n_di` edge'i
+
+Amaç revizeden sonra Başdenetçiyi yeniden çekmekse, `Flow_revise_lead`'in hedefini (şu an JS_ResetFilesClean) ST_FetchLeadAuditor yapın; akışın adı da bunu ima ediyor.",https://github.com/piaddys/ddys-bpmn-engine/pull/341#discussion_r4629575911,
+ddys-bpmn-engine,341,341,inline_comment,4629575929,kerimalt-pia,User,2026-11-19T13:44:38Z,src/main/resources/processes/train-driver-inspection.bpmn,141,5976145468,,"**[Koşullu blocker] Yarıda kalmış eski sürüm süreçler için geçiş planı yok**
+
+Yeni dosya yeni bir tanım sürümü olarak deploy ediliyor. Eski sürümde `UT_INS_SecondInspectorReview`'da bekleyen süreçler eski akışta kalıyor ve eski akış `TRAIN_DRIVER_INSPECTION_REVISION_REQUESTED` ile `TRAIN_DRIVER_INSPECTION_COMPLETED` şablonlarını kullanıyor. definition-model#123 bu iki şablonu soft-delete ediyor; ddys-application#604 de `TrainDriverInspectionSecondInspectorRule`'a dokunuyor.
+
+**Senaryo:** Deploy anında 2. denetçi onayında bekleyen bir süreç var. 2. denetçi iade ederse `ST_RevisionNotificationToInspector`, onaylarsa `ST_CompletedNotificationTo*Inspector` silinmiş şablonla `/notifications` çağırıyor. Bildirim servisi ""şablon bulunamadı"" hatası verirse süreç Sistem Hatası task'ına düşüyor ve retry bu sorunu çözmüyor.
+
+**Düzeltme:** Test ve canlı ortamda eski sürümde bekleyen makinist denetimi olup olmadığını kontrol edin.
+- Yoksa bunu PR'a not düşmeniz yeterli; bulgu kapanır.
+- Varsa ya süreçleri TokenMigrationController ile yeni sürüme taşıyın ya da şablonların soft-delete'ini eski süreçler bitene kadar erteleyin.",https://github.com/piaddys/ddys-bpmn-engine/pull/341#discussion_r4629575929,
+ddys-bpmn-engine,341,341,changes_requested,5976145468,kerimalt-pia,User,2026-11-19T13:44:38Z,,,5976145468,,"Merge'den önce düzeltilmesi gereken iki bulgu var; ayrıntılar inline yorumlarda.
+
+1. **Sonsuz döngü (blocker):** `JS_ResetFilesClean`'den koşulsuz iki çıkış var, bu yüzden süreç hiç tamamlanmıyor.
+2. **Yarıda kalmış eski süreçler (koşullu blocker):** definition-model#123 eski akışın kullandığı iki şablonu soft-delete ediyor.
+
+**Merge sırası notu:** Bu PR definition-model#123 (`TRAIN_DRIVER_INSPECTION_MANAGER_RETURNED`, 1.0.71) ve ddys-application#604'e (`/completion-notifications`, makinist rapor/Başdenetçi desteği) dayanıyor. Engine bu ikisinden önce deploy edilmemeli.",https://github.com/piaddys/ddys-bpmn-engine/pull/341#pullrequestreview-5976145468,
+ddys-bpmn-engine,341,341,inline_comment,4639682283,muhammetyetis,User,2026-11-20T07:30:26Z,src/main/resources/processes/train-driver-inspection.bpmn,,5989019225,4629575911,"Haklısın, doğrulandı ve düzeltildi (e5edec4). Flow_1p1t44n, iki outgoing/incoming satırı ve DI edge'i silindi. Önerdiğin gibi Flow_revise_lead artık ST_FetchLeadAuditor'a gidiyor; revizyonda ekip değişebildiği için başdenetçi yeniden çekiliyor. Model, gateway dışında hiçbir adımın birden fazla çıkışı olmadığı kontrolüyle de doğrulandı.",https://github.com/piaddys/ddys-bpmn-engine/pull/341#discussion_r4639682283,author_reply
+ddys-bpmn-engine,341,341,inline_comment,4639682662,muhammetyetis,User,2026-11-20T07:30:29Z,src/main/resources/processes/train-driver-inspection.bpmn,141,5989019755,4629575929,Bu konuda değişiklik yapmıyoruz. DDYS development aşamasında ve ortamlarda yalnız test verisi var; eski sürümde bekleyen makinist denetimi süreçleri için geçiş veya geriye uyumluluk hedeflenmiyor.,https://github.com/piaddys/ddys-bpmn-engine/pull/341#discussion_r4639682662,author_reply
+ddys-bpmn-engine,341,341,bot_comment,7033684432,sonarqubecloud[bot],Bot,2026-11-20T07:49:45Z,,,,,"## [![Quality Gate Passed](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/checks/QualityGateBadge/qg-passed-20px.png 'Quality Gate Passed')](https://sonarcloud.io/dashboard?id=piaddys_ddys-bpmn-engine&pullRequest=341) **Quality Gate passed**  
+Issues  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 New issues](https://sonarcloud.io/project/issues?id=piaddys_ddys-bpmn-engine&pullRequest=341&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/accepted-16px.png '') [0 Accepted issues](https://sonarcloud.io/project/issues?id=piaddys_ddys-bpmn-engine&pullRequest=341&issueStatuses=ACCEPTED)
+
+Measures  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 Security Hotspots](https://sonarcloud.io/project/security_hotspots?id=piaddys_ddys-bpmn-engine&pullRequest=341&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Coverage on New Code](https://sonarcloud.io/component_measures?id=piaddys_ddys-bpmn-engine&pullRequest=341&metric=new_coverage&view=list)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Duplication on New Code](https://sonarcloud.io/component_measures?id=piaddys_ddys-bpmn-engine&pullRequest=341&metric=new_duplicated_lines_density&view=list)  
+  
+<!-- sqra-placement-anchor -->
+[See analysis details on SonarQube Cloud](https://sonarcloud.io/dashboard?id=piaddys_ddys-bpmn-engine&pullRequest=341)
+
+",https://github.com/piaddys/ddys-bpmn-engine/pull/341#issuecomment-7033684432,bot
+application-model,206,206,bot_comment,6976106597,sonarqubecloud[bot],Bot,2026-11-18T10:40:03Z,,,,,"## [![Quality Gate Passed](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/checks/QualityGateBadge/qg-passed-20px.png 'Quality Gate Passed')](https://sonarcloud.io/dashboard?id=piaddys_application-model&pullRequest=206) **Quality Gate passed**  
+Issues  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 New issues](https://sonarcloud.io/project/issues?id=piaddys_application-model&pullRequest=206&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/accepted-16px.png '') [0 Accepted issues](https://sonarcloud.io/project/issues?id=piaddys_application-model&pullRequest=206&issueStatuses=ACCEPTED)
+
+Measures  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 Security Hotspots](https://sonarcloud.io/project/security_hotspots?id=piaddys_application-model&pullRequest=206&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Coverage on New Code](https://sonarcloud.io/component_measures?id=piaddys_application-model&pullRequest=206&metric=new_coverage&view=list)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Duplication on New Code](https://sonarcloud.io/component_measures?id=piaddys_application-model&pullRequest=206&metric=new_duplicated_lines_density&view=list)  
+  
+<!-- sqra-placement-anchor -->
+[See analysis details on SonarQube Cloud](https://sonarcloud.io/dashboard?id=piaddys_application-model&pullRequest=206)
+
+",https://github.com/piaddys/application-model/pull/206#issuecomment-6976106597,bot
+application-model,207,207,bot_comment,7009473762,sonarqubecloud[bot],Bot,2026-11-19T12:44:13Z,,,,,"## [![Quality Gate Passed](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/checks/QualityGateBadge/qg-passed-20px.png 'Quality Gate Passed')](https://sonarcloud.io/dashboard?id=piaddys_application-model&pullRequest=207) **Quality Gate passed**  
+Issues  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 New issues](https://sonarcloud.io/project/issues?id=piaddys_application-model&pullRequest=207&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/accepted-16px.png '') [0 Accepted issues](https://sonarcloud.io/project/issues?id=piaddys_application-model&pullRequest=207&issueStatuses=ACCEPTED)
+
+Measures  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 Security Hotspots](https://sonarcloud.io/project/security_hotspots?id=piaddys_application-model&pullRequest=207&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Coverage on New Code](https://sonarcloud.io/component_measures?id=piaddys_application-model&pullRequest=207&metric=new_coverage&view=list)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Duplication on New Code](https://sonarcloud.io/component_measures?id=piaddys_application-model&pullRequest=207&metric=new_duplicated_lines_density&view=list)  
+  
+<!-- sqra-placement-anchor -->
+[See analysis details on SonarQube Cloud](https://sonarcloud.io/dashboard?id=piaddys_application-model&pullRequest=207)
+
+",https://github.com/piaddys/application-model/pull/207#issuecomment-7009473762,bot
+application-model,208,208,bot_comment,7009534719,sonarqubecloud[bot],Bot,2026-11-19T12:46:46Z,,,,,"## [![Quality Gate Passed](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/checks/QualityGateBadge/qg-passed-20px.png 'Quality Gate Passed')](https://sonarcloud.io/dashboard?id=piaddys_application-model&pullRequest=208) **Quality Gate passed**  
+Issues  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 New issues](https://sonarcloud.io/project/issues?id=piaddys_application-model&pullRequest=208&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/accepted-16px.png '') [0 Accepted issues](https://sonarcloud.io/project/issues?id=piaddys_application-model&pullRequest=208&issueStatuses=ACCEPTED)
+
+Measures  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 Security Hotspots](https://sonarcloud.io/project/security_hotspots?id=piaddys_application-model&pullRequest=208&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Coverage on New Code](https://sonarcloud.io/component_measures?id=piaddys_application-model&pullRequest=208&metric=new_coverage&view=list)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Duplication on New Code](https://sonarcloud.io/component_measures?id=piaddys_application-model&pullRequest=208&metric=new_duplicated_lines_density&view=list)  
+  
+<!-- sqra-placement-anchor -->
+[See analysis details on SonarQube Cloud](https://sonarcloud.io/dashboard?id=piaddys_application-model&pullRequest=208)
+
+",https://github.com/piaddys/application-model/pull/208#issuecomment-7009534719,bot
+ddys-report,109,110,bot_comment,6846797149,sonarqubecloud[bot],Bot,2026-11-13T07:20:36Z,,,,,"## [![Quality Gate Passed](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/checks/QualityGateBadge/qg-passed-20px.png 'Quality Gate Passed')](https://sonarcloud.io/dashboard?id=piaddys_ddys-report&pullRequest=109) **Quality Gate passed**  
+Issues  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 New issues](https://sonarcloud.io/project/issues?id=piaddys_ddys-report&pullRequest=109&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/accepted-16px.png '') [0 Accepted issues](https://sonarcloud.io/project/issues?id=piaddys_ddys-report&pullRequest=109&issueStatuses=ACCEPTED)
+
+Measures  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 Security Hotspots](https://sonarcloud.io/project/security_hotspots?id=piaddys_ddys-report&pullRequest=109&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [93.5% Coverage on New Code](https://sonarcloud.io/component_measures?id=piaddys_ddys-report&pullRequest=109&metric=new_coverage&view=list)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Duplication on New Code](https://sonarcloud.io/component_measures?id=piaddys_ddys-report&pullRequest=109&metric=new_duplicated_lines_density&view=list)  
+  
+<!-- sqra-placement-anchor -->
+[See analysis details on SonarQube Cloud](https://sonarcloud.io/dashboard?id=piaddys_ddys-report&pullRequest=109)
+
+",https://github.com/piaddys/ddys-report/pull/109#issuecomment-6846797149,bot
+ddys-report,110,110,bot_comment,6823335835,sonarqubecloud[bot],Bot,2026-11-12T12:15:21Z,,,,,"## [![Quality Gate Passed](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/checks/QualityGateBadge/qg-passed-20px.png 'Quality Gate Passed')](https://sonarcloud.io/dashboard?id=piaddys_ddys-report&pullRequest=110) **Quality Gate passed**  
+Issues  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 New issues](https://sonarcloud.io/project/issues?id=piaddys_ddys-report&pullRequest=110&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/accepted-16px.png '') [0 Accepted issues](https://sonarcloud.io/project/issues?id=piaddys_ddys-report&pullRequest=110&issueStatuses=ACCEPTED)
+
+Measures  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 Security Hotspots](https://sonarcloud.io/project/security_hotspots?id=piaddys_ddys-report&pullRequest=110&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [93.5% Coverage on New Code](https://sonarcloud.io/component_measures?id=piaddys_ddys-report&pullRequest=110&metric=new_coverage&view=list)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Duplication on New Code](https://sonarcloud.io/component_measures?id=piaddys_ddys-report&pullRequest=110&metric=new_duplicated_lines_density&view=list)  
+  
+<!-- sqra-placement-anchor -->
+[See analysis details on SonarQube Cloud](https://sonarcloud.io/dashboard?id=piaddys_ddys-report&pullRequest=110)
+
+",https://github.com/piaddys/ddys-report/pull/110#issuecomment-6823335835,bot
+ddys-report,114,114,inline_comment,4629578824,kerimalt-pia,User,2026-11-19T13:44:52Z,src/main/resources/reports/train-driver-inspection-report/CERTIFICATE.jrxml,76,5976149091,,"**🔴 Önemli:** Başlık yorumuna göre Kısaltmalar yeni sayfada başlamalı, ancak bu bantta sayfa sonu yok. Kısaltmalar, İÇERİK listesinin hemen altına basılıyor. İÇERİK bandındaki gibi y=0 noktasına bir `<element kind=""break"" .../>` eklenmeli.",https://github.com/piaddys/ddys-report/pull/114#discussion_r4629578824,
+ddys-report,114,114,inline_comment,4629578847,kerimalt-pia,User,2026-11-19T13:44:53Z,src/main/resources/reports/train-driver-inspection-report/CERTIFICATE.jrxml,100,5976149091,,"**🔴 Önemli:** ""1. Denetimin İçeriği"" yeni sayfada başlamalı, ancak bu bantta sayfa sonu yok. Bölüm, Kısaltmalar ve denetim ekibi tablosunun devamına basılıyor. y=0 noktasına break eklenmeli.",https://github.com/piaddys/ddys-report/pull/114#discussion_r4629578847,
+ddys-report,114,114,inline_comment,4629578860,kerimalt-pia,User,2026-11-19T13:44:53Z,src/main/resources/reports/train-driver-inspection-report/CERTIFICATE.jrxml,152,5976149091,,"**🔴 Önemli:** ""2. Bulgular"" yeni sayfada başlamalı, ancak bu bantta sayfa sonu yok. Bölüm, 1.5 makinist tablosunun hemen ardına basılıyor. y=0 noktasına break eklenmeli.",https://github.com/piaddys/ddys-report/pull/114#discussion_r4629578860,
+ddys-report,114,114,changes_requested,5976149091,kerimalt-pia,User,2026-11-19T13:44:53Z,,,5976149091,,"Merge öncesi düzeltilmesi gereken tek konu sayfa sonları.
+
+**🔴 Önemli:** Şablonun başlık yorumu (satır 1) ""the contents, the abbreviations, section 1 and section 2 each start a page"" diyor, ancak şablonda tek bir `kind=""break""` var (satır 67, İÇERİK bandı). Kısaltmalar, ""1. Denetimin İçeriği"" ve ""2. Bulgular"" bantlarında sayfa sonu olmadığından bu bölümler önceki bölümün devamına basılıyor. `expected-texts.json` yalnız metin sırasını doğruladığı için testler bunu yakalamıyor.
+
+İlgili bantlara ayrı ayrı yorum bıraktım. UHDGM örneği bu bölümlerin yeni sayfada başlamasını gerektirmiyorsa break eklemek yerine başlık yorumunun düzeltilmesi de yeterli.",https://github.com/piaddys/ddys-report/pull/114#pullrequestreview-5976149091,
+ddys-report,114,114,inline_comment,4639681425,muhammetyetis,User,2026-11-20T07:30:21Z,src/main/resources/reports/train-driver-inspection-report/CERTIFICATE.jrxml,76,5989018143,4629578824,"Düzeltildi (604800c). UHDGM örneğinde Kısaltmalar, 1. ve 2. bölüm yeni sayfada başlıyor; üç banda da break eklendi. Örnek render artık kapak, İçerik, Kısaltmalar, '1. Denetimin İçeriği' ve '2. Bulgular' için ayrı sayfalar üretiyor.",https://github.com/piaddys/ddys-report/pull/114#discussion_r4639681425,author_reply
+ddys-report,114,114,inline_comment,4639681717,muhammetyetis,User,2026-11-20T07:30:23Z,src/main/resources/reports/train-driver-inspection-report/CERTIFICATE.jrxml,100,5989018504,4629578847,"Düzeltildi, break eklendi (604800c).",https://github.com/piaddys/ddys-report/pull/114#discussion_r4639681717,author_reply
+ddys-report,114,114,inline_comment,4639682005,muhammetyetis,User,2026-11-20T07:30:24Z,src/main/resources/reports/train-driver-inspection-report/CERTIFICATE.jrxml,152,5989018875,4629578860,"Düzeltildi, break eklendi (604800c).",https://github.com/piaddys/ddys-report/pull/114#discussion_r4639682005,author_reply
+ddys-report,114,114,bot_comment,7033775521,sonarqubecloud[bot],Bot,2026-11-20T07:54:54Z,,,,,"## [![Quality Gate Passed](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/checks/QualityGateBadge/qg-passed-20px.png 'Quality Gate Passed')](https://sonarcloud.io/dashboard?id=piaddys_ddys-report&pullRequest=114) **Quality Gate passed**  
+Issues  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 New issues](https://sonarcloud.io/project/issues?id=piaddys_ddys-report&pullRequest=114&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/accepted-16px.png '') [0 Accepted issues](https://sonarcloud.io/project/issues?id=piaddys_ddys-report&pullRequest=114&issueStatuses=ACCEPTED)
+
+Measures  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 Security Hotspots](https://sonarcloud.io/project/security_hotspots?id=piaddys_ddys-report&pullRequest=114&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Coverage on New Code](https://sonarcloud.io/component_measures?id=piaddys_ddys-report&pullRequest=114&metric=new_coverage&view=list)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Duplication on New Code](https://sonarcloud.io/component_measures?id=piaddys_ddys-report&pullRequest=114&metric=new_duplicated_lines_density&view=list)  
+  
+<!-- sqra-placement-anchor -->
+[See analysis details on SonarQube Cloud](https://sonarcloud.io/dashboard?id=piaddys_ddys-report&pullRequest=114)
+
+",https://github.com/piaddys/ddys-report/pull/114#issuecomment-7033775521,bot
+ddys-report,115,115,bot_comment,7033684284,sonarqubecloud[bot],Bot,2026-11-20T07:49:45Z,,,,,"## [![Quality Gate Passed](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/checks/QualityGateBadge/qg-passed-20px.png 'Quality Gate Passed')](https://sonarcloud.io/dashboard?id=piaddys_ddys-report&pullRequest=115) **Quality Gate passed**  
+Issues  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 New issues](https://sonarcloud.io/project/issues?id=piaddys_ddys-report&pullRequest=115&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/accepted-16px.png '') [0 Accepted issues](https://sonarcloud.io/project/issues?id=piaddys_ddys-report&pullRequest=115&issueStatuses=ACCEPTED)
+
+Measures  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 Security Hotspots](https://sonarcloud.io/project/security_hotspots?id=piaddys_ddys-report&pullRequest=115&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [94.8% Coverage on New Code](https://sonarcloud.io/component_measures?id=piaddys_ddys-report&pullRequest=115&metric=new_coverage&view=list)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Duplication on New Code](https://sonarcloud.io/component_measures?id=piaddys_ddys-report&pullRequest=115&metric=new_duplicated_lines_density&view=list)  
+  
+<!-- sqra-placement-anchor -->
+[See analysis details on SonarQube Cloud](https://sonarcloud.io/dashboard?id=piaddys_ddys-report&pullRequest=115)
+
+",https://github.com/piaddys/ddys-report/pull/115#issuecomment-7033684284,bot
+ddys-report,116,117,bot_comment,7012770178,sonarqubecloud[bot],Bot,2026-11-19T14:57:13Z,,,,,"## [![Quality Gate Passed](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/checks/QualityGateBadge/qg-passed-20px.png 'Quality Gate Passed')](https://sonarcloud.io/dashboard?id=piaddys_ddys-report&pullRequest=116) **Quality Gate passed**  
+Issues  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 New issues](https://sonarcloud.io/project/issues?id=piaddys_ddys-report&pullRequest=116&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/accepted-16px.png '') [0 Accepted issues](https://sonarcloud.io/project/issues?id=piaddys_ddys-report&pullRequest=116&issueStatuses=ACCEPTED)
+
+Measures  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 Security Hotspots](https://sonarcloud.io/project/security_hotspots?id=piaddys_ddys-report&pullRequest=116&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Coverage on New Code](https://sonarcloud.io/component_measures?id=piaddys_ddys-report&pullRequest=116&metric=new_coverage&view=list)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Duplication on New Code](https://sonarcloud.io/component_measures?id=piaddys_ddys-report&pullRequest=116&metric=new_duplicated_lines_density&view=list)  
+  
+<!-- sqra-placement-anchor -->
+[See analysis details on SonarQube Cloud](https://sonarcloud.io/dashboard?id=piaddys_ddys-report&pullRequest=116)
+
+",https://github.com/piaddys/ddys-report/pull/116#issuecomment-7012770178,bot
+ddys-report,117,117,bot_comment,7012731702,sonarqubecloud[bot],Bot,2026-11-19T14:55:42Z,,,,,"## [![Quality Gate Passed](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/checks/QualityGateBadge/qg-passed-20px.png 'Quality Gate Passed')](https://sonarcloud.io/dashboard?id=piaddys_ddys-report&pullRequest=117) **Quality Gate passed**  
+Issues  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 New issues](https://sonarcloud.io/project/issues?id=piaddys_ddys-report&pullRequest=117&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/accepted-16px.png '') [0 Accepted issues](https://sonarcloud.io/project/issues?id=piaddys_ddys-report&pullRequest=117&issueStatuses=ACCEPTED)
+
+Measures  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 Security Hotspots](https://sonarcloud.io/project/security_hotspots?id=piaddys_ddys-report&pullRequest=117&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Coverage on New Code](https://sonarcloud.io/component_measures?id=piaddys_ddys-report&pullRequest=117&metric=new_coverage&view=list)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Duplication on New Code](https://sonarcloud.io/component_measures?id=piaddys_ddys-report&pullRequest=117&metric=new_duplicated_lines_density&view=list)  
+  
+<!-- sqra-placement-anchor -->
+[See analysis details on SonarQube Cloud](https://sonarcloud.io/dashboard?id=piaddys_ddys-report&pullRequest=117)
+
+",https://github.com/piaddys/ddys-report/pull/117#issuecomment-7012731702,bot
+definition-model,115,116,bot_comment,6856136479,sonarqubecloud[bot],Bot,2026-11-13T14:39:43Z,,,,,"## [![Quality Gate Passed](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/checks/QualityGateBadge/qg-passed-20px.png 'Quality Gate Passed')](https://sonarcloud.io/dashboard?id=piaddys_definition-model&pullRequest=115) **Quality Gate passed**  
+Issues  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 New issues](https://sonarcloud.io/project/issues?id=piaddys_definition-model&pullRequest=115&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/accepted-16px.png '') [0 Accepted issues](https://sonarcloud.io/project/issues?id=piaddys_definition-model&pullRequest=115&issueStatuses=ACCEPTED)
+
+Measures  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 Security Hotspots](https://sonarcloud.io/project/security_hotspots?id=piaddys_definition-model&pullRequest=115&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Coverage on New Code](https://sonarcloud.io/component_measures?id=piaddys_definition-model&pullRequest=115&metric=new_coverage&view=list)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Duplication on New Code](https://sonarcloud.io/component_measures?id=piaddys_definition-model&pullRequest=115&metric=new_duplicated_lines_density&view=list)  
+  
+<!-- sqra-placement-anchor -->
+[See analysis details on SonarQube Cloud](https://sonarcloud.io/dashboard?id=piaddys_definition-model&pullRequest=115)
+
+",https://github.com/piaddys/definition-model/pull/115#issuecomment-6856136479,bot
+definition-model,116,116,bot_comment,6856194647,sonarqubecloud[bot],Bot,2026-11-13T14:41:55Z,,,,,"## [![Quality Gate Passed](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/checks/QualityGateBadge/qg-passed-20px.png 'Quality Gate Passed')](https://sonarcloud.io/dashboard?id=piaddys_definition-model&pullRequest=116) **Quality Gate passed**  
+Issues  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 New issues](https://sonarcloud.io/project/issues?id=piaddys_definition-model&pullRequest=116&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/accepted-16px.png '') [0 Accepted issues](https://sonarcloud.io/project/issues?id=piaddys_definition-model&pullRequest=116&issueStatuses=ACCEPTED)
+
+Measures  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 Security Hotspots](https://sonarcloud.io/project/security_hotspots?id=piaddys_definition-model&pullRequest=116&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Coverage on New Code](https://sonarcloud.io/component_measures?id=piaddys_definition-model&pullRequest=116&metric=new_coverage&view=list)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Duplication on New Code](https://sonarcloud.io/component_measures?id=piaddys_definition-model&pullRequest=116&metric=new_duplicated_lines_density&view=list)  
+  
+<!-- sqra-placement-anchor -->
+[See analysis details on SonarQube Cloud](https://sonarcloud.io/dashboard?id=piaddys_definition-model&pullRequest=116)
+
+",https://github.com/piaddys/definition-model/pull/116#issuecomment-6856194647,bot
+definition-model,117,118,bot_comment,6987171785,sonarqubecloud[bot],Bot,2026-11-18T18:05:32Z,,,,,"## [![Quality Gate Passed](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/checks/QualityGateBadge/qg-passed-20px.png 'Quality Gate Passed')](https://sonarcloud.io/dashboard?id=piaddys_definition-model&pullRequest=117) **Quality Gate passed**  
+Issues  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 New issues](https://sonarcloud.io/project/issues?id=piaddys_definition-model&pullRequest=117&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/accepted-16px.png '') [0 Accepted issues](https://sonarcloud.io/project/issues?id=piaddys_definition-model&pullRequest=117&issueStatuses=ACCEPTED)
+
+Measures  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 Security Hotspots](https://sonarcloud.io/project/security_hotspots?id=piaddys_definition-model&pullRequest=117&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Coverage on New Code](https://sonarcloud.io/component_measures?id=piaddys_definition-model&pullRequest=117&metric=new_coverage&view=list)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Duplication on New Code](https://sonarcloud.io/component_measures?id=piaddys_definition-model&pullRequest=117&metric=new_duplicated_lines_density&view=list)  
+  
+<!-- sqra-placement-anchor -->
+[See analysis details on SonarQube Cloud](https://sonarcloud.io/dashboard?id=piaddys_definition-model&pullRequest=117)
+
+",https://github.com/piaddys/definition-model/pull/117#issuecomment-6987171785,bot
+definition-model,118,118,bot_comment,6987169078,sonarqubecloud[bot],Bot,2026-11-18T18:05:25Z,,,,,"## [![Quality Gate Passed](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/checks/QualityGateBadge/qg-passed-20px.png 'Quality Gate Passed')](https://sonarcloud.io/dashboard?id=piaddys_definition-model&pullRequest=118) **Quality Gate passed**  
+Issues  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 New issues](https://sonarcloud.io/project/issues?id=piaddys_definition-model&pullRequest=118&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/accepted-16px.png '') [0 Accepted issues](https://sonarcloud.io/project/issues?id=piaddys_definition-model&pullRequest=118&issueStatuses=ACCEPTED)
+
+Measures  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 Security Hotspots](https://sonarcloud.io/project/security_hotspots?id=piaddys_definition-model&pullRequest=118&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Coverage on New Code](https://sonarcloud.io/component_measures?id=piaddys_definition-model&pullRequest=118&metric=new_coverage&view=list)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Duplication on New Code](https://sonarcloud.io/component_measures?id=piaddys_definition-model&pullRequest=118&metric=new_duplicated_lines_density&view=list)  
+  
+<!-- sqra-placement-anchor -->
+[See analysis details on SonarQube Cloud](https://sonarcloud.io/dashboard?id=piaddys_definition-model&pullRequest=118)
+
+",https://github.com/piaddys/definition-model/pull/118#issuecomment-6987169078,bot
+definition-model,119,120,bot_comment,6941100801,sonarqubecloud[bot],Bot,2026-11-17T06:56:20Z,,,,,"## [![Quality Gate Passed](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/checks/QualityGateBadge/qg-passed-20px.png 'Quality Gate Passed')](https://sonarcloud.io/dashboard?id=piaddys_definition-model&pullRequest=119) **Quality Gate passed**  
+Issues  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 New issues](https://sonarcloud.io/project/issues?id=piaddys_definition-model&pullRequest=119&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/accepted-16px.png '') [0 Accepted issues](https://sonarcloud.io/project/issues?id=piaddys_definition-model&pullRequest=119&issueStatuses=ACCEPTED)
+
+Measures  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 Security Hotspots](https://sonarcloud.io/project/security_hotspots?id=piaddys_definition-model&pullRequest=119&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Coverage on New Code](https://sonarcloud.io/component_measures?id=piaddys_definition-model&pullRequest=119&metric=new_coverage&view=list)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Duplication on New Code](https://sonarcloud.io/component_measures?id=piaddys_definition-model&pullRequest=119&metric=new_duplicated_lines_density&view=list)  
+  
+<!-- sqra-placement-anchor -->
+[See analysis details on SonarQube Cloud](https://sonarcloud.io/dashboard?id=piaddys_definition-model&pullRequest=119)
+
+",https://github.com/piaddys/definition-model/pull/119#issuecomment-6941100801,bot
+definition-model,120,120,bot_comment,6978210560,sonarqubecloud[bot],Bot,2026-11-18T12:12:36Z,,,,,"## [![Quality Gate Passed](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/checks/QualityGateBadge/qg-passed-20px.png 'Quality Gate Passed')](https://sonarcloud.io/dashboard?id=piaddys_definition-model&pullRequest=120) **Quality Gate passed**  
+Issues  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 New issues](https://sonarcloud.io/project/issues?id=piaddys_definition-model&pullRequest=120&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/accepted-16px.png '') [0 Accepted issues](https://sonarcloud.io/project/issues?id=piaddys_definition-model&pullRequest=120&issueStatuses=ACCEPTED)
+
+Measures  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 Security Hotspots](https://sonarcloud.io/project/security_hotspots?id=piaddys_definition-model&pullRequest=120&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Coverage on New Code](https://sonarcloud.io/component_measures?id=piaddys_definition-model&pullRequest=120&metric=new_coverage&view=list)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Duplication on New Code](https://sonarcloud.io/component_measures?id=piaddys_definition-model&pullRequest=120&metric=new_duplicated_lines_density&view=list)  
+  
+<!-- sqra-placement-anchor -->
+[See analysis details on SonarQube Cloud](https://sonarcloud.io/dashboard?id=piaddys_definition-model&pullRequest=120)
+
+",https://github.com/piaddys/definition-model/pull/120#issuecomment-6978210560,bot
+definition-model,121,121,bot_comment,6945691360,sonarqubecloud[bot],Bot,2026-11-17T10:39:53Z,,,,,"## [![Quality Gate Passed](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/checks/QualityGateBadge/qg-passed-20px.png 'Quality Gate Passed')](https://sonarcloud.io/dashboard?id=piaddys_definition-model&pullRequest=121) **Quality Gate passed**  
+Issues  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 New issues](https://sonarcloud.io/project/issues?id=piaddys_definition-model&pullRequest=121&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/accepted-16px.png '') [0 Accepted issues](https://sonarcloud.io/project/issues?id=piaddys_definition-model&pullRequest=121&issueStatuses=ACCEPTED)
+
+Measures  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 Security Hotspots](https://sonarcloud.io/project/security_hotspots?id=piaddys_definition-model&pullRequest=121&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Coverage on New Code](https://sonarcloud.io/component_measures?id=piaddys_definition-model&pullRequest=121&metric=new_coverage&view=list)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Duplication on New Code](https://sonarcloud.io/component_measures?id=piaddys_definition-model&pullRequest=121&metric=new_duplicated_lines_density&view=list)  
+  
+<!-- sqra-placement-anchor -->
+[See analysis details on SonarQube Cloud](https://sonarcloud.io/dashboard?id=piaddys_definition-model&pullRequest=121)
+
+",https://github.com/piaddys/definition-model/pull/121#issuecomment-6945691360,bot
+definition-model,122,122,bot_comment,6948401018,sonarqubecloud[bot],Bot,2026-11-17T12:44:42Z,,,,,"## [![Quality Gate Passed](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/checks/QualityGateBadge/qg-passed-20px.png 'Quality Gate Passed')](https://sonarcloud.io/dashboard?id=piaddys_definition-model&pullRequest=122) **Quality Gate passed**  
+Issues  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 New issues](https://sonarcloud.io/project/issues?id=piaddys_definition-model&pullRequest=122&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/accepted-16px.png '') [0 Accepted issues](https://sonarcloud.io/project/issues?id=piaddys_definition-model&pullRequest=122&issueStatuses=ACCEPTED)
+
+Measures  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 Security Hotspots](https://sonarcloud.io/project/security_hotspots?id=piaddys_definition-model&pullRequest=122&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Coverage on New Code](https://sonarcloud.io/component_measures?id=piaddys_definition-model&pullRequest=122&metric=new_coverage&view=list)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Duplication on New Code](https://sonarcloud.io/component_measures?id=piaddys_definition-model&pullRequest=122&metric=new_duplicated_lines_density&view=list)  
+  
+<!-- sqra-placement-anchor -->
+[See analysis details on SonarQube Cloud](https://sonarcloud.io/dashboard?id=piaddys_definition-model&pullRequest=122)
+
+",https://github.com/piaddys/definition-model/pull/122#issuecomment-6948401018,bot
+definition-model,123,123,bot_comment,7009483948,sonarqubecloud[bot],Bot,2026-11-19T12:44:38Z,,,,,"## [![Quality Gate Passed](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/checks/QualityGateBadge/qg-passed-20px.png 'Quality Gate Passed')](https://sonarcloud.io/dashboard?id=piaddys_definition-model&pullRequest=123) **Quality Gate passed**  
+Issues  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 New issues](https://sonarcloud.io/project/issues?id=piaddys_definition-model&pullRequest=123&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/accepted-16px.png '') [0 Accepted issues](https://sonarcloud.io/project/issues?id=piaddys_definition-model&pullRequest=123&issueStatuses=ACCEPTED)
+
+Measures  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 Security Hotspots](https://sonarcloud.io/project/security_hotspots?id=piaddys_definition-model&pullRequest=123&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Coverage on New Code](https://sonarcloud.io/component_measures?id=piaddys_definition-model&pullRequest=123&metric=new_coverage&view=list)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Duplication on New Code](https://sonarcloud.io/component_measures?id=piaddys_definition-model&pullRequest=123&metric=new_duplicated_lines_density&view=list)  
+  
+<!-- sqra-placement-anchor -->
+[See analysis details on SonarQube Cloud](https://sonarcloud.io/dashboard?id=piaddys_definition-model&pullRequest=123)
+
+",https://github.com/piaddys/definition-model/pull/123#issuecomment-7009483948,bot
+definition-model,124,124,bot_comment,7038523666,sonarqubecloud[bot],Bot,2026-11-20T11:35:30Z,,,,,"## [![Quality Gate Passed](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/checks/QualityGateBadge/qg-passed-20px.png 'Quality Gate Passed')](https://sonarcloud.io/dashboard?id=piaddys_definition-model&pullRequest=124) **Quality Gate passed**  
+Issues  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 New issues](https://sonarcloud.io/project/issues?id=piaddys_definition-model&pullRequest=124&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/accepted-16px.png '') [0 Accepted issues](https://sonarcloud.io/project/issues?id=piaddys_definition-model&pullRequest=124&issueStatuses=ACCEPTED)
+
+Measures  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 Security Hotspots](https://sonarcloud.io/project/security_hotspots?id=piaddys_definition-model&pullRequest=124&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Coverage on New Code](https://sonarcloud.io/component_measures?id=piaddys_definition-model&pullRequest=124&metric=new_coverage&view=list)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Duplication on New Code](https://sonarcloud.io/component_measures?id=piaddys_definition-model&pullRequest=124&metric=new_duplicated_lines_density&view=list)  
+  
+<!-- sqra-placement-anchor -->
+[See analysis details on SonarQube Cloud](https://sonarcloud.io/dashboard?id=piaddys_definition-model&pullRequest=124)
+
+",https://github.com/piaddys/definition-model/pull/124#issuecomment-7038523666,bot
+definition-model,125,125,bot_comment,7033795144,sonarqubecloud[bot],Bot,2026-11-20T07:56:01Z,,,,,"## [![Quality Gate Passed](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/checks/QualityGateBadge/qg-passed-20px.png 'Quality Gate Passed')](https://sonarcloud.io/dashboard?id=piaddys_definition-model&pullRequest=125) **Quality Gate passed**  
+Issues  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 New issues](https://sonarcloud.io/project/issues?id=piaddys_definition-model&pullRequest=125&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/accepted-16px.png '') [0 Accepted issues](https://sonarcloud.io/project/issues?id=piaddys_definition-model&pullRequest=125&issueStatuses=ACCEPTED)
+
+Measures  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 Security Hotspots](https://sonarcloud.io/project/security_hotspots?id=piaddys_definition-model&pullRequest=125&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Coverage on New Code](https://sonarcloud.io/component_measures?id=piaddys_definition-model&pullRequest=125&metric=new_coverage&view=list)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Duplication on New Code](https://sonarcloud.io/component_measures?id=piaddys_definition-model&pullRequest=125&metric=new_duplicated_lines_density&view=list)  
+  
+<!-- sqra-placement-anchor -->
+[See analysis details on SonarQube Cloud](https://sonarcloud.io/dashboard?id=piaddys_definition-model&pullRequest=125)
+
+",https://github.com/piaddys/definition-model/pull/125#issuecomment-7033795144,bot
+ddys-definition,113,114,bot_comment,7003620849,sonarqubecloud[bot],Bot,2026-11-19T08:16:50Z,,,,,"## [![Quality Gate Passed](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/checks/QualityGateBadge/qg-passed-20px.png 'Quality Gate Passed')](https://sonarcloud.io/dashboard?id=piaddys_ddys-definition&pullRequest=113) **Quality Gate passed**  
+Issues  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 New issues](https://sonarcloud.io/project/issues?id=piaddys_ddys-definition&pullRequest=113&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/accepted-16px.png '') [0 Accepted issues](https://sonarcloud.io/project/issues?id=piaddys_ddys-definition&pullRequest=113&issueStatuses=ACCEPTED)
+
+Measures  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 Security Hotspots](https://sonarcloud.io/project/security_hotspots?id=piaddys_ddys-definition&pullRequest=113&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Coverage on New Code](https://sonarcloud.io/component_measures?id=piaddys_ddys-definition&pullRequest=113&metric=new_coverage&view=list)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Duplication on New Code](https://sonarcloud.io/component_measures?id=piaddys_ddys-definition&pullRequest=113&metric=new_duplicated_lines_density&view=list)  
+  
+<!-- sqra-placement-anchor -->
+[See analysis details on SonarQube Cloud](https://sonarcloud.io/dashboard?id=piaddys_ddys-definition&pullRequest=113)
+
+",https://github.com/piaddys/ddys-definition/pull/113#issuecomment-7003620849,bot
+ddys-definition,114,114,bot_comment,7003323579,sonarqubecloud[bot],Bot,2026-11-19T08:01:49Z,,,,,"## [![Quality Gate Passed](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/checks/QualityGateBadge/qg-passed-20px.png 'Quality Gate Passed')](https://sonarcloud.io/dashboard?id=piaddys_ddys-definition&pullRequest=114) **Quality Gate passed**  
+Issues  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 New issues](https://sonarcloud.io/project/issues?id=piaddys_ddys-definition&pullRequest=114&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/accepted-16px.png '') [0 Accepted issues](https://sonarcloud.io/project/issues?id=piaddys_ddys-definition&pullRequest=114&issueStatuses=ACCEPTED)
+
+Measures  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 Security Hotspots](https://sonarcloud.io/project/security_hotspots?id=piaddys_ddys-definition&pullRequest=114&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Coverage on New Code](https://sonarcloud.io/component_measures?id=piaddys_ddys-definition&pullRequest=114&metric=new_coverage&view=list)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Duplication on New Code](https://sonarcloud.io/component_measures?id=piaddys_ddys-definition&pullRequest=114&metric=new_duplicated_lines_density&view=list)  
+  
+<!-- sqra-placement-anchor -->
+[See analysis details on SonarQube Cloud](https://sonarcloud.io/dashboard?id=piaddys_ddys-definition&pullRequest=114)
+
+",https://github.com/piaddys/ddys-definition/pull/114#issuecomment-7003323579,bot
+ddys-definition,115,116,bot_comment,6982280271,sonarqubecloud[bot],Bot,2026-11-18T14:59:01Z,,,,,"## [![Quality Gate Passed](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/checks/QualityGateBadge/qg-passed-20px.png 'Quality Gate Passed')](https://sonarcloud.io/dashboard?id=piaddys_ddys-definition&pullRequest=115) **Quality Gate passed**  
+Issues  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 New issues](https://sonarcloud.io/project/issues?id=piaddys_ddys-definition&pullRequest=115&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/accepted-16px.png '') [0 Accepted issues](https://sonarcloud.io/project/issues?id=piaddys_ddys-definition&pullRequest=115&issueStatuses=ACCEPTED)
+
+Measures  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 Security Hotspots](https://sonarcloud.io/project/security_hotspots?id=piaddys_ddys-definition&pullRequest=115&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Coverage on New Code](https://sonarcloud.io/component_measures?id=piaddys_ddys-definition&pullRequest=115&metric=new_coverage&view=list)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Duplication on New Code](https://sonarcloud.io/component_measures?id=piaddys_ddys-definition&pullRequest=115&metric=new_duplicated_lines_density&view=list)  
+  
+<!-- sqra-placement-anchor -->
+[See analysis details on SonarQube Cloud](https://sonarcloud.io/dashboard?id=piaddys_ddys-definition&pullRequest=115)
+
+",https://github.com/piaddys/ddys-definition/pull/115#issuecomment-6982280271,bot
+ddys-definition,116,116,bot_comment,6982291521,sonarqubecloud[bot],Bot,2026-11-18T14:59:26Z,,,,,"## [![Quality Gate Passed](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/checks/QualityGateBadge/qg-passed-20px.png 'Quality Gate Passed')](https://sonarcloud.io/dashboard?id=piaddys_ddys-definition&pullRequest=116) **Quality Gate passed**  
+Issues  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 New issues](https://sonarcloud.io/project/issues?id=piaddys_ddys-definition&pullRequest=116&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/accepted-16px.png '') [0 Accepted issues](https://sonarcloud.io/project/issues?id=piaddys_ddys-definition&pullRequest=116&issueStatuses=ACCEPTED)
+
+Measures  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 Security Hotspots](https://sonarcloud.io/project/security_hotspots?id=piaddys_ddys-definition&pullRequest=116&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Coverage on New Code](https://sonarcloud.io/component_measures?id=piaddys_ddys-definition&pullRequest=116&metric=new_coverage&view=list)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Duplication on New Code](https://sonarcloud.io/component_measures?id=piaddys_ddys-definition&pullRequest=116&metric=new_duplicated_lines_density&view=list)  
+  
+<!-- sqra-placement-anchor -->
+[See analysis details on SonarQube Cloud](https://sonarcloud.io/dashboard?id=piaddys_ddys-definition&pullRequest=116)
+
+",https://github.com/piaddys/ddys-definition/pull/116#issuecomment-6982291521,bot
+ddys-definition,119,119,inline_comment,4629585333,kerimalt-pia,User,2026-11-19T13:45:27Z,src/main/resources/db/changelog/db.changelog-master.xml,,5976157361,,"🔴 **Blocker: changelog numarası çakışıyor**
+
+Bu satır definition-model #123'teki `definition-model-db-changelog-1.0.71.xml` dosyasını include ediyor. Açık DDYS-10244 PR'ları (definition-model #124, ddys-definition #120) aynı adla farklı içerikte bir 1.0.71 ekliyor (dati_reference tabloları). #120 de 1.0.71–1.0.74 aralığını kullanıyor.
+
+**Sonuç:** İki definition-model PR'ı da merge edilirse aynı yolda add/add conflict çıkar ya da jar'a yalnızca biri girer. Biri dev/test'te çalıştıktan sonra dosya yeniden adlandırılırsa Liquibase onu yeni bir dosya adı altında yeni changeset'ler olarak görür. Sonuçta ya bildirim şablonları seed edilmez (`TRAIN_DRIVER_INSPECTION_MANAGER_RETURNED` 422 döner) ya da dati_reference tabloları oluşmaz.
+
+**Öneri:** Changelog'u boş bir numaraya (1.0.75+) taşıyın. Değişikliği definition-model'de, bu satırda ve README/CLAUDE.md/`NotificationTemplateSeedIT` içindeki referanslarda birlikte yapın.",https://github.com/piaddys/ddys-definition/pull/119#discussion_r4629585333,
+ddys-definition,119,119,inline_comment,4629585352,kerimalt-pia,User,2026-11-19T13:45:27Z,src/main/resources/db/changelog/db.changelog-master.xml,,5976157361,,"🔴 **Blocker: eski şablonlar BPMN hâlâ kullanırken soft-delete ediliyor**
+
+1.0.71 include edildiği anda `TRAIN_DRIVER_INSPECTION_REVISION_REQUESTED` ve `TRAIN_DRIVER_INSPECTION_COMPLETED` soft-delete ediliyor. Develop'taki `train-driver-inspection.bpmn` bu iki kodu hâlâ `templateKey` olarak gönderiyor (satır 167, 258, 299). ddys-bpmn-engine #341 deploy edildikten sonra da eski tanımla başlamış process instance'lar eski sürümde kalır.
+
+**Sonuç:** Deploy öncesi başlamış bir makinist denetimi ikinci denetçi iadesine ya da tamamlanma adımına geldiğinde ddys-notification 'bilinmeyen şablon' nedeniyle 422 döner. Service task ""Sistem Hatası"" retry görevine düşer ve her denemede yeniden hata alır. Bildirim gitmez, instance tamamlanamaz. Definition, #341'den önce deploy edilirse tüm yeni instance'lar da aynı şekilde takılır.
+
+**Öneri:** Bu changelog yalnızca yeni şablonları eklesin. Eski iki şablonu, eski process sürümünde instance kalmadığında (ya da hepsi migrate edildiğinde) ayrı bir changelog ile emekliye ayırın.",https://github.com/piaddys/ddys-definition/pull/119#discussion_r4629585352,
+ddys-definition,119,119,changes_requested,5976157361,kerimalt-pia,User,2026-11-19T13:45:27Z,,,5976157361,,"İki merge blocker var, ikisi de aynı include satırında ayrı yorum olarak yazıldı:
+
+1. **Changelog numarası çakışıyor:** 1.0.71, açık DDYS-10244 PR'larıyla (ddys-definition #120, definition-model #124) çakışıyor.
+2. **Eski şablonlar erken soft-delete ediliyor:** Develop'taki BPMN'in hâlâ gönderdiği iki şablon kaldırılıyor. Devam eden denetimler takılı kalır.
+
+**Merge/deploy sırası:** 1.0.71 dosyası şu an yalnızca definition-model #123'te var, önce #123 merge edilmeli. ddys-bpmn-engine #341 de bu PR'dan önce ya da onunla aynı anda deploy edilmeli.",https://github.com/piaddys/ddys-definition/pull/119#pullrequestreview-5976157361,
+ddys-definition,119,119,inline_comment,4639679395,muhammetyetis,User,2026-11-20T07:30:08Z,src/main/resources/db/changelog/db.changelog-master.xml,,5989015706,4629585333,"Düzeltildi. DDYS-10244 PR'ları 1.0.71–1.0.74'ü kullandığı için changelog ilk boş numaraya, 1.0.75'e taşındı (definition-model 8120a5b, ddys-definition 2a5758d). Master include, NotificationTemplateSeedIT, README ve CLAUDE.md referansları birlikte güncellendi; NotificationTemplateSeedIT 17/17 geçiyor.",https://github.com/piaddys/ddys-definition/pull/119#discussion_r4639679395,author_reply
+ddys-definition,119,119,inline_comment,4639679691,muhammetyetis,User,2026-11-20T07:30:10Z,src/main/resources/db/changelog/db.changelog-master.xml,,5989016077,4629585352,Bu konuda değişiklik yapmıyoruz. DDYS şu an development aşamasında ve ortamlarda yalnız test verisi var; eski süreç sürümlerinde bekleyen instance'lar için geriye uyumluluk korunmuyor. Eski iki şablon bu yüzden 1.0.75 içinde emekliye ayrılmaya devam ediyor.,https://github.com/piaddys/ddys-definition/pull/119#discussion_r4639679691,author_reply
+ddys-definition,119,119,bot_comment,7035197626,sonarqubecloud[bot],Bot,2026-11-20T09:06:04Z,,,,,"## [![Quality Gate Passed](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/checks/QualityGateBadge/qg-passed-20px.png 'Quality Gate Passed')](https://sonarcloud.io/dashboard?id=piaddys_ddys-definition&pullRequest=119) **Quality Gate passed**  
+Issues  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 New issues](https://sonarcloud.io/project/issues?id=piaddys_ddys-definition&pullRequest=119&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/accepted-16px.png '') [0 Accepted issues](https://sonarcloud.io/project/issues?id=piaddys_ddys-definition&pullRequest=119&issueStatuses=ACCEPTED)
+
+Measures  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 Security Hotspots](https://sonarcloud.io/project/security_hotspots?id=piaddys_ddys-definition&pullRequest=119&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Coverage on New Code](https://sonarcloud.io/component_measures?id=piaddys_ddys-definition&pullRequest=119&metric=new_coverage&view=list)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Duplication on New Code](https://sonarcloud.io/component_measures?id=piaddys_ddys-definition&pullRequest=119&metric=new_duplicated_lines_density&view=list)  
+  
+<!-- sqra-placement-anchor -->
+[See analysis details on SonarQube Cloud](https://sonarcloud.io/dashboard?id=piaddys_ddys-definition&pullRequest=119)
+
+",https://github.com/piaddys/ddys-definition/pull/119#issuecomment-7035197626,bot
+notification-model,95,95,bot_comment,7009448133,sonarqubecloud[bot],Bot,2026-11-19T12:43:05Z,,,,,"## [![Quality Gate Passed](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/checks/QualityGateBadge/qg-passed-20px.png 'Quality Gate Passed')](https://sonarcloud.io/dashboard?id=piaddys_notification-model&pullRequest=95) **Quality Gate passed**  
+Issues  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 New issues](https://sonarcloud.io/project/issues?id=piaddys_notification-model&pullRequest=95&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/accepted-16px.png '') [0 Accepted issues](https://sonarcloud.io/project/issues?id=piaddys_notification-model&pullRequest=95&issueStatuses=ACCEPTED)
+
+Measures  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 Security Hotspots](https://sonarcloud.io/project/security_hotspots?id=piaddys_notification-model&pullRequest=95&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Coverage on New Code](https://sonarcloud.io/component_measures?id=piaddys_notification-model&pullRequest=95&metric=new_coverage&view=list)  
+![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0.0% Duplication on New Code](https://sonarcloud.io/component_measures?id=piaddys_notification-model&pullRequest=95&metric=new_duplicated_lines_density&view=list)  
+  
+<!-- sqra-placement-anchor -->
+[See analysis details on SonarQube Cloud](https://sonarcloud.io/dashboard?id=piaddys_notification-model&pullRequest=95)
+
+",https://github.com/piaddys/notification-model/pull/95#issuecomment-7009448133,bot

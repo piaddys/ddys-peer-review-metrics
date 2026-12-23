@@ -25,32 +25,64 @@ Any group with fewer than THIN PRs is flagged.
 """
 from __future__ import annotations
 
+import argparse
 import csv
 import re
 import statistics as st
 from collections import Counter, defaultdict
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "data"
 OUT = ROOT / "docs" / "metrics.md"
 THIN = 10
+
+# Set by --week (and by dashboard.py) to restrict the measured population to one ISO
+# week of approvals. None means the whole collected period. The window is on
+# approved_at, which never changes once written, so a past week can be rebuilt exactly;
+# updated_at could not, because it only ever moves forward.
+WINDOW: tuple[str, str] | None = None
 BUCKETS = [("0-50", 0, 50), ("51-200", 51, 200), ("201-500", 201, 500),
            ("501-1000", 501, 1000), ("1001+", 1001, float("inf"))]
 
-# PRs to verify by hand against GitHub: (label, repo, number)
-VERIFY = [
-    ("Change request", "ddys-definition", 81),
-    ("Comment-free approval", "ddys-report", 78),
-    ("Duplicate pair (kept develop PR; findings came from the test copy)", "ddys-task-assignment", 73),
-    ("Large PR", "ddys-portal", 636),
-    ("Manually dismissed change request", "ddys-portal", 693),
+# PRs to verify by hand against GitHub.
+#
+# PINNED names cases by hand, as (label, repo, number). A pinned PR is listed only
+# while it is still measured in the current window; once the window moves past it,
+# it is reported as dropped instead of raising. Leave it empty for unattended runs.
+PINNED: list[tuple[str, str, int]] = []
+#
+# Every other case is chosen from the window itself, so a moving window always has a
+# verifiable set. Rules run rarest first, because a rare case (a manual dismissal)
+# would otherwise be claimed by a broader rule (any change request). No PR is used
+# twice. See pick_verification_cases() for the determinism guarantee.
+VERIFY_RULES = [
+    ("Manually dismissed change request", "dismissed"),
+    ("Duplicate pair (kept develop PR; findings came from the test copy)", "duplicate"),
+    ("Change request", "changes_requested"),
+    ("Comment-free approval", "comment_free"),
+    ("Large PR", "largest"),
 ]
 
 
 def ts(s: str) -> datetime:
     return datetime.strptime(s, "%Y-%m-%dT%H:%M:%SZ")
+
+
+def relative(path: Path) -> str:
+    """Path for a log line: relative to the repo when it is inside it, absolute otherwise."""
+    try:
+        return str(path.relative_to(ROOT))
+    except ValueError:
+        return str(path)
+
+
+def week_bounds(monday: str) -> tuple[str, str]:
+    """(start, end) of the ISO week beginning on `monday`, as UTC stamps. End exclusive."""
+    d = datetime.strptime(monday, "%Y-%m-%d")
+    fmt = "%Y-%m-%dT%H:%M:%SZ"
+    return d.strftime(fmt), (d + timedelta(days=7)).strftime(fmt)
 
 
 def bucket_of(size: int) -> str:
@@ -72,12 +104,16 @@ def load():
         size = int(r["additions"]) + int(r["deletions"])
         rows.append({
             "repo": r["repo"], "number": int(r["number"]), "url": r["pr_url"],
+            "approved_at": r["approved_at"],
             "rounds": int(r["rounds"]), "rounds_from_duplicate": int(r["rounds_from_duplicate"]), "size": size, "bucket": bucket_of(size),
             "findings": per_pr[key],
             "hours": (ts(r["approved_at"]) - ts(r["created_at"])).total_seconds() / 3600,
             "comment_free": r["had_changes_requested"] == "false"
                             and (r["repo"], r["number"], r["approver"]) not in approver_inline,
         })
+    if WINDOW:
+        lo, hi = WINDOW
+        rows = [r for r in rows if lo <= r["approved_at"] < hi]
     unapproved = [r for r in kept if not r["approved_at"]]
     reviews = list(csv.DictReader(open(DATA / "reviews.csv", encoding="utf-8")))
     # A test-copy review (excluded_reason exactly duplicate_of:N) counts toward kept PR N.
@@ -172,8 +208,105 @@ def m5_density(rs):
             num(hrs, 0), num(f / hrs, 3) if hrs else "–"]
 
 
-def main():
+def pick_verification_cases(prs: list[dict], rows: list[dict], repos: list[str]):
+    """Choose the PRs listed under "Manual verification", from the window itself.
+
+    A moving window drops the PRs an earlier run named, so the cases are selected
+    rather than written down. Selection is deterministic: candidates are read in
+    (repo order in the manifest, PR number) order and each rule takes the first
+    match, so the same data/ always produces the same cases and the same bytes.
+
+    Returns (cases, dropped), both lists of (label, repo, number).
+    """
+    order = {r: i for i, r in enumerate(repos)}
+    measured = sorted(rows, key=lambda r: (order.get(r["repo"], len(order)), r["number"]))
+    keys = {(r["repo"], r["number"]) for r in measured}
+    pr_of = {(r["repo"], int(r["number"])): r for r in prs}
+    pinned = {label: (repo, n) for label, repo, n in PINNED}
+    taken: set[tuple[str, int]] = set()
+    used_repos: set[str] = set()
+
+    def first(pred):
+        pool = [r for r in measured if (r["repo"], r["number"]) not in taken and pred(r)]
+        if not pool:
+            return None
+        # Prefer a repo no case has used yet, so the set spans the sample instead of
+        # landing entirely in the busiest repo. Still deterministic: within either
+        # group the (repo order, number) ordering decides.
+        fresh = [r for r in pool if r["repo"] not in used_repos]
+        r = (fresh or pool)[0]
+        return (r["repo"], r["number"])
+
+    def col(r, name):
+        return pr_of[(r["repo"], r["number"])][name]
+
+    def largest():
+        pool = [r for r in measured if (r["repo"], r["number"]) not in taken]
+        best = max(pool, key=lambda r: (r["size"], -order.get(r["repo"], 0), -r["number"]),
+                   default=None)
+        return (best["repo"], best["number"]) if best else None
+
+    def dismissed():
+        # /reviews reports a dismissed review as DISMISSED; normalize.py restores the
+        # state it held before. A dismissed CHANGES_REQUESTED is the manual case: the
+        # branch rule only ever dismisses stale approvals.
+        hit = set()
+        for v in csv.DictReader(open(DATA / "reviews.csv", encoding="utf-8")):
+            if v["state"] != "DISMISSED" or v["original_state"] != "CHANGES_REQUESTED":
+                continue
+            why = v["excluded_reason"]
+            m = re.fullmatch(r"duplicate_of:(\d+)", why)
+            counted = int(m.group(1)) if m else (int(v["number"]) if not why else None)
+            if counted is not None:
+                hit.add((v["repo"], counted))
+        return first(lambda r: (r["repo"], r["number"]) in hit)
+
+    rule_fns = {
+        "dismissed": dismissed,
+        "duplicate": lambda: first(lambda r: int(col(r, "findings_from_duplicate")) > 0),
+        "changes_requested": lambda: first(lambda r: col(r, "had_changes_requested") == "true"),
+        "comment_free": lambda: first(lambda r: r["comment_free"] and not r["findings"]),
+        "largest": largest,
+    }
+
+    cases, dropped = [], []
+    for label, rule in VERIFY_RULES:
+        if label in pinned:
+            repo, n = pinned[label]
+            (cases if (repo, n) in keys else dropped).append((label, repo, n))
+            taken.add((repo, n))
+            used_repos.add(repo)
+            continue
+        key = rule_fns[rule]()
+        if key:
+            cases.append((label, *key))
+            taken.add(key)
+            used_repos.add(key[0])
+    return cases, dropped
+
+
+def main(argv: list[str] | None = None):
+    """argv is accepted so weekly.py can build a week's tables without a subprocess."""
+    ap = argparse.ArgumentParser(description="Compute the peer review metrics.")
+    ap.add_argument("--week", metavar="MONDAY",
+                    help="restrict the measured population to approvals in the ISO week "
+                         "starting this Monday, e.g. 2026-11-09")
+    ap.add_argument("--out", metavar="PATH",
+                    help="write here instead of docs/metrics.md")
+    args = ap.parse_args(argv)
+    global WINDOW, OUT
+    if args.week:
+        WINDOW = week_bounds(args.week)
+    if args.out:
+        OUT = Path(args.out)
+
     prs, findings, kept, rows, unapproved, per_pr, rules = load()
+    if not rows:
+        OUT.parent.mkdir(parents=True, exist_ok=True)
+        OUT.write_text(f"# Peer review metrics\n\nNo approval fell in the week of "
+                       f"{args.week}.\n", encoding="utf-8")
+        print(f"wrote {relative(OUT)}: no approval in this week")
+        return
     repos = list(dict.fromkeys(r["repo"] for r in prs))
     by_repo = groups(rows, lambda r: r["repo"])
     by_bucket = groups(rows, lambda r: r["bucket"])
@@ -194,6 +327,10 @@ def main():
     w("Generated by `metrics.py` from `data/prs.csv` and `data/findings.csv`. "
       "Do not edit by hand; re-run the script.\n")
     w("## Population\n")
+    if WINDOW:
+        w(f"- **Week of {args.week}**: the measured PRs below are those whose first approval "
+          f"was submitted between {WINDOW[0]} and {WINDOW[1]} (end exclusive). The collection "
+          f"counts on the next line cover the whole collected period, not just this week.")
     w(f"- Kept PRs (`excluded_reason` empty): **{len(kept)}** of {len(prs)}.")
     w(f"- Measured: **{len(rows)}** kept PRs with an approval. All of them are merged.")
     unf = sum(per_pr[(r['repo'], r['number'])] for r in unapproved)
@@ -273,7 +410,13 @@ def main():
     w("For each PR, open the URL and compare against the CSV values below.\n")
     pr_index = {(r["repo"], int(r["number"])): r for r in prs}
     m_index = {(r["repo"], r["number"]): r for r in rows}
-    for label, repo, n in VERIFY:
+    cases, dropped = pick_verification_cases(prs, rows, repos)
+    if dropped:
+        w("Pinned cases that the window has moved past, so they are not listed here: "
+          + ", ".join(f"{repo} #{n} ({label})" for label, repo, n in dropped) + ".\n")
+    if not cases:
+        w("No verifiable case was found in this window.\n")
+    for label, repo, n in cases:
         r = pr_index[(repo, n)]
         m = m_index.get((repo, n))
         w(f"### {label}: {repo} #{n}\n")
@@ -300,7 +443,7 @@ def main():
 
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text("\n".join(lines) + "\n", encoding="utf-8")
-    print(f"wrote {OUT.relative_to(ROOT)}: {len(rows)} measured PRs")
+    print(f"wrote {relative(OUT)}: {len(rows)} measured PRs")
 
 
 if __name__ == "__main__":

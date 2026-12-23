@@ -1,0 +1,3 @@
+# collect.py is the only script with a dependency; everything downstream is standard
+# library, which is why the publish workflow installs nothing.
+httpx>=0.27,<1.0

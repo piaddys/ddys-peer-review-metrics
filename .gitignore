@@ -1,10 +1,15 @@
 # Raw GitHub API evidence: ~78 MB of verbatim responses.
 # Not needed to rebuild the dashboard; regenerate with `python run.py --refresh`.
-# sample_manifest.json is the exception: dashboard.py reads the date window from it.
+# Three exceptions are tracked: sample_manifest.json, because dashboard.py reads the
+# date window from it, and inventory.tsv / repos.txt, because they are inputs that
+# collect.py reads on every run. A CI checkout has only what git carries, so a run
+# there fails at the first step without them.
 raw/*
 !raw/_meta/
 raw/_meta/*
 !raw/_meta/sample_manifest.json
+!raw/_meta/inventory.tsv
+!raw/_meta/repos.txt
 raw_archive/
 
 # Internal commentary, deliberately kept out of the published dashboard.
